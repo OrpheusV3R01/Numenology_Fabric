@@ -110,7 +110,7 @@ public class ResearchEvents {
                 // =========================
                 // 🔹 CRUCIBLE BASICS
                 // =========================
-                if (hasHematite && hasCodex) {
+                if (hasHematite) {
                    KnowledgeManager.trigger(
                           player,
                           "numenology:crucible_basics",

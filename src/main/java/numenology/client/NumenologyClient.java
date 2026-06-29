@@ -10,7 +10,8 @@ import net.minecraft.client.color.world.BiomeColors;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
-import numenology.client.render.DryingTableRenderer;
+import net.minecraft.client.render.item.BuiltinModelItemRenderer;
+import numenology.client.render.*;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
@@ -21,12 +22,10 @@ import net.minecraft.client.render.model.BakedModelManager;
 import net.minecraft.util.math.RotationAxis;
 import numenology.client.hud.NumenHudRenderer;
 import numenology.client.model.FocusingGauntletModel;
-import numenology.client.render.FocusingGauntletRenderer;
-import numenology.client.render.MonocularTrinketRenderer;
-import numenology.client.render.NumenSteelChestplateRenderer;
 import numenology.client.screen.DryingTableScreen;
 import numenology.client.screen.NumenSmelteryScreen;
 import numenology.item.custom.NumenSteelChestplateItem;
+import numenology.research.ResearchDebugCommand;
 import numenology.screen.ModScreenHandlers;
 
 import numenology.screen.ModScreenHandlers;
@@ -39,7 +38,6 @@ import net.minecraft.item.ItemStack;
 
 import numenology.item.ModItems;
 
-import numenology.client.render.ResearchTableRenderer;
 import numenology.block.ModBlocks;
 import numenology.block.ModBlockEntities;
 import numenology.network.ModPackets;
@@ -47,6 +45,8 @@ import numenology.network.ModPackets;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.util.Identifier;
 import net.minecraft.entity.player.PlayerEntity;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.client.RenderProvider;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import numenology.client.render.NumenSteelChestplateRenderer;
 import numenology.item.custom.NumenSteelChestplateItem;
@@ -287,6 +287,8 @@ public class NumenologyClient implements ClientModInitializer {
         // Регистрация горячих клавиш мода
         numenology.client.ModKeyBindings.register();
 
+        ResearchDebugCommand.register();
+
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DRYING_TABLE,
                 RenderLayer.getCutout());
 
@@ -307,6 +309,7 @@ public class NumenologyClient implements ClientModInitializer {
             System.out.println("REGISTER RENDERER");
 
         });
+
 
 
 

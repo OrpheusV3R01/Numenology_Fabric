@@ -91,6 +91,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.FOCUSING_LENS), conditionsFromItem(ModItems.FOCUSING_LENS))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numenometer"));
 
+
+        //Numen Steel
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.NUMEN_SWORD, 1)
                 .pattern(" I ")
                 .pattern(" I ")
@@ -160,6 +162,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numen_steel_leggings"));
 
+        //Lamellar
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_PLATE, 3)
                 .pattern("ILI")
                 .pattern("LLL")
@@ -170,6 +173,32 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.LEATHER), conditionsFromItem(Items.LEATHER))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_plate"));
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_CHESTPLATE, 1)
+                .pattern("L L")
+                .pattern("LLL")
+                .pattern("LLL")
+                .input('L', ModItems.LAMELLAR_PLATE)
+                .criterion(hasItem(ModItems.LAMELLAR_PLATE), conditionsFromItem(ModItems.LAMELLAR_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_chestplate"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_LEGGINGS, 1)
+                .pattern("LLL")
+                .pattern("L L")
+                .pattern("L L")
+                .input('L', ModItems.LAMELLAR_PLATE)
+                .criterion(hasItem(ModItems.LAMELLAR_PLATE), conditionsFromItem(ModItems.LAMELLAR_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_leggings"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_BOOTS, 1)
+                .pattern("   ")
+                .pattern("L L")
+                .pattern("L L")
+                .input('L', ModItems.LAMELLAR_PLATE)
+                .criterion(hasItem(ModItems.LAMELLAR_PLATE), conditionsFromItem(ModItems.LAMELLAR_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_boots"));
+
+
+        //Food
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.JAM_JAR, 3)
                 .pattern("WWW")
                 .pattern("G G")
@@ -253,13 +282,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numen_steel_boots"));
 
-        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_CHESTPLATE, 1)
-                .pattern("L L")
-                .pattern("LLL")
-                .pattern("LLL")
-                .input('L', ModItems.LAMELLAR_PLATE)
-                .criterion(hasItem(ModItems.LAMELLAR_PLATE), conditionsFromItem(ModItems.LAMELLAR_PLATE))
-                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lameral_chestplate"));
+
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.MONOCULAR, 1)
                 .pattern("   ")

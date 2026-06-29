@@ -18,20 +18,8 @@ import java.util.function.Supplier;
 public class MonocularItem extends TrinketItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    // Создаем один общий экземпляр RenderProvider для обоих методов библиотеки
-    private final RenderProvider provider = new RenderProvider() {
-        private MonocularGeoRenderer renderer;
-
-        @Override
-        public BuiltinModelItemRenderer getCustomRenderer() {
-            if (this.renderer == null) {
-                this.renderer = new MonocularGeoRenderer();
-            }
-            return this.renderer;
-        }
-    };
-
-    private final Supplier<Object> renderProvider = () -> this.provider;
+    // Используем фабричный метод GeckoLib, который безопасно создаст провайдер только на клиенте
+    private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
 
     public MonocularItem(Settings settings) {
         super(settings);
@@ -47,16 +35,27 @@ public class MonocularItem extends TrinketItem implements GeoItem {
         return this.cache;
     }
 
-    // Первый обязательный метод (требовался в этой ошибке)
-    @Override
-    public void createRenderer(Consumer<Object> consumer) {
-        consumer.accept(this.provider);
-    }
-
-    // Второй обязательный метод (требовался в предыдущей ошибке)
+    // GeckoLib4 требует этот метод в самом предмете.
+    // На сервере он вернет пустышку, а на клиенте — вызовет метод createRenderer из клиентского миксина/регистратора.
     @Override
     public Supplier<Object> getRenderProvider() {
         return this.renderProvider;
+    }
+
+    // Этот метод GeckoLib вызывает ТОЛЬКО на клиенте для создания рендерера
+    @Override
+    public void createRenderer(Consumer<Object> consumer) {
+        consumer.accept(new RenderProvider() {
+            private MonocularGeoRenderer renderer;
+
+            @Override
+            public BuiltinModelItemRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    this.renderer = new MonocularGeoRenderer();
+                }
+                return this.renderer;
+            }
+        });
     }
 
     public static boolean isWearing(net.minecraft.entity.LivingEntity entity) {

@@ -151,15 +151,6 @@ public class ModItems {
             )
     );
 
-    public static final Item LAMELLAR_CHESTPLATE = registerItem(
-            "lamellar_chestplate",
-            new LamellarChestplateItem(
-                    NumenArmorMaterial.LAMELLAR,
-                    ArmorItem.Type.CHESTPLATE,
-                    new Item.Settings().maxCount(1)
-            )
-    );
-
     public static final Item NUMEN_STEEL_LEGGINGS = registerItem(
             "numen_steel_leggings",
             new NumenSteelLeggingsItem(
@@ -173,6 +164,34 @@ public class ModItems {
             "numen_steel_boots",
             new NumenSteelBootsItem(
                     NumenArmorMaterial.NUMEN_STEEL,
+                    ArmorItem.Type.BOOTS,
+                    new Item.Settings().maxCount(1)
+            )
+    );
+
+
+    public static final Item LAMELLAR_CHESTPLATE = registerItem(
+            "lamellar_chestplate",
+            new LamellarChestplateItem(
+                    NumenArmorMaterial.LAMELLAR,
+                    ArmorItem.Type.CHESTPLATE,
+                    new Item.Settings().maxCount(1)
+            )
+    );
+
+    public static final Item LAMELLAR_LEGGINGS = registerItem(
+            "lamellar_leggings",
+            new LamellarLeggingsItem(
+                    NumenArmorMaterial.LAMELLAR,
+                    ArmorItem.Type.LEGGINGS,
+                    new Item.Settings().maxCount(1)
+            )
+    );
+
+    public static final Item LAMELLAR_BOOTS = registerItem(
+            "lamellar_boots",
+            new LamellarBootsItem(
+                    NumenArmorMaterial.LAMELLAR,
                     ArmorItem.Type.BOOTS,
                     new Item.Settings().maxCount(1)
             )

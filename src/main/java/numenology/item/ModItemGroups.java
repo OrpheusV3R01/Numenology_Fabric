@@ -71,6 +71,8 @@ public class ModItemGroups {
                         entries.add(ModItems.NUMEN_STEEL_LEGGINGS);
                         entries.add(ModItems.NUMEN_STEEL_BOOTS);
                         entries.add(ModItems.LAMELLAR_CHESTPLATE);
+                        entries.add(ModItems.LAMELLAR_LEGGINGS);
+                        entries.add(ModItems.LAMELLAR_BOOTS);
 
                         //Food
                         entries.add(ModItems.TURQUOISE_BERRIES);

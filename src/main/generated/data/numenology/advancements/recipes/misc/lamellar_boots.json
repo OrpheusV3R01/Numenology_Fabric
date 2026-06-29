@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "numenology:lameral_chestplate"
+        "recipe": "numenology:lamellar_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "numenology:lameral_chestplate"
+      "numenology:lamellar_boots"
     ]
   },
   "sends_telemetry_event": false

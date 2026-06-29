@@ -69,6 +69,8 @@ public class KnowledgeManager {
         state.setPlayerData(player.getUuid(), data.toNbt());
     }
 
+
+
     // 🔥 ИСПРАВЛЕНО: Загрузка данных из PersistentState в SERVER_CACHE[cite: 16, 21, 22]
     public static void load(ServerPlayerEntity player) {
         var state = KnowledgeState.get(player.getServer().getOverworld());
