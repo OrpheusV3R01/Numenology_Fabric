@@ -37,8 +37,8 @@ public class MonocularTrinketRenderer implements TrinketRenderer {
             bipedModel.head.rotate(matrices);
 
             // 2. Позиционируем монокуляр (подгоняй координаты Y, Z здесь)
-            matrices.translate(0.0F, 1.3F, -0.05F);
-            matrices.scale(0.85F, 0.85F, 0.85F);
+            matrices.translate(0.0F, 1.4F, -0.05F);
+            matrices.scale(0.9F, 0.9F, 0.9F);
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F));
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180.0F));
 

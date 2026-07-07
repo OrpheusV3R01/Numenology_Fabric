@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "numenology:block/heating_station" },
+    "facing=east": { "model": "numenology:block/heating_station", "y": 90 },
+    "facing=south": { "model": "numenology:block/heating_station", "y": 180 },
+    "facing=west": { "model": "numenology:block/heating_station", "y": 270 }
+  }
+}

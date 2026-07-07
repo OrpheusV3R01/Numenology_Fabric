@@ -1,0 +1,32 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"1": "numenology:block/tube",
+		"particle": "numenology:block/coupling"
+	},
+	"elements": [
+		{
+			"from": [7.5, 7.5, 0],
+			"to": [8.5, 8.5, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 7.9]},
+			"faces": {
+				"north": {"uv": [4, 6, 5, 7], "texture": "#1"},
+				"east": {"uv": [0, 3.66667, 16, 7.33333], "texture": "#1"},
+				"south": {"uv": [6, 4, 7, 5], "texture": "#1"},
+				"west": {"uv": [0, 3.66667, 16, 7.33333], "texture": "#1"},
+				"up": {"uv": [2.66667, 0, 8, 16], "texture": "#1"},
+				"down": {"uv": [2.66667, 0, 8, 16], "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "group",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}

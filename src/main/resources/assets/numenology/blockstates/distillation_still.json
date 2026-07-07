@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "numenology:block/distillation_still" },
+    "facing=east": { "model": "numenology:block/distillation_still", "y": 90 },
+    "facing=south": { "model": "numenology:block/distillation_still", "y": 180 },
+    "facing=west": { "model": "numenology:block/distillation_still", "y": 270 }
+  }
+}

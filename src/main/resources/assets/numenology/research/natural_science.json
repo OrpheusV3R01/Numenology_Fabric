@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.natural_science.page1"
+    },
+    {
+      "type": "text",
+      "text": "research.numenology.natural_science.page2"
+    },
+    {
+      "type": "text",
+      "text": "research.numenology.natural_science.page3"
+    },
+    {
+      "type": "crafting",
+      "recipe": "numenology:research_table",
+      "x_offset": 0,
+      "y_offset": -5
+    }
+  ]
+}

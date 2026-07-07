@@ -27,6 +27,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
         addDrop(ModBlocks.DRYING_TABLE);
         addDrop(ModBlocks.CANVAS_BED);
+        addDrop(ModBlocks.RUNIC_TABLE);
 
 // ==========================================
         // 🌳 ДРОП ДЛЯ ОБЫЧНОГО БРЕВНА (NUMEN_LOG)

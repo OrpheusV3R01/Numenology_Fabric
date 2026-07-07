@@ -54,6 +54,12 @@
   "block.numenology.numen_steel_block": "Блок нуменовой стали",
   "block.numenology.numen_glass": "Нуменовое стекло",
   "block.numenology.canvas_bed": "Холщовая лежанка",
+  "block.numenology.runic_table": "Рунщик",
+  "block.numenology.distillation_still": "Перегонный куб",
+  "block.numenology.cooling_coil": "Охлаждающий змеевик",
+  "block.numenology.alchemical_pipe": "Перегонная трубка",
+  "block.numenology.drain_tap": "Сливной краник",
+  "block.numenology.heating_station": "Нагревательная станция",
 
 // БЛОКИ: НУМЕНОВОЕ ДЕРЕВО
   "block.numenology.numen_log": "Нуменовое бревно",
@@ -139,12 +145,18 @@
   "item.numenology.numen_shovel": "Нуменово-стальная лопата",
   "item.numenology.numen_axe": "Нуменово-стальной топор",
   "item.numenology.numen_hoe": "Нуменово-стальная мотыга",
+  "item.numenology.jewelery_chisel": "Стамеска",
+  "item.numenology.jewelery_pliers": "Ювелирные клещи",
+  "item.numenology.jewelery_hammer": "Ювелирный молоток",
+  "item.numenology.jewelery_tools": "Ювелирные инструменты",
+  "item.numenology.cutting_tools": "Инструменты для резки",
 
 // ПРЕДМЕТЫ: БРОНЯ
   "item.numenology.numen_steel_helmet": "Шлем из нуменовой стали",
   "item.numenology.numen_steel_chestplate": "Кираса из нуменовой стали",
   "item.numenology.numen_steel_leggings": "Поножи из нуменовой стали",
   "item.numenology.numen_steel_boots": "Ботинки из нуменовой стали",
+  "item.numenology.lamellar_helmet": "Ламеллярный шлем",
   "item.numenology.lamellar_chestplate": "Ламеллярная кираса",
   "item.numenology.lamellar_leggings": "Ламеллярные поножи",
   "item.numenology.lamellar_boots": "Ламеллярные сапоги",
@@ -168,6 +180,9 @@
   "item.numenology.duffel_bag": "Вещмешок",
 
 // КОДЕКС: КАТЕГОРИИ КРУГОВ
+  "research.numenology.category.circle_0": "Круг исследований 0 - Естествознание",
+  "research.numenology.category.circle_0.home": "Не включённый в общий перечень исследований круг. Этот круг исследований уже был, когда я нашёл эту книгу на полке, он посвящён основам и выживанию в мире.",
+
   "research.numenology.category.circle_1": "Круг исследований I - Основы",
   "research.numenology.category.circle_1.home": "Первый круг исследований посвящен базовому знакомству с силой Нумена. Здесь я зафиксировал свои первые наблюдения за тем, как энергия существует и воздействует на мир.",
 
@@ -176,6 +191,12 @@
 
   "research.numenology.category.circle_3": "Круг исследований III - Металлургия",
   "research.numenology.category.circle_3.home": "Третий круг исследований — здесь я записал как энергия Нумена взаимодействует и изменяет материалы под воздействием жара и катализаторов, Два слова - магическая металлургия.",
+
+  // КОДЕКС: КРУГ 0 — Естествознание
+  "research.numenology.natural_science.title": "Изучения и эксперименты",
+  "research.numenology.natural_science.page1": "Если ты читаешь это, мой труд не пропал. Годами я созерцал звёзды и понял: на космическом уровне мир пронизан силой. Невидимой галактической энергией. Я назвал её Нумен. Мои первые опыты с ней были пугающими.,",
+  "research.numenology.natural_science.page2": "Увы, обстоятельства вынудили меня бежать. Я не смог сохранить поздние открытия — ценные свитки сожжены, а мой разум затуманен. Но на этих первых страницах я оставил основу. Крупицы простых наблюдений за природой.",
+  "research.numenology.natural_science.page3": "Пусть это естествознание станет твоим щитом перед погружением в истинную магию. Путь будет долгим. Чтобы упорядочить мысли и фиксировать открытия, тебе понадобится Стол для записей. Его чертеж я оставил ниже.",
 
 // КОДЕКС: КРУГ I — ОСНОВЫ
   "research.numenology.first_contact_numen.title": "Первый контакт",

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "L": {
+      "item": "numenology:focusing_lens"
+    },
+    "N": {
+      "item": "numenology:numen_bricks"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "T": {
+      "item": "numenology:cutting_tools"
+    },
+    "W": {
+      "item": "numenology:umbra_planks"
+    }
+  },
+  "pattern": [
+    "TLB",
+    "WNW",
+    "WSW"
+  ],
+  "result": {
+    "item": "numenology:runic_table"
+  },
+  "show_notification": true
+}

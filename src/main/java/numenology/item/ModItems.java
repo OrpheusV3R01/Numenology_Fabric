@@ -66,6 +66,31 @@ public class ModItems {
             new Item(new Item.Settings())
     );
 
+    public static final Item JEWELERY_CHISEL = registerItem(
+            "jewelery_chisel",
+            new Item(new Item.Settings().maxCount(1))
+    );
+
+    public static final Item JEWELERY_HAMMER = registerItem(
+            "jewelery_hammer",
+            new Item(new Item.Settings().maxCount(1))
+    );
+
+    public static final Item JEWELERY_PLIERS = registerItem(
+            "jewelery_pliers",
+            new Item(new Item.Settings().maxCount(1))
+    );
+
+    public static final Item JEWELERY_TOOLS = registerItem(
+            "jewelery_tools",
+            new Item(new Item.Settings().maxCount(1))
+    );
+
+    public static final Item CUTTING_TOOLS = registerItem(
+            "cutting_tools",
+            new Item(new Item.Settings().maxCount(1))
+    );
+
     public static final Item NUMEN_CODEX = registerItem(
             "numen_codex",
             new CodexItem(new Item.Settings().maxCount(1))
@@ -169,6 +194,15 @@ public class ModItems {
             )
     );
 
+
+    public static final Item LAMELLAR_HELMET = registerItem(
+            "lamellar_helmet",
+            new LamellarHelmetItem(
+                    NumenArmorMaterial.LAMELLAR,
+                    ArmorItem.Type.HELMET,
+                    new Item.Settings().maxCount(1)
+            )
+    );
 
     public static final Item LAMELLAR_CHESTPLATE = registerItem(
             "lamellar_chestplate",

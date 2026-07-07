@@ -19,6 +19,11 @@ public class PlayerKnowledge {
     // SUSPECTED
     // =========================
 
+    public PlayerKnowledge() {
+        // Базовое знание, доступное всегда и всем с самого начала
+        this.completed.add("numenology:natural_science");
+    }
+
     public void addSuspected(String id, long expireTime) {
         suspected.put(id, expireTime);
     }
@@ -183,6 +188,11 @@ public class PlayerKnowledge {
             for (int i = 0; i < list.size(); i++) {
                 completed.add(list.getString(i));
             }
+        }
+
+        // 2. 🔥 НАДЁЖНЫЙ ФИКС: Если у игрока в completed нет Естествознания — добавляем его принудительно прямо в стейт
+        if (!completed.contains("numenology:natural_science")) {
+            completed.add("numenology:natural_science");
         }
 
         if (nbt.contains("Suspected")) {

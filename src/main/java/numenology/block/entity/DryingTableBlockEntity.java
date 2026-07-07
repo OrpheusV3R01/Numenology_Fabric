@@ -27,156 +27,162 @@ import org.jetbrains.annotations.Nullable;
 
 public class DryingTableBlockEntity extends BlockEntity implements Inventory, NamedScreenHandlerFactory {
 
-    public final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(2, ItemStack.EMPTY);
-    // слот 0 — вход, слот 1 — выход
+    // 8 слотов: 0-3 (Вход), 4-7 (Выход)
+    public final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(8, ItemStack.EMPTY);
 
-    private int progress = 0;
-    private int maxProgress = 0;
-    private int idleTime = 0; // счётчик времени без рецепта
+    // Массивы для 4 независимых процессов
+    private final int[] progress = new int[4];
+    private final int[] maxProgress = new int[4];
+    private final int[] idleTime = new int[4];
 
-    // 8 минут = 9600 тиков — предмет превращается в пепел
     private static final int BURN_TO_ASH_TIME = 9600;
 
+    // PropertyDelegate теперь передает 8 значений (4 текущих прогресса + 4 максимальных)
     private final PropertyDelegate propertyDelegate = new PropertyDelegate() {
         @Override
         public int get(int index) {
-            return switch (index) {
-                case 0 -> progress;
-                case 1 -> maxProgress;
-                default -> 0;
-            };
+            if (index < 4) return progress[index];
+            if (index < 8) return maxProgress[index - 4];
+            return 0;
         }
 
         @Override
         public void set(int index, int value) {
-            if (index == 0) progress = value;
-            if (index == 1) maxProgress = value;
+            if (index < 4) progress[index] = value;
+            else if (index < 8) maxProgress[index - 4] = value;
         }
 
         @Override
-        public int size() { return 2; }
+        public int size() { return 8; }
     };
 
     public DryingTableBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DRYING_TABLE_BE, pos, state);
     }
 
-    // ===== NBT =====
     @Override
     public void writeNbt(NbtCompound nbt) {
         super.writeNbt(nbt);
         Inventories.writeNbt(nbt, inventory);
-        nbt.putInt("Progress", progress);
-        nbt.putInt("MaxProgress", maxProgress);
-        nbt.putInt("IdleTime", idleTime);
+        nbt.putIntArray("Progresses", progress);
+        nbt.putIntArray("MaxProgresses", maxProgress);
+        nbt.putIntArray("IdleTimes", idleTime);
     }
 
     @Override
     public void readNbt(NbtCompound nbt) {
         super.readNbt(nbt);
-
-        this.inventory.clear(); // 🌟 ФИКС: Очищаем клиентский инвентарь перед чтением новых данных
-
+        this.inventory.clear();
         Inventories.readNbt(nbt, inventory);
-        progress = nbt.getInt("Progress");
-        maxProgress = nbt.getInt("MaxProgress");
-        idleTime = nbt.getInt("IdleTime");
+
+        // Безопасное чтение массивов
+        int[] loadedProgress = nbt.getIntArray("Progresses");
+        int[] loadedMax = nbt.getIntArray("MaxProgresses");
+        int[] loadedIdle = nbt.getIntArray("IdleTimes");
+
+        for (int i = 0; i < 4; i++) {
+            progress[i] = loadedProgress.length > i ? loadedProgress[i] : 0;
+            maxProgress[i] = loadedMax.length > i ? loadedMax[i] : 0;
+            idleTime[i] = loadedIdle.length > i ? loadedIdle[i] : 0;
+        }
     }
 
-    // ===== TICK =====
     public static void tick(World world, BlockPos pos, BlockState state, DryingTableBlockEntity be) {
         if (world.isClient) return;
 
-        ItemStack inputStack = be.inventory.get(0);
+        boolean isDirty = false;
 
-        // Слот пуст — сбрасываем всё
-        if (inputStack.isEmpty()) {
-            be.progress = 0;
-            be.maxProgress = 0;
-            be.idleTime = 0;
-            return;
-        }
+        for (int i = 0; i < 4; i++) {
+            int inSlot = i;
+            int outSlot = i + 4;
 
-        DryingTableRecipe recipe = be.getCurrentRecipe(world);
+            ItemStack inputStack = be.inventory.get(inSlot);
 
-        if (recipe != null) {
-            // Рецепт найден — сушим
-            be.idleTime = 0;
-
-            if (be.maxProgress != recipe.getDryingTime()) {
-                be.maxProgress = recipe.getDryingTime();
-                be.progress = 0;
+            if (inputStack.isEmpty()) {
+                if (be.progress[i] != 0 || be.maxProgress[i] != 0 || be.idleTime[i] != 0) {
+                    be.progress[i] = 0;
+                    be.maxProgress[i] = 0;
+                    be.idleTime[i] = 0;
+                    isDirty = true;
+                }
+                continue;
             }
 
-            be.progress++;
+            DryingTableRecipe recipe = be.getCurrentRecipe(world, inSlot);
 
-            // Частицы дыма каждые 20 тиков
-            if (be.progress % 20 == 0) {
-                world.addParticle(
-                        ParticleTypes.SMOKE,
-                        pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
-                        0, 0.05, 0
-                );
-            }
+            if (recipe != null) {
+                be.idleTime[i] = 0;
 
-            if (be.progress >= be.maxProgress) {
-                be.craftRecipe(world, pos, recipe);
-                be.progress = 0;
-            }
+                if (be.maxProgress[i] != recipe.getDryingTime()) {
+                    be.maxProgress[i] = recipe.getDryingTime();
+                    be.progress[i] = 0;
+                }
 
-        } else {
-            // Рецепта нет — считаем время до пепла
-            be.progress = 0;
-            be.maxProgress = 0;
-            be.idleTime++;
+                be.progress[i]++;
 
-            if (be.idleTime >= BURN_TO_ASH_TIME) {
-                // Превращаем в пепел
-                be.inventory.set(0, ItemStack.EMPTY);
-                be.idleTime = 0;
+                // Частицы дыма (можно слегка смещать координаты в зависимости от слота `i`)
+                if (be.progress[i] % 20 == 0) {
+                    world.addParticle(
+                            ParticleTypes.SMOKE,
+                            pos.getX() + 0.3 + (i % 2) * 0.4, pos.getY() + 1.2, pos.getZ() + 0.3 + (i / 2) * 0.4,
+                            0, 0.05, 0
+                    );
+                }
 
-                ItemStack ash = new ItemStack(
-                        net.minecraft.registry.Registries.ITEM.get(
-                                new net.minecraft.util.Identifier("numenology", "ash")
-                        )
-                );
+                if (be.progress[i] >= be.maxProgress[i]) {
+                    be.craftRecipe(world, pos, recipe, inSlot, outSlot);
+                    be.progress[i] = 0;
+                }
+                isDirty = true;
+            } else {
+                be.progress[i] = 0;
+                be.maxProgress[i] = 0;
+                be.idleTime[i]++;
 
-                if (!ash.isEmpty()) {
-                    dropStack(world, pos, ash);
+                if (be.idleTime[i] >= BURN_TO_ASH_TIME) {
+                    be.inventory.set(inSlot, ItemStack.EMPTY);
+                    be.idleTime[i] = 0;
+
+                    ItemStack ash = new ItemStack(
+                            net.minecraft.registry.Registries.ITEM.get(
+                                    new net.minecraft.util.Identifier("numenology", "ash")
+                            )
+                    );
+
+                    if (!ash.isEmpty()) {
+                        dropStack(world, pos, ash);
+                    }
+                    isDirty = true;
                 }
             }
         }
 
-        be.markDirty();
+        if (isDirty) be.markDirty();
     }
 
-    // ===== РЕЦЕПТ =====
-    private DryingTableRecipe getCurrentRecipe(World world) {
+    private DryingTableRecipe getCurrentRecipe(World world, int inSlot) {
         SimpleInventory inv = new SimpleInventory(1);
-        inv.setStack(0, this.inventory.get(0));
+        inv.setStack(0, this.inventory.get(inSlot));
         return world.getRecipeManager()
                 .getFirstMatch(ModRecipes.DRYING_TABLE_TYPE, inv, world)
                 .orElse(null);
     }
 
-    private void craftRecipe(World world, BlockPos pos, DryingTableRecipe recipe) {
-        this.inventory.get(0).decrement(recipe.getCount());
+    private void craftRecipe(World world, BlockPos pos, DryingTableRecipe recipe, int inSlot, int outSlot) {
+        this.inventory.get(inSlot).decrement(recipe.getCount());
         ItemStack result = recipe.getOutput(null).copy();
 
-        // Если в выходном слоте есть место — кладём туда
-        ItemStack outputSlot = this.inventory.get(1);
-        if (outputSlot.isEmpty()) {
-            this.inventory.set(1, result);
-        } else if (outputSlot.isOf(result.getItem()) &&
-                outputSlot.getCount() + result.getCount() <= outputSlot.getMaxCount()) {
-            outputSlot.increment(result.getCount());
+        ItemStack outputStack = this.inventory.get(outSlot);
+        if (outputStack.isEmpty()) {
+            this.inventory.set(outSlot, result);
+        } else if (outputStack.isOf(result.getItem()) &&
+                outputStack.getCount() + result.getCount() <= outputStack.getMaxCount()) {
+            outputStack.increment(result.getCount());
         } else {
-            // Выходной слот занят — дропаем рядом
             dropStack(world, pos, result);
         }
     }
 
-    // ===== DROP =====
     private static void dropStack(World world, BlockPos pos, ItemStack stack) {
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 1.0;
@@ -188,42 +194,31 @@ public class DryingTableBlockEntity extends BlockEntity implements Inventory, Na
 
     public PropertyDelegate getPropertyDelegate() { return propertyDelegate; }
 
-    // ===== DISPLAY NAME =====
     @Override
-    public Text getDisplayName() {
-        return Text.translatable("block.numenology.drying_table");
-    }
+    public Text getDisplayName() { return Text.translatable("block.numenology.drying_table"); }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt() {
-        return createNbt();
-    }
+    public NbtCompound toInitialChunkDataNbt() { return createNbt(); }
 
     @Override
-    public net.minecraft.screen.ScreenHandler createMenu(int syncId,
-                                                         net.minecraft.entity.player.PlayerInventory playerInventory,
-                                                         net.minecraft.entity.player.PlayerEntity player) {
+    public net.minecraft.screen.ScreenHandler createMenu(int syncId, net.minecraft.entity.player.PlayerInventory playerInventory, net.minecraft.entity.player.PlayerEntity player) {
         return new numenology.screen.DryingTableScreenHandler(syncId, playerInventory, this);
     }
 
     @Nullable
     @Override
     public Packet<ClientPlayPacketListener> toUpdatePacket() {
-        // Создает пакет, который отправляет NBT данные блока на клиент при любом изменении
         return BlockEntityUpdateS2CPacket.create(this);
     }
 
     @Override
     public void markDirty() {
         super.markDirty();
-        // Проверяем, что мы находимся на сервере и мир существует
         if (this.world != null && !this.world.isClient) {
-            // Уведомляем клиентские рендереры о том, что состояние блока изменилось
             this.world.updateListeners(this.pos, this.getCachedState(), this.getCachedState(), Block.NOTIFY_LISTENERS);
         }
     }
 
-    // ===== INVENTORY =====
     @Override public int size() { return inventory.size(); }
     @Override public boolean isEmpty() {
         for (ItemStack s : inventory) if (!s.isEmpty()) return false;
@@ -232,39 +227,29 @@ public class DryingTableBlockEntity extends BlockEntity implements Inventory, Na
 
     @Override
     public boolean isValid(int slot, ItemStack stack) {
-        // 🌟 Для слота ВЫХОДА (1): воронки не могут ничего туда положить
-        if (slot == 1) {
-            return false;
-        }
+        // Слоты 4-7 (Выход): воронки не могут ничего положить
+        if (slot >= 4) return false;
 
-        // 🌟 Для слота ВХОДА (0): воронка может положить предмет только если:
-        // 1. Выходной слот (1) пуст.
-        // 2. В самом входном слоте (0) еще нет предметов (чтобы воронка держала там строго по 1 шт).
-        if (slot == 0) {
-            return this.getStack(1).isEmpty() && this.getStack(0).isEmpty();
-        }
-
-        return true;
+        // Слоты 0-3 (Вход): проверяем соответствующий слот выхода (slot + 4) и сам входной слот
+        return this.getStack(slot + 4).isEmpty() && this.getStack(slot).isEmpty();
     }
 
     @Override public ItemStack getStack(int slot) { return inventory.get(slot); }
+
     @Override
     public ItemStack removeStack(int slot, int amount) {
         ItemStack result = Inventories.splitStack(inventory, slot, amount);
-        if (!result.isEmpty()) {
-            markDirty(); // 🌟 ФИКС: Воронка или игрок забрали часть предметов — обновляем клиент
-        }
+        if (!result.isEmpty()) markDirty();
         return result;
     }
 
     @Override
     public ItemStack removeStack(int slot) {
         ItemStack result = Inventories.removeStack(inventory, slot);
-        if (!result.isEmpty()) {
-            markDirty(); // 🌟 ФИКС: Предмет полностью забрали — обновляем клиент
-        }
+        if (!result.isEmpty()) markDirty();
         return result;
     }
+
     @Override public void setStack(int slot, ItemStack stack) { inventory.set(slot, stack); markDirty(); }
     @Override public void clear() { inventory.clear(); }
     @Override public boolean canPlayerUse(net.minecraft.entity.player.PlayerEntity player) { return true; }

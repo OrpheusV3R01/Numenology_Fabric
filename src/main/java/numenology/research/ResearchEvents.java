@@ -23,6 +23,8 @@ public class ResearchEvents {
             KnowledgeManager.save(handler.getPlayer());
         });
 
+        
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
 
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
@@ -45,6 +47,7 @@ public class ResearchEvents {
                     // Нумен Кодекс
                     if (stack.isOf(ModItems.NUMEN_CODEX)) {
                         hasCodex = true;
+
                     }
 
                     // Колотый глубинный сланец (ваниль)

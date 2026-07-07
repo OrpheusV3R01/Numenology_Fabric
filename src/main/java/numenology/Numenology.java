@@ -12,6 +12,7 @@ import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 import numenology.codex.CodexManager;
 import numenology.recipe.ModRecipes;
 import numenology.research.ResearchEvents;
@@ -168,6 +169,35 @@ public class Numenology implements ModInitializer {
 		// ==============================
 
 		ModItemGroups.registerItemGroups();
+
+		// Таймер для отправки данных чанка клиентам
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTicks() % 5 != 0) return;
+
+			Identifier packetId = new Identifier("numenology", "hud_sync_packet");
+
+			for (net.minecraft.server.network.ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+
+				boolean wearingMonocular = numenology.item.custom.MonocularItem.isWearing(player);
+				boolean holdingMeter = player.getMainHandStack().isOf(numenology.item.ModItems.NUMENOMETER) ||
+						player.getOffHandStack().isOf(numenology.item.ModItems.NUMENOMETER);
+
+				if (wearingMonocular || holdingMeter) {
+					net.minecraft.server.world.ServerWorld world = player.getServerWorld();
+					numenology.energy.NumenChunkData data = numenology.energy.NumenEnergyManager.getChunk(world, player.getChunkPos());
+
+					if (data != null) {
+						net.minecraft.network.PacketByteBuf buf = net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
+						buf.writeInt(data.getEnergy());
+						buf.writeInt(data.getMaxEnergy());
+						buf.writeInt(data.getMiasma());
+						buf.writeInt(data.getStability());
+
+						net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, packetId, buf);
+					}
+				}
+			}
+		});
 
 
 		// ==========================================

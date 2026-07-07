@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "numenology:runic_table",
     "numenology:numen_ore",
     "numenology:deepslate_numen_ore",
     "numenology:numen_cluster",

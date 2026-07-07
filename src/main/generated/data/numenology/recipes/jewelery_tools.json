@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "numenology:jewelery_hammer"
+    },
+    "P": {
+      "item": "numenology:jewelery_pliers"
+    }
+  },
+  "pattern": [
+    "   ",
+    "HP ",
+    "   "
+  ],
+  "result": {
+    "item": "numenology:jewelery_tools"
+  },
+  "show_notification": true
+}

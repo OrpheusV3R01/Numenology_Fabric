@@ -1,8 +1,8 @@
 {
-// CREATIVE TAB
+  // CREATIVE TAB
   "itemgroup.numenology": "Numenology",
 
-// HUD / GUI
+  // HUD / GUI
   "hud.numenology.chunk.title": "Area Analysis",
   "hud.numenology.chunk.energy": "Energy",
   "hud.numenology.chunk.miasma": "Miasma Level",
@@ -19,14 +19,14 @@
   "gui.numenology.research_table.button.research": "Research",
   "container.inventory": "Inventory",
 
-// KEYBINDS
+  // KEYBINDS
   "key.numenology.open_duffel_bag": "Open Duffel Bag",
   "category.numenology.keys": "Numenology",
 
-// EMI (RECIPES)
+  // EMI (RECIPES)
   "emi.category.numenology.drying": "Drying Table",
 
-// NODE TYPES
+  // NODE TYPES
   "nodetype.numenology.normal": "NATURAL NODE",
   "nodetype.numenology.pure": "PURE NODE",
   "nodetype.numenology.fading": "FADING NODE",
@@ -35,16 +35,16 @@
   "nodetype.numenology.infected": "INFECTED NODE",
   "nodetype.numenology.stabilized": "STABILIZED NODE",
 
-// CHAT MESSAGES
+  // CHAT MESSAGES
   "chat.numenology.numenometer.nodeempty": "Aspects depleted, \nusing pure \nNumen",
   "chat.numenology.numenometer.nodepure": "Pure node",
   "chat.numenology.numenometer.aspects": "Aspects:",
 
-// BLOCKS: ORES
+  // BLOCKS: ORES
   "block.numenology.numen_ore": "Numen Ore",
   "block.numenology.deepslate_numen_ore": "Deepslate Numen Ore",
 
-// BLOCKS: SPECIAL
+  // BLOCKS: SPECIAL
   "block.numenology.numen_node": "Numen Node",
   "block.numenology.numen_cluster": "Resin Cluster",
   "block.numenology.numen_crucible": "Alchemical Crucible",
@@ -54,8 +54,14 @@
   "block.numenology.numen_steel_block": "Numen Steel Block",
   "block.numenology.numen_glass": "Numen Glass",
   "block.numenology.canvas_bed": "Сanvas Bed",
+  "block.numenology.runic_table": "Runic Table",
+  "block.numenology.distillation_still": "Distillation Still",
+  "block.numenology.cooling_coil": "Cooling Coil",
+  "block.numenology.alchemical_pipe": "Distillation Tube",
+  "block.numenology.drain_tap": "Drain Tap",
+  "block.numenology.heating_station": "Heating Station",
 
-// BLOCKS: NUMEN WOOD
+  // BLOCKS: NUMEN WOOD
   "block.numenology.numen_log": "Numen Log",
   "block.numenology.numen_resin_log": "Numen Resin Log",
   "block.numenology.stripped_numen_log": "Stripped Numen Log",
@@ -68,7 +74,7 @@
   "block.numenology.numen_fence_gate": "Numen Fence Gate",
   "block.numenology.numen_door": "Numen Door",
 
-// BLOCKS: UMBRA WOOD
+  // BLOCKS: UMBRA WOOD
   "block.numenology.umbra_log": "Umbra Log",
   "block.numenology.umbra_resin_log": "Umbra Resin Log",
   "block.numenology.stripped_umbra_log": "Stripped Umbra Log",
@@ -81,7 +87,7 @@
   "block.numenology.umbra_fence_gate": "Umbra Fence Gate",
   "block.numenology.umbra_door": "Umbra Door",
 
-// BLOCKS: LUMEN WOOD
+  // BLOCKS: LUMEN WOOD
   "block.numenology.lumen_log": "Lumen Log",
   "block.numenology.lumen_resin_log": "Lumen Resin Log",
   "block.numenology.stripped_lumen_log": "Stripped Lumen Log",
@@ -94,7 +100,7 @@
   "block.numenology.lumen_fence_gate": "Lumen Fence Gate",
   "block.numenology.lumen_door": "Lumen Door",
 
-// BLOCKS: HEMATITE
+  // BLOCKS: HEMATITE
   "block.numenology.hematite_block": "Hematite",
   "block.numenology.hematite_slab": "Hematite Slab",
   "block.numenology.hematite_stairs": "Hematite Stairs",
@@ -104,7 +110,7 @@
   "block.numenology.hematite_brick_wall": "Hematite Brick Wall",
   "block.numenology.hematite_wall": "Hematite Wall",
 
-// BLOCKS: NUMEN STONE & BRICKS
+  // BLOCKS: NUMEN STONE & BRICKS
   "block.numenology.numen_stone": "Numen Stone",
   "block.numenology.numen_stone_slab": "Numen Stone Slab",
   "block.numenology.numen_stone_stairs": "Numen Stone Stairs",
@@ -115,10 +121,10 @@
   "block.numenology.numen_brick_wall": "Numen Brick Wall",
   "block.numenology.numen_stone_wall": "Numen Stone Wall",
 
-// BLOCKS: FLORA
+  // BLOCKS: FLORA
   "block.numenology.turquoise_bush": "Turquoise Bush",
 
-// ITEMS: MATERIALS & RESOURCES
+  // ITEMS: MATERIALS & RESOURCES
   "item.numenology.numen_resin": "Numen Resin",
   "item.numenology.slag": "Slag",
   "item.numenology.imbued_leather": "Imbued Leather",
@@ -128,7 +134,7 @@
   "item.numenology.superconductor": "Superconductor",
   "item.numenology.lamellar_plate": "Lamellar Plate",
 
-// ITEMS: TOOLS & INSTRUMENTS
+  // ITEMS: TOOLS & INSTRUMENTS
   "item.numenology.numenometer": "Numenometer",
   "item.numenology.focusing_lens": "Focusing Lens",
   "item.numenology.monocular": "Monocular",
@@ -139,8 +145,13 @@
   "item.numenology.numen_pickaxe": "Numen Steel Pickaxe",
   "item.numenology.numen_axe": "Numen Steel Axe",
   "item.numenology.numen_hoe": "Numen Steel Hoe",
+  "item.numenology.jewelery_chisel": "Chisel",
+  "item.numenology.jewelery_pliers": "Jewelry Pliers",
+  "item.numenology.jewelery_hammer": "Jewelry Hammer",
+  "item.numenology.jewelery_tools": "Jewelry Tools",
+  "item.numenology.cutting_tools": "Cutting Tools",
 
-// ITEMS: ARMOR
+  // ITEMS: ARMOR
   "item.numenology.numen_steel_helmet": "Numen Steel Helmet",
   "item.numenology.numen_steel_chestplate": "Numen Steel Chestplate",
   "item.numenology.numen_steel_leggings": "Numen Steel Leggings",
@@ -148,12 +159,13 @@
   "item.numenology.lamellar_chestplate": "Lamellar Chestplate",
   "item.numenology.lamellar_leggings": "Lamellar Leggings",
   "item.numenology.lamellar_boots": "Lamellar Boots",
+  "item.numenology.lamellar_helmet": "Lamellar Helmet",
 
-// ITEMS: WEAPONS
+  // ITEMS: WEAPONS
   "item.numenology.numen_sword": "Numen Steel Sword",
 
 
-// ITEMS: FOOD
+  // ITEMS: FOOD
   "item.numenology.turquoise_berries": "Turquoise Berries",
   "item.numenology.jam_jar": "Jam Jar",
   "item.numenology.turquoise_jam": "Turquoise Jam",
@@ -161,13 +173,16 @@
   "item.numenology.jam_sandwich": "Jam Sandwich",
   "item.numenology.turquoise_jam_sandwich": "Turquoise Jam Sandwich",
 
-// ITEMS: BAGS & CONTAINERS
+  // ITEMS: BAGS & CONTAINERS
   "item.numenology.garden_bag": "Garden Bag",
   "item.numenology.garden_bag.full": "Contains: Turquoise Bush",
   "item.numenology.garden_bag.empty": "Empty",
   "item.numenology.duffel_bag": "Duffel Bag",
 
-// CODEX: RESEARCH CIRCLES
+  // CODEX: RESEARCH CIRCLES
+  "research.numenology.category.circle_0": "Research Circle 0 - Natural Science",
+  "research.numenology.category.circle_0.home": "A circle not included in the general list of research. This circle already existed when I found this book on the shelf; it is dedicated to the basics and survival in this world.",
+
   "research.numenology.category.circle_1": "Research Circle I - Fundamentals",
   "research.numenology.category.circle_1.home": "The first research circle is dedicated to a basic introduction to the power of Numen. Here I have recorded my first observations of how this energy exists and affects the world.",
 
@@ -177,7 +192,13 @@
   "research.numenology.category.circle_3": "Research Circle III - Metallurgy",
   "research.numenology.category.circle_3.home": "The third research circle — here I have written down how Numen energy interacts with and transforms materials under the influence of heat and catalysts. Two words: magical metallurgy.",
 
-// CODEX: CIRCLE I — FUNDAMENTALS
+  // CODEX: CIRCLE 0 — NATURAL SCIENCE
+  "research.numenology.natural_science.title": "Studies and Experiments",
+  "research.numenology.natural_science.page1": "If you are reading this, my work was not in vain. For years I gazed upon the stars and understood: on a cosmic scale, the world is permeated by a force. An invisible galactic energy. I named it Numen. My first experiments with it were terrifying.",
+  "research.numenology.natural_science.page2": "Alas, circumstances forced me to flee. I was unable to preserve my later discoveries — the valuable scrolls were burned, and my mind is clouded. But on these first pages I left the foundation. Fragments of simple observations of nature.",
+  "research.numenology.natural_science.page3": "Let this natural science be your shield before you delve into true magic. The path will be long. To organize your thoughts and record your discoveries, you will need a Writing Desk. Its blueprint I have left below.",
+
+  // CODEX: CIRCLE I — FUNDAMENTALS
   "research.numenology.first_contact_numen.title": "First Contact",
   "research.numenology.first_contact_numen.page1": "Holding this book in my hands, I finally dare to put into words what has troubled me these past days. The world around us is far more complex than it appears.",
   "research.numenology.first_contact_numen.page2": "I can clearly sense the presence of some invisible, supernatural force literally permeating the space around me.\nThis is not ordinary redstone, nor simply \"power\" for mechanisms in the conventional sense.",
@@ -235,8 +256,8 @@
   "research.numenology.flora.umbra_tree.desc": "Umbra Tree — A massive, awe-inspiring tree. It appears to actively absorb and filter the surrounding energy of the world.",
   "research.numenology.flora.lumen_tree.desc": "Lumen Tree — A bright and warm tree. The warmth radiating from it suggests it has a beneficial effect on the energy field around it."
 
-// CODEX: CIRCLE II — ALCHEMY
+  // CODEX: CIRCLE II — ALCHEMY
 
-// CODEX: CIRCLE III — METALLURGY
+  // CODEX: CIRCLE III — METALLURGY
 
 }

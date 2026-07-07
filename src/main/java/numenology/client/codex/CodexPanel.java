@@ -54,6 +54,7 @@ public class CodexPanel {
     }
 
     private enum Category {
+        NATURAL_SCIENCE,
         BASICS,        // Основы
         ALCHEMY,       // Алхимия
         METALLURGY     // Металлургия
@@ -79,6 +80,9 @@ public class CodexPanel {
     private final List<String> completedList = new ArrayList<>();
 
     private final List<Node> nodeLayout = List.of(
+            //0 круг
+            new Node("numenology:natural_science", 180, 45),
+            //1 круг
             new Node("numenology:first_contact_numen", 180, 45),
             new Node("numenology:hematite_processing", 180, 75),
             new Node("numenology:crucible_basics", 150, 75),
@@ -91,6 +95,8 @@ public class CodexPanel {
             new Node("numenology:heated_forge", 180, 105),
             new Node("numenology:molten_steel", 180, 135),
             new Node("numenology:research_tools", 180, 165)
+
+            //3 круг
 
     );
 
@@ -356,13 +362,46 @@ public class CodexPanel {
     }
 
     private boolean belongsToCategory(String id) {
+        // Определяем строковый ID категории (circle_0, circle_1 и т.д.) на основе текущего enum
+        String catId = switch (currentCategory) {
+            case NATURAL_SCIENCE -> "circle_0";
+            case BASICS -> "circle_1";
+            case ALCHEMY -> "circle_2";
+            case METALLURGY -> "circle_3";
+        };
 
-        // 🔥 Пока у нас только одна полноценная категория — Основы
-        if (currentCategory == Category.BASICS) {
-            return true;
+        MinecraftClient client = MinecraftClient.getInstance();
+        Identifier jsonPath = new Identifier("numenology", "numenology_codex/categories.json");
+
+        try {
+            Optional<Resource> resource = client.getResourceManager().getResource(jsonPath);
+            if (resource.isPresent()) {
+                try (InputStreamReader reader = new InputStreamReader(resource.get().getInputStream(), StandardCharsets.UTF_8)) {
+                    JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
+                    JsonArray categoriesArray = jsonObject.getAsJsonArray("categories");
+
+                    for (JsonElement element : categoriesArray) {
+                        JsonObject catObj = element.getAsJsonObject();
+
+                        // Ищем нужную категорию в JSON
+                        if (catId.equals(catObj.get("id").getAsString())) {
+                            if (catObj.has("research_ids")) {
+                                JsonArray researchIds = catObj.getAsJsonArray("research_ids");
+                                // Проверяем, содержит ли эта категория ID текущего исследования
+                                for (JsonElement resIdElement : researchIds) {
+                                    if (resIdElement.getAsString().equals(id)) {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
-        // 🔥 Остальные категории пока не реализованы — ничего не показываем
         return false;
     }
 
@@ -410,6 +449,29 @@ public class CodexPanel {
     }
 
     public boolean mouseClicked(double mouseX, double mouseY) {
+
+        if (state == State.CATEGORY) {
+            for (Node node : nodeLayout) {
+                // 🔥 ДОБАВИТЬ ЭТУ СТРОКУ: игнорируем ноды, не принадлежащие текущей вкладке
+                if (!belongsToCategory(node.id)) continue;
+
+                int nodeX = drawX + node.x;
+                int nodeY = drawY + node.y;
+
+                if (inside(mouseX, mouseY, nodeX, nodeY)) {
+                    NodeState nodeState = getNodeState(node.id);
+                    if (nodeState == NodeState.LOCKED) continue;
+
+                    if (nodeState == NodeState.COMPLETED) {
+                        selectedResearch = node.id;
+                        state = State.ENTRY;
+                    } else if (nodeState == NodeState.SUSPECTED) {
+                        selectedResearch = node.id;
+                    }
+                    return true;
+                }
+            }
+        }
 
         if (state == State.ENTRY) {
 
@@ -459,38 +521,7 @@ public class CodexPanel {
             }
         }
 
-        int mid = drawX + bookWidth / 2 - 6;
 
-        // 🔥 ТЕ ЖЕ КООРДИНАТЫ ЧТО И В renderCategory
-        int rightX = mid + 40;
-        int startX = rightX + 10;
-        int topY = drawY + 55;
-        int startY = topY + 10;
-        int spacing = 28;
-
-        if (state == State.CATEGORY) {
-            for (Node node : nodeLayout) {
-                int nodeX = drawX + node.x;
-                int nodeY = drawY + node.y;
-
-                if (inside(mouseX, mouseY, nodeX, nodeY)) {
-                    NodeState nodeState = getNodeState(node.id);
-
-                    // === ДОБАВЬ ЭТУ СТРОКУ ЗДЕСЬ (Примерно строка 529) ===
-                    if (nodeState == NodeState.LOCKED) continue;
-                    // ===================================================
-
-                    if (nodeState == NodeState.COMPLETED) {
-                        selectedResearch = node.id;
-                        state = State.ENTRY;
-                    } else if (nodeState == NodeState.SUSPECTED) {
-                        selectedResearch = node.id;
-                    }
-
-                    return true;
-                }
-            }
-        }
 
         if (state == State.ENTRY) {
             state = State.CATEGORY;
@@ -738,6 +769,7 @@ public class CodexPanel {
     }
     private String getCategoryShortName(Category cat) {
         return switch (cat) {
+            case NATURAL_SCIENCE -> "О";
             case BASICS -> "О";
             case ALCHEMY -> "А";
             case METALLURGY -> "М";
@@ -756,6 +788,7 @@ public class CodexPanel {
 
     private String getCategoryJsonKey(Category cat, String fieldName) {
         String catId = switch (cat) {
+            case NATURAL_SCIENCE -> "circle_0";
             case BASICS -> "circle_1";
             case ALCHEMY -> "circle_2";
             case METALLURGY -> "circle_3";

@@ -168,6 +168,38 @@ public class ModBlocks {
     public static final Block CANVAS_BED = registerBlock("canvas_bed",
             new CanvasBedBlock(FabricBlockSettings.copyOf(Blocks.WHITE_BED).nonOpaque()));
 
+
+
+    public static final Block HEATING_STATION = registerBlock("heating_station",
+            new HeatingStationBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).nonOpaque()));
+
+    public static final Block DISTILLATION_STILL = registerBlock("distillation_still",
+            new DistillationStillBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).nonOpaque()));
+
+    public static final Block COOLING_COIL = registerBlock("cooling_coil",
+            new CoolingCoilBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).nonOpaque()));
+
+    public static final Block DRAIN_TAP = registerBlock("drain_tap",
+            new DrainTapBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).nonOpaque()));
+
+    public static final Block ALCHEMICAL_PIPE = registerBlock(
+            "alchemical_pipe",
+            new AlchemicalPipeBlock(FabricBlockSettings.copyOf(Blocks.COPPER_BLOCK).nonOpaque())
+    );
+
+
+    public static final Block RUNIC_TABLE = registerBlock(
+            "runic_table",
+            new RunicTableBlock(AbstractBlock.Settings
+                    .create()
+                    .nonOpaque()
+                    .strength(2.5f)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.STONE)
+            )
+    );
+
+
     public static final Block NUMEN_SMELTERY = registerBlock(
             "numen_smeltery",
             new NumenSmelteryBlock(AbstractBlock.Settings
@@ -186,7 +218,7 @@ public class ModBlocks {
                     .strength(2.5f)
                     .requiresTool()
                     .sounds(BlockSoundGroup.STONE)
-                    .luminance(state -> 15)
+                    .luminance(state -> 10)
             )
     );
 

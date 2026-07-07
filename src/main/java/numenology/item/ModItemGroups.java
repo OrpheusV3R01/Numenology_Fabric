@@ -49,6 +49,12 @@ public class ModItemGroups {
                         entries.add(ModBlocks.DRYING_TABLE);
                         entries.add(ModBlocks.NUMEN_CRUCIBLE);
                         entries.add(ModBlocks.NUMEN_SMELTERY);
+                        entries.add(ModBlocks.HEATING_STATION);
+                        entries.add(ModBlocks.DISTILLATION_STILL);
+                        entries.add(ModBlocks.COOLING_COIL);
+                        entries.add(ModBlocks.ALCHEMICAL_PIPE);
+                        entries.add(ModBlocks.DRAIN_TAP);
+                        entries.add(ModBlocks.RUNIC_TABLE);
 
                         //Accessories and Tools
                         entries.add(ModItems.DUFFEL_BAG);
@@ -56,6 +62,11 @@ public class ModItemGroups {
                         entries.add(ModItems.NUMENOMETER);
                         entries.add(ModItems.MONOCULAR);
                         entries.add(ModItems.FOCUSING_GAUNTLET);
+                        entries.add(ModItems.JEWELERY_CHISEL);
+                        entries.add(ModItems.JEWELERY_HAMMER);
+                        entries.add(ModItems.JEWELERY_PLIERS);
+                        entries.add(ModItems.JEWELERY_TOOLS);
+                        entries.add(ModItems.CUTTING_TOOLS);
 
                         //Weapon and Tools
                         entries.add(ModItems.NUMEN_SWORD);
@@ -70,6 +81,7 @@ public class ModItemGroups {
                         entries.add(ModItems.NUMEN_STEEL_CHESTPLATE);
                         entries.add(ModItems.NUMEN_STEEL_LEGGINGS);
                         entries.add(ModItems.NUMEN_STEEL_BOOTS);
+                        entries.add(ModItems.LAMELLAR_HELMET);
                         entries.add(ModItems.LAMELLAR_CHESTPLATE);
                         entries.add(ModItems.LAMELLAR_LEGGINGS);
                         entries.add(ModItems.LAMELLAR_BOOTS);

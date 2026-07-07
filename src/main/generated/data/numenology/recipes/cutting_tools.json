@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "numenology:jewelery_chisel"
+    },
+    "H": {
+      "item": "numenology:jewelery_hammer"
+    }
+  },
+  "pattern": [
+    "   ",
+    "HC ",
+    "   "
+  ],
+  "result": {
+    "item": "numenology:cutting_tools"
+  },
+  "show_notification": true
+}

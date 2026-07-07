@@ -51,6 +51,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.LUMEN_STAIRS)
                 .add(ModBlocks.LUMEN_FENCE)
                 .add(ModBlocks.LUMEN_FENCE_GATE)
+                .add(ModBlocks.RUNIC_TABLE)
                 .add(ModBlocks.CANVAS_BED);
 
         // Тег для оград (чтобы они соединялись)
@@ -66,6 +67,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
 
+                .add(ModBlocks.RUNIC_TABLE)
                 .add(ModBlocks.NUMEN_ORE)
                 .add(ModBlocks.DEEPSLATE_NUMEN_ORE)
                 .add(ModBlocks.NUMEN_CLUSTER)

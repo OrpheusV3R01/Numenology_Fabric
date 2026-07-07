@@ -1,6 +1,13 @@
 {
   "categories": [
     {
+      "id": "circle_0",
+      "title_key": "research.numenology.category.circle_0",
+      "home_page_key": "research.numenology.category.circle_0.home",
+      "icon_item": "numenology:scriber_tools",
+      "research_ids": ["numenology:natural_science"]
+    },
+    {
       "id": "circle_1",
       "title_key": "research.numenology.category.circle_1",
       "home_page_key": "research.numenology.category.circle_1.home",

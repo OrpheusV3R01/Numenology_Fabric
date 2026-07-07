@@ -175,6 +175,21 @@ public class NumenologyClient implements ClientModInitializer {
 
         NumenHudRenderer.init();
 
+        // Регистрация приема пакета с данными чанка
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                new Identifier("numenology", "hud_sync_packet"),
+                (client, handler, buf, responseSender) -> {
+                    int energy = buf.readInt();
+                    int maxEnergy = buf.readInt();
+                    int miasma = buf.readInt();
+                    int stability = buf.readInt();
+
+                    client.execute(() -> {
+                        numenology.client.hud.NumenHudRenderer.updateClientData(energy, maxEnergy, miasma, stability);
+                    });
+                }
+        );
+
         System.out.println("[Numenology] Client HUD initialized!");
 
 // Твоя существующая строка регистрации рендерера (оставь её)
@@ -193,6 +208,10 @@ public class NumenologyClient implements ClientModInitializer {
                 ModScreenHandlers.NUMEN_SMELTERY,
                 NumenSmelteryScreen::new
         );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RUNIC_TABLE, RenderLayer.getTranslucent());
+
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DISTILLATION_STILL, RenderLayer.getTranslucent());
 
         // =========================
         // 🔥 GUI РЕГИСТРАЦИЯ (ВОТ ЧЕГО НЕ ХВАТАЛО)

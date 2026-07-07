@@ -8,6 +8,7 @@ import net.minecraft.data.server.recipe.*;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
 
 import java.util.function.Consumer;
@@ -173,6 +174,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.LEATHER), conditionsFromItem(Items.LEATHER))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_plate"));
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_HELMET, 1)
+                .pattern("LLL")
+                .pattern("L L")
+                .pattern("   ")
+                .input('L', ModItems.LAMELLAR_PLATE)
+                .criterion(hasItem(ModItems.LAMELLAR_PLATE), conditionsFromItem(ModItems.LAMELLAR_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "lamellar_helmet"));
+
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_CHESTPLATE, 1)
                 .pattern("L L")
                 .pattern("LLL")
@@ -273,6 +283,69 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.COBBLESTONE), conditionsFromItem(Items.COBBLESTONE))
                 .criterion(hasItem(Items.CAMPFIRE), conditionsFromItem(Items.CAMPFIRE))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "drying_table"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.RUNIC_TABLE, 1)
+                .pattern("TLB")
+                .pattern("WNW")
+                .pattern("WSW")
+                .input('T', ModItems.CUTTING_TOOLS)
+                .input('L', ModItems.FOCUSING_LENS)
+                .input('N', ModBlocks.NUMEN_BRICKS)
+                .input('W', ModBlocks.UMBRA_PLANKS)
+                .input('S', Items.SMOOTH_STONE_SLAB)
+                .input('B', Items.BOOK)
+                .criterion(hasItem(ModItems.FOCUSING_LENS), conditionsFromItem(ModItems.FOCUSING_LENS))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "runic_table"));
+
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.JEWELERY_PLIERS, 1)
+                .pattern("I I")
+                .pattern(" I ")
+                .pattern("W W")
+                .input('I', ModItems.NUMEN_STEEL_INGOT)
+                .input('W', ItemTags.PLANKS)
+                .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "jewelery_pliers"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.JEWELERY_HAMMER, 1)
+                .pattern("III")
+                .pattern(" I ")
+                .pattern(" W ")
+                .input('I', ModItems.NUMEN_STEEL_INGOT)
+                .input('W', ItemTags.PLANKS)
+                .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "jewelery_hammer"));
+
+
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.JEWELERY_CHISEL, 1)
+                .pattern("  I")
+                .pattern(" I ")
+                .pattern("W  ")
+                .input('I', ModItems.NUMEN_STEEL_INGOT)
+                .input('W', ItemTags.PLANKS)
+                .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "jewelery_chisel"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.JEWELERY_TOOLS, 1)
+                .pattern("   ")
+                .pattern("HP ")
+                .pattern("   ")
+                .input('H', ModItems.JEWELERY_HAMMER)
+                .input('P', ModItems.JEWELERY_PLIERS)
+                .criterion(hasItem(ModItems.JEWELERY_HAMMER), conditionsFromItem(ModItems.JEWELERY_HAMMER))
+                .criterion(hasItem(ModItems.JEWELERY_PLIERS), conditionsFromItem(ModItems.JEWELERY_PLIERS))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "jewelery_tools"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.CUTTING_TOOLS, 1)
+                .pattern("   ")
+                .pattern("HC ")
+                .pattern("   ")
+                .input('H', ModItems.JEWELERY_HAMMER)
+                .input('C', ModItems.JEWELERY_CHISEL)
+                .criterion(hasItem(ModItems.JEWELERY_HAMMER), conditionsFromItem(ModItems.JEWELERY_HAMMER))
+                .criterion(hasItem(ModItems.JEWELERY_CHISEL), conditionsFromItem(ModItems.JEWELERY_CHISEL))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "cutting_tools"));
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.NUMEN_STEEL_BOOTS, 1)
                 .pattern("   ")

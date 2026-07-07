@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "numenology:numen_steel_ingot"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "  I",
+    " I ",
+    "W  "
+  ],
+  "result": {
+    "item": "numenology:jewelery_chisel"
+  },
+  "show_notification": true
+}

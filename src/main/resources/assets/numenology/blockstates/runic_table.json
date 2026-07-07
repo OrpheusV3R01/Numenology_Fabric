@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "numenology:block/runic_table" },
+    "facing=south": { "model": "numenology:block/runic_table", "y": 180 },
+    "facing=west":  { "model": "numenology:block/runic_table", "y": 270 },
+    "facing=east":  { "model": "numenology:block/runic_table", "y": 90 }
+  }
+}

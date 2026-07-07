@@ -19,6 +19,12 @@ public class KnowledgeRegistry {
 
     static {
 
+        // 🔹 Естествознание — БАЗОВОЕ ИССЛЕДОВАНИЕ
+        register(new KnowledgeEntry(
+                "numenology:natural_science",
+                List.of()
+        ));
+
         // 🔹 БАЗА — первый контакт
         register(new KnowledgeEntry(
                 "numenology:first_contact_numen",
@@ -100,6 +106,9 @@ public class KnowledgeRegistry {
 
     public static ItemStack getIcon(String id) {
         return switch (id) {
+            //Круг исследований 0
+            case "numenology:natural_science" -> new ItemStack(ModItems.SCRIBER_TOOLS);
+            //Круг исследований 1
             case "numenology:first_contact_numen" -> new ItemStack(ModItems.NUMEN_CODEX);
             case "numenology:hematite_processing" -> new ItemStack(ModBlocks.HEMATITE_BLOCK);
             case "numenology:magic_flora" -> new ItemStack(ModBlocks.NUMEN_SAPLING);
