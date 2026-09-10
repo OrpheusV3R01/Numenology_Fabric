@@ -98,6 +98,47 @@ public class KnowledgeRegistry {
                 "numenology:research_tools",
                 List.of("numenology:molten_steel")
         ));
+// =========================
+        // ⚙️ КРУГ 0: ЕСТЕСТВОЗНАНИЕ
+        // =========================
+        register(new KnowledgeEntry(
+                "numenology:mechanical_pressing",
+                List.of("numenology:natural_science")
+        ));
+
+        // =========================
+        // 🧪 КРУГ II: АЛХИМИЯ
+        // =========================
+        // Самостоятельное исследование кулинарии (требует только Трансмутацию)
+        register(new KnowledgeEntry(
+                "numenology:miraculous_cooking",
+                List.of("numenology:numen_transmutation_tier1")
+        ));
+
+        // Основная ветка брожения (теперь соединена с Трансмутацией)
+        register(new KnowledgeEntry(
+                "numenology:intoxicating_aroma",
+                List.of("numenology:numen_transmutation_tier1",
+                        "numenology:mechanical_pressing")
+        ));
+
+        // Ветка перегонки
+        register(new KnowledgeEntry(
+                "numenology:fractional_distillation",
+                List.of("numenology:intoxicating_aroma")
+        ));
+
+        // Синтез
+        register(new KnowledgeEntry(
+                "numenology:magnetic_synthesis",
+                List.of("numenology:fractional_distillation")
+        ));
+
+        // Боевые экстракты
+        register(new KnowledgeEntry(
+                "numenology:lethal_drinks",
+                List.of("numenology:fractional_distillation")
+        ));
 
     }
 
@@ -119,6 +160,12 @@ public class KnowledgeRegistry {
             case "numenology:research_tools" -> new ItemStack(ModItems.MONOCULAR);
             case "numenology:crucible_basics" -> new ItemStack(ModBlocks.NUMEN_CRUCIBLE);
             case "numenology:numen_transmutation_tier1" -> new ItemStack(ModItems.SLAG);
+            case "numenology:mechanical_pressing" -> new ItemStack(ModBlocks.PRESS_PLATFORM);
+            case "numenology:intoxicating_aroma" -> new ItemStack(ModBlocks.FERMENTATION_BARREL);
+            case "numenology:miraculous_cooking" -> new ItemStack(ModItems.TURQUOISE_JAM_SANDWICH);
+            case "numenology:fractional_distillation" -> new ItemStack(ModBlocks.DISTILLATION_STILL);
+            case "numenology:magnetic_synthesis" -> new ItemStack(ModBlocks.MAGNETIC_MIXER);
+            case "numenology:lethal_drinks" -> new ItemStack(ModItems.GLASS_VIAL);
             default -> new ItemStack(Items.BARRIER);
         };
     }

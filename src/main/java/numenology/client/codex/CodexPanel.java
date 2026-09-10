@@ -6,11 +6,9 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.text.OrderedText;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import numenology.research.KnowledgeManager;
 import numenology.research.KnowledgeRegistry;
@@ -32,15 +30,14 @@ public class CodexPanel {
     private final int bookWidth = 256;
     private final int bookHeight = 256;
 
-
     private List<BookPage> cachedPages = new ArrayList<>();
     private String cachedResearch = null;
 
     private static final Identifier PAGE_BUTTONS =
             new Identifier("numenology", "textures/gui/page_buttons.png");
 
-    private Map<String, Node> nodeMap;
-
+    private static final Identifier NODE_STAMPS =
+            new Identifier("numenology", "textures/gui/node_stamps.png");
 
     private enum State {
         CATEGORY,
@@ -66,11 +63,13 @@ public class CodexPanel {
 
     private static class Node {
         String id;
+        Category category; // Локальная привязка к кругу
         int x;
         int y;
 
-        Node(String id, int x, int y) {
+        Node(String id, Category category, int x, int y) {
             this.id = id;
+            this.category = category;
             this.x = x;
             this.y = y;
         }
@@ -80,26 +79,41 @@ public class CodexPanel {
     private final List<String> completedList = new ArrayList<>();
 
     private final List<Node> nodeLayout = List.of(
-            //0 круг
-            new Node("numenology:natural_science", 180, 45),
-            //1 круг
-            new Node("numenology:first_contact_numen", 180, 45),
-            new Node("numenology:hematite_processing", 180, 75),
-            new Node("numenology:crucible_basics", 150, 75),
-            new Node("numenology:numen_transmutation_tier1", 150, 105),
+            // ==========================================
+            // 0 КРУГ: ЕСТЕСТВОЗНАНИЕ
+            // ==========================================
+            new Node("numenology:natural_science", Category.NATURAL_SCIENCE, 180, 45),
+            new Node("numenology:mechanical_pressing", Category.NATURAL_SCIENCE, 180, 85),
 
-            new Node("numenology:magic_flora", 210, 50),
-            new Node("numenology:nodes_and_aspects", 210, 80),
-            new Node("numenology:force_unleashed", 210, 110),
+            // ==========================================
+            // 1 КРУГ: ОСНОВЫ
+            // ==========================================
+            new Node("numenology:first_contact_numen", Category.BASICS, 180, 45),
+            new Node("numenology:hematite_processing", Category.BASICS, 180, 75),
+            new Node("numenology:crucible_basics", Category.BASICS, 150, 75),
+            new Node("numenology:numen_transmutation_tier1", Category.BASICS, 150, 105),
 
-            new Node("numenology:heated_forge", 180, 105),
-            new Node("numenology:molten_steel", 180, 135),
-            new Node("numenology:research_tools", 180, 165)
+            new Node("numenology:magic_flora", Category.BASICS, 210, 50),
+            new Node("numenology:nodes_and_aspects", Category.BASICS, 210, 80),
+            new Node("numenology:force_unleashed", Category.BASICS, 210, 110),
 
-            //3 круг
+            new Node("numenology:heated_forge", Category.BASICS, 180, 105),
+            new Node("numenology:molten_steel", Category.BASICS, 180, 135),
+            new Node("numenology:research_tools", Category.BASICS, 180, 165),
 
+            // ==========================================
+            // 2 КРУГ: АЛХИМИЯ
+            // ==========================================
+            // Родительская нода-дубликат для ветки кулинарии (слева сверху)
+            new Node("numenology:numen_transmutation_tier1", Category.ALCHEMY, 180, 105),
+            new Node("numenology:miraculous_cooking", Category.ALCHEMY, 150, 95),
+
+            // Основная ветка брожения и перегонки (справа)
+            new Node("numenology:intoxicating_aroma", Category.ALCHEMY, 200, 75),
+            new Node("numenology:fractional_distillation", Category.ALCHEMY, 190, 45),
+            new Node("numenology:magnetic_synthesis", Category.ALCHEMY, 160, 45),
+            new Node("numenology:lethal_drinks", Category.ALCHEMY, 150, 70)
     );
-
 
     private String selectedResearch = null;
     private int pageIndex = 0;
@@ -109,20 +123,30 @@ public class CodexPanel {
         this.y = y;
         this.width = width;
         this.height = height;
+    }
 
-        nodeMap = nodeLayout.stream()
-                .collect(java.util.stream.Collectors.toMap(n -> n.id, n -> n));
+    private Node findNode(Category cat, String id) {
+        for (Node node : nodeLayout) {
+            if (node.category == cat && node.id.equals(id)) {
+                return node;
+            }
+        }
+        return null;
     }
 
     private void drawPageButtons(DrawContext ctx, int mouseX, int mouseY) {
 
-        final float scale = 0.65f;
-        int buttonSize = (int)(64 * scale);
+        final float scale = 1.0f;
+        int buttonSize = 64; // При масштабе 1.0f ширина кнопки равна 64 px
 
-        int leftX = drawX + 20;
-        int rightX = drawX + bookWidth - 60;
+        // === КООРДИНАТЫ СТРЕЛОК (меняйте числа от 0 до 256) ===
+        int leftButtonX = - 23;   // Смещение левой стрелки от левого края (20 px)
+        int rightButtonX = 221; // Смещение правой стрелки (256 - 64 - 20 = 172 px)
+        int buttonsY = 140;     // Смещение обеих стрелок по высоте (вниз)
 
-        int y = drawY + 162;
+        int leftX = drawX + leftButtonX;
+        int rightX = drawX + rightButtonX;
+        int y = drawY + buttonsY;
 
         // ===== ЛЕВАЯ КНОПКА =====
         boolean leftEnabled = pageIndex > 0;
@@ -137,7 +161,6 @@ public class CodexPanel {
         if (!leftEnabled) vLeft = 128;
         else if (leftHovered) vLeft = 64;
         else vLeft = 0;
-
 
         ctx.getMatrices().push();
         ctx.getMatrices().translate(leftX, y, 0);
@@ -160,7 +183,6 @@ public class CodexPanel {
         if (!rightEnabled) vRight = 128;
         else if (rightHovered) vRight = 64;
         else vRight = 0;
-
 
         ctx.getMatrices().push();
         ctx.getMatrices().translate(rightX, y, 0);
@@ -189,15 +211,13 @@ public class CodexPanel {
         drawX = x + (width - bookWidth) / 2;
         drawY = y + (height - bookHeight) / 2;
 
-        // 🔥 ИЗМЕНЕНО: новая текстура 512x512
         Identifier texture = new Identifier("numenology", "textures/gui/codex_book.png");
 
-        // Рисуем кусок 256x256 из позиции (0, 0) текстуры 512x512
         ctx.drawTexture(texture,
-                drawX, drawY,           // позиция на экране
-                0, 0,                   // U, V — начало в текстуре
-                bookWidth, bookHeight,  // 256, 256
-                512, 512);              // размер всей текстуры
+                drawX, drawY,
+                0, 0,
+                bookWidth, bookHeight,
+                512, 512);
 
         int mid = drawX + bookWidth / 2 - 6;
 
@@ -214,8 +234,6 @@ public class CodexPanel {
         }
     }
 
-
-
     private void setCategory(Category category) {
         this.currentCategory = category;
         this.selectedResearch = null;
@@ -231,13 +249,9 @@ public class CodexPanel {
         int topY = drawY + 45;
         int maxWidth = (bookWidth / 2) - 40;
 
-        // Переменная динамического ключа (Берем из твоего нового метода)
         Text titleText = Text.translatable(getCategoryJsonKey(currentCategory, "title_key"));
-
-        // ВОТ ЭТА СТРОКА ДОЛЖНА БЫТЬ ТУТ:
         float titleScale = 0.9f;
 
-        // Отрисовываем заголовок
         drawWrappedScaledText(ctx, tr,
                 titleText,
                 leftX,
@@ -247,14 +261,10 @@ public class CodexPanel {
                 titleScale
         );
 
-        // Расчет высоты заголовка для динамического отступа
         int scaledTitleWidth = (int)(maxWidth / titleScale);
         var titleLines = tr.wrapLines(titleText, scaledTitleWidth);
-
-        // Высота = (кол-во строк * высота шрифта) * масштаб + небольшой запас
         int titleHeight = (int)(titleLines.size() * (tr.fontHeight + 2) * titleScale);
 
-        // Отрисовка описания с учетом высоты заголовка
         int descY = topY + titleHeight + 8;
 
         drawWrappedScaledText(ctx, tr,
@@ -266,47 +276,56 @@ public class CodexPanel {
                 0.7f
         );
 
-        // ... Дальше идет твой старый неизмененный код рендера линий и нод ...
-
         // РЕНДЕР ЛИНИЙ (ДО НОД)
         for (Node node : nodeLayout) {
+            if (node.category != currentCategory) continue;
             if (!belongsToCategory(node.id)) continue;
 
-            // ПРАВКА: Если нода еще LOCKED, линию к ней не ведем
             if (getNodeState(node.id) == NodeState.LOCKED) continue;
 
             var entry = KnowledgeRegistry.get(node.id);
             if (entry == null) continue;
 
             for (String depId : entry.requirements) {
-                Node parent = nodeMap.get(depId);
+                Node parent = findNode(currentCategory, depId);
                 if (parent == null) continue;
                 if (!belongsToCategory(parent.id)) continue;
 
-                // ПРАВКА: Рисуем связь, только если родительское исследование тоже открыто
                 if (getNodeState(parent.id) != NodeState.LOCKED) {
                     drawConnection(ctx, node, parent);
                 }
             }
         }
 
-        // РЕНДЕР НОД
+        // 1. РЕНДЕР ВСЕХ НОД
         for (Node node : nodeLayout) {
+            if (node.category != currentCategory) continue;
             if (!belongsToCategory(node.id)) continue;
-
-            // ПРАВКА: Скрываем ноду полностью, если она еще не "заподозрена" (LOCKED)
             if (getNodeState(node.id) == NodeState.LOCKED) continue;
 
             int nodeX = drawX + node.x;
             int nodeY = drawY + node.y;
 
-            drawNode(ctx, tr,
-                    node.id,
-                    nodeX,
-                    nodeY,
-                    mouseX,
-                    mouseY
-            );
+            drawNode(ctx, tr, node.id, nodeX, nodeY, mouseX, mouseY);
+        }
+
+        // 2. ФИНАЛЬНЫЙ ПРОХОД: РЕНДЕР ПОДСКАЗКИ ПОВЕРХ ВСЕГО
+        for (Node node : nodeLayout) {
+            if (node.category != currentCategory) continue;
+            if (!belongsToCategory(node.id)) continue;
+            if (getNodeState(node.id) == NodeState.LOCKED) continue;
+
+            int nodeX = drawX + node.x;
+            int nodeY = drawY + node.y;
+
+            // Проверяем наведение по размеру марки 24x24
+            if (mouseX >= nodeX - 4 && mouseX <= nodeX + 20 &&
+                    mouseY >= nodeY - 4 && mouseY <= nodeY + 20) {
+
+                Text title = Text.translatable(KnowledgeRegistry.getTitleKey(node.id));
+                drawNodeTooltip(ctx, tr, title, mouseX, mouseY);
+                break; // Нашли активную ноду — больше искать не нужно
+            }
         }
     }
 
@@ -314,7 +333,6 @@ public class CodexPanel {
         if (selectedResearch == null) return;
         TextRenderer tr = MinecraftClient.getInstance().textRenderer;
 
-        // Загрузка через JSON
         if (!selectedResearch.equals(cachedResearch)) {
             cachedResearch = selectedResearch;
             cachedPages = loadResearchPages(selectedResearch);
@@ -324,7 +342,6 @@ public class CodexPanel {
         int leftX = drawX + 40;
         int topY = drawY + 45;
 
-        // Заголовок рисуем ТОЛЬКО на первой странице (pageIndex == 0)
         if (pageIndex == 0) {
             drawWrappedScaledTextCentered(ctx, tr,
                     Text.translatable(KnowledgeRegistry.getTitleKey(selectedResearch)),
@@ -336,8 +353,8 @@ public class CodexPanel {
             );
         }
 
-        int firstPageOffset = drawY + 70; // Там, где заголовок
-        int standardPageOffset = drawY + 50; // Где заголовка нет
+        int firstPageOffset = drawY + 70;
+        int standardPageOffset = drawY + 50;
 
         // 1. Левая страница
         if (pageIndex < cachedPages.size()) {
@@ -347,9 +364,6 @@ public class CodexPanel {
 
         // 2. Правая страница
         if (pageIndex + 1 < cachedPages.size()) {
-            // Если это страница 1 (разворот 0-1), то правая тоже под заголовком?
-            // Или только 0-я страница имеет заголовок?
-            // Если заголовок только на 0-й:
             int y = standardPageOffset;
             cachedPages.get(pageIndex + 1).render(ctx, tr, drawX, y, mouseX, mouseY, true);
         }
@@ -362,7 +376,6 @@ public class CodexPanel {
     }
 
     private boolean belongsToCategory(String id) {
-        // Определяем строковый ID категории (circle_0, circle_1 и т.д.) на основе текущего enum
         String catId = switch (currentCategory) {
             case NATURAL_SCIENCE -> "circle_0";
             case BASICS -> "circle_1";
@@ -383,11 +396,9 @@ public class CodexPanel {
                     for (JsonElement element : categoriesArray) {
                         JsonObject catObj = element.getAsJsonObject();
 
-                        // Ищем нужную категорию в JSON
                         if (catId.equals(catObj.get("id").getAsString())) {
                             if (catObj.has("research_ids")) {
                                 JsonArray researchIds = catObj.getAsJsonArray("research_ids");
-                                // Проверяем, содержит ли эта категория ID текущего исследования
                                 for (JsonElement resIdElement : researchIds) {
                                     if (resIdElement.getAsString().equals(id)) {
                                         return true;
@@ -410,15 +421,16 @@ public class CodexPanel {
                           int mouseX, int mouseY) {
 
         NodeState state = getNodeState(id);
-
-        boolean hovered =
-                mouseX >= nodeX && mouseX <= nodeX + 16 &&
-                        mouseY >= nodeY && mouseY <= nodeY + 16;
+        if (state == NodeState.LOCKED) return;
 
         ItemStack stack = KnowledgeRegistry.getIcon(id);
 
-        switch (state) {
+        // 1. Отрисовка подложки-марки
+        int stampV = (state == NodeState.COMPLETED) ? 24 : 0;
+        ctx.drawTexture(NODE_STAMPS, nodeX - 4, nodeY - 4, 0, stampV, 24, 24, 24, 48);
 
+        // 2. Отрисовка предмета
+        switch (state) {
             case COMPLETED -> ctx.drawItem(stack, nodeX, nodeY);
 
             case SUSPECTED -> {
@@ -431,28 +443,51 @@ public class CodexPanel {
                 ctx.fill(nodeX, nodeY, nodeX + 16, nodeY + 16, (alpha << 24));
             }
 
-            case LOCKED -> {
-                ctx.fill(nodeX, nodeY, nodeX + 16, nodeY + 16, 0xFFAAAAAA);
-                ctx.drawText(tr, "?", nodeX + 5, nodeY + 4, 0x333333, false);
-            }
+            case LOCKED -> {}
+        }
+    }
+
+    private void drawNodeTooltip(DrawContext ctx, TextRenderer tr, Text text, int mouseX, int mouseY) {
+        int padding = 4;
+        int textWidth = tr.getWidth(text);
+        int textHeight = tr.fontHeight;
+
+        // Позиция всплывающего окна чуть правее и ниже курсора
+        int tooltipX = mouseX + 8;
+        int tooltipY = mouseY - 6;
+
+        int boxWidth = textWidth + padding * 2;
+        int boxHeight = textHeight + padding * 2;
+
+        // Защита от вылета за правый край экрана
+        if (tooltipX + boxWidth > drawX + bookWidth) {
+            tooltipX = mouseX - boxWidth - 4;
         }
 
-        if (hovered) {
-            drawScaledText(ctx, tr,
-                    Text.translatable(KnowledgeRegistry.getTitleKey(id)),
-                    nodeX + 20,
-                    nodeY,
-                    0x000000,
-                    0.7f
-            );
-        }
+        ctx.getMatrices().push();
+        // z = 400 гарантирует, что подсказка будет выше любых иконок предметов
+        ctx.getMatrices().translate(0, 0, 400.0f);
+
+        // 1. Рамка и фон подложки (стиль пергаментной записки)
+        int bgBorder = 0xFF5A4A3A; // Темно-коричневый чернильный контур
+        int bgColor   = 0xFFF1E6D0; // Светлый винтажный пергамент
+
+        // Внешняя рамка
+        ctx.fill(tooltipX - 1, tooltipY - 1, tooltipX + boxWidth + 1, tooltipY + boxHeight + 1, bgBorder);
+        // Внутреннее поле
+        ctx.fill(tooltipX, tooltipY, tooltipX + boxWidth, tooltipY + boxHeight, bgColor);
+
+        // 2. Сам текст (темно-серый/чернильный цвет)
+        ctx.drawText(tr, text, tooltipX + padding, tooltipY + padding, 0x2A2015, false);
+
+        ctx.getMatrices().pop();
     }
 
     public boolean mouseClicked(double mouseX, double mouseY) {
 
         if (state == State.CATEGORY) {
             for (Node node : nodeLayout) {
-                // 🔥 ДОБАВИТЬ ЭТУ СТРОКУ: игнорируем ноды, не принадлежащие текущей вкладке
+                if (node.category != currentCategory) continue;
                 if (!belongsToCategory(node.id)) continue;
 
                 int nodeX = drawX + node.x;
@@ -475,14 +510,14 @@ public class CodexPanel {
 
         if (state == State.ENTRY) {
 
-            final float scale = 0.65f;
-            int buttonSize = (int)(64 * scale);
+            int buttonSize = 64;
 
-            int leftX = drawX + 20;
-            int rightX = drawX + bookWidth - 60;
-            int y = drawY + 165;
+            // Координаты берем точно такие же, как в drawPageButtons:
+            int leftX = drawX - 23;
+            int rightX = drawX + 221;
+            int y = drawY + 140;
 
-            // ←
+            // ← Левая кнопка
             if (mouseX >= leftX && mouseX <= leftX + buttonSize &&
                     mouseY >= y && mouseY <= y + buttonSize) {
                 if (pageIndex > 0) {
@@ -491,8 +526,7 @@ public class CodexPanel {
                 return true;
             }
 
-            // →
-            // →
+            // → Правая кнопка (заменено rightY на y)
             if (mouseX >= rightX && mouseX <= rightX + buttonSize &&
                     mouseY >= y && mouseY <= y + buttonSize) {
                 if (pageIndex + 2 < cachedPages.size()) {
@@ -520,8 +554,6 @@ public class CodexPanel {
                 return true;
             }
         }
-
-
 
         if (state == State.ENTRY) {
             state = State.CATEGORY;
@@ -557,8 +589,6 @@ public class CodexPanel {
                                 String recipeId = pageObj.get("recipe").getAsString();
                                 String textKey = pageObj.has("text") ? pageObj.get("text").getAsString() : "";
 
-
-                                // Читаем смещения из JSON. Если их нет в файле исследования — по дефолту будет 0
                                 int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
                                 int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
 
@@ -574,7 +604,6 @@ public class CodexPanel {
                                 int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
                                 int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
 
-                                // Читаем масштаб, если его нет — ставим по умолчанию 1.0f (100% размер)
                                 float scale = pageObj.has("scale") ? pageObj.get("scale").getAsFloat() : 1.0f;
 
                                 pages.add(new ImagePage(textKey, imagePath, imgWidth, imgHeight, xOffset, yOffset, scale));
@@ -583,7 +612,6 @@ public class CodexPanel {
                     }
                 }
             } else {
-                // Если файла нет, используем старый ключ по умолчанию
                 pages.add(new TextPage(KnowledgeRegistry.getDescKey(researchId)));
             }
         } catch (Exception e) {
@@ -599,7 +627,7 @@ public class CodexPanel {
     }
 
     private boolean inside(double mx, double my, int x, int y) {
-        return mx >= x && mx <= x + 16 && my >= y && my <= y + 16;
+        return mx >= x - 4 && mx <= x + 20 && my >= y - 4 && my <= y + 20;
     }
 
     public String getSelectedResearch() {
@@ -648,7 +676,8 @@ public class CodexPanel {
             int x = x1 + dx * i / steps;
             int y = y1 + dy * i / steps;
 
-            ctx.fill(x, y, x + 1, y + 1, 0xFF444444);
+            // 0xFF5A4A3A — чернильно-коричневый цвет линий под цвет марки
+            ctx.fill(x, y, x + 1, y + 1, 0xFF648CD1);
         }
     }
 
@@ -673,7 +702,6 @@ public class CodexPanel {
             );
             offsetY += (int)((tr.fontHeight + 2));
         }
-
 
         ctx.getMatrices().pop();
     }
@@ -757,7 +785,7 @@ public class CodexPanel {
             if (!icon.isEmpty()) {
                 ctx.getMatrices().push();
 
-                float scale = 0.75f; // уменьшаем (0.75 = 75%)
+                float scale = 0.75f;
                 ctx.getMatrices().translate(tabX + 10, y + 4, 0);
                 ctx.getMatrices().scale(scale, scale, 1f);
 
@@ -767,6 +795,7 @@ public class CodexPanel {
             }
         }
     }
+
     private String getCategoryShortName(Category cat) {
         return switch (cat) {
             case NATURAL_SCIENCE -> "О";
@@ -816,8 +845,6 @@ public class CodexPanel {
             e.printStackTrace();
         }
 
-        // Запасной вариант, если JSON не прочитался
         return "numenology.category.basics.title";
     }
-
 }

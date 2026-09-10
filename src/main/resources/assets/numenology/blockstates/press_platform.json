@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,has_jug=false": { "model": "numenology:block/press_platform" },
+    "facing=east,has_jug=false": { "model": "numenology:block/press_platform", "y": 90 },
+    "facing=south,has_jug=false": { "model": "numenology:block/press_platform", "y": 180 },
+    "facing=west,has_jug=false": { "model": "numenology:block/press_platform", "y": 270 },
+
+    "facing=north,has_jug=true": { "model": "numenology:block/press_platform_with_jug" },
+    "facing=east,has_jug=true": { "model": "numenology:block/press_platform_with_jug", "y": 90 },
+    "facing=south,has_jug=true": { "model": "numenology:block/press_platform_with_jug", "y": 180 },
+    "facing=west,has_jug=true": { "model": "numenology:block/press_platform_with_jug", "y": 270 }
+  }
+}

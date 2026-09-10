@@ -1,0 +1,14 @@
+{
+  "type": "numenology:fermentation",
+  "base_juice": {
+    "item": "numenology:turquoise_juice_jug"
+  },
+  "catalyst": {
+    "item": "numenology:numen_resin"
+  },
+  "time": 7200,
+  "result": {
+    "item": "numenology:turquoise_brew",
+    "count": 1
+  }
+}

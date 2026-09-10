@@ -1,0 +1,14 @@
+{
+  "type": "numenology:pressing",
+  "head": "HEMATITE",
+  "mold": {
+    "item": "numenology:clay_jug"
+  },
+  "input": {
+    "tag": "numenology:turquoise_sources"
+  },
+  "output": {
+    "item": "numenology:turquoise_juice_jug",
+    "count": 1
+  }
+}

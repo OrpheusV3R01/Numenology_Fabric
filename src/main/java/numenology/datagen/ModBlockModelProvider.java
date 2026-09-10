@@ -204,5 +204,28 @@ public class ModBlockModelProvider extends FabricModelProvider {
         generator.register(ModItems.IMBUED_LEATHER, Models.GENERATED);
         generator.register(ModItems.NUMEN_FABRIC, Models.GENERATED);
         generator.register(ModBlocks.CANVAS_BED.asItem(), Models.GENERATED);
+        generator.register(ModItems.GLASS_VIAL, Models.GENERATED);
+        generator.register(ModItems.TURQUOISE_BREW, Models.GENERATED);
+
+        // 1. Плодовая группа
+        generator.register(ModItems.FRUIT_JUICE_JUG, Models.GENERATED);
+        generator.register(ModItems.FRUIT_MASH_JUG, Models.GENERATED);
+        generator.register(ModItems.FRUIT_ETHER_FLASK, Models.GENERATED);
+        generator.register(ModItems.FRUIT_ALCOHOL_FLASK, Models.GENERATED);
+        generator.register(ModItems.FRUIT_OIL_FLASK, Models.GENERATED);
+
+        // 2. Полевая группа
+        generator.register(ModItems.FIELD_NECTAR_JUG, Models.GENERATED);
+        generator.register(ModItems.FIELD_MASH_JUG, Models.GENERATED);
+        generator.register(ModItems.FIELD_ETHER_FLASK, Models.GENERATED);
+        generator.register(ModItems.FIELD_ALCOHOL_FLASK, Models.GENERATED);
+        generator.register(ModItems.FIELD_OIL_FLASK, Models.GENERATED);
+
+        // 3. Бирюзовая группа
+        generator.register(ModItems.TURQUOISE_JUICE_JUG, Models.GENERATED);
+        generator.register(ModItems.TURQUOISE_MASH_JUG, Models.GENERATED);
+        generator.register(ModItems.TURQUOISE_ETHER_FLASK, Models.GENERATED);
+        generator.register(ModItems.TURQUOISE_ALCOHOL_FLASK, Models.GENERATED);
+        generator.register(ModItems.TURQUOISE_OIL_FLASK, Models.GENERATED);
     }
 }

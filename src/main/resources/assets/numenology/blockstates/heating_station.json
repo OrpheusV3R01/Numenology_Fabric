@@ -1,8 +1,18 @@
 {
   "variants": {
-    "facing=north": { "model": "numenology:block/heating_station" },
-    "facing=east": { "model": "numenology:block/heating_station", "y": 90 },
-    "facing=south": { "model": "numenology:block/heating_station", "y": 180 },
-    "facing=west": { "model": "numenology:block/heating_station", "y": 270 }
+    "facing=north,heat_level=low":    { "model": "numenology:block/heating_station_low" },
+    "facing=east,heat_level=low":     { "model": "numenology:block/heating_station_low", "y": 90 },
+    "facing=south,heat_level=low":    { "model": "numenology:block/heating_station_low", "y": 180 },
+    "facing=west,heat_level=low":     { "model": "numenology:block/heating_station_low", "y": 270 },
+
+    "facing=north,heat_level=medium": { "model": "numenology:block/heating_station_medium" },
+    "facing=east,heat_level=medium":  { "model": "numenology:block/heating_station_medium", "y": 90 },
+    "facing=south,heat_level=medium": { "model": "numenology:block/heating_station_medium", "y": 180 },
+    "facing=west,heat_level=medium":  { "model": "numenology:block/heating_station_medium", "y": 270 },
+
+    "facing=north,heat_level=high":   { "model": "numenology:block/heating_station_high" },
+    "facing=east,heat_level=high":    { "model": "numenology:block/heating_station_high", "y": 90 },
+    "facing=south,heat_level=high":   { "model": "numenology:block/heating_station_high", "y": 180 },
+    "facing=west,heat_level=high":    { "model": "numenology:block/heating_station_high", "y": 270 }
   }
 }

@@ -1,6 +1,44 @@
 {
 // ВКЛАДКА ТВОРЧЕСКОГО РЕЖИМА,
   "itemgroup.numenology": "Нуменология",
+  "itemgroup.numenology_alchemy": "Нуменология: Алхимия",
+
+//  СООБЩЕНИЯ-ОПОВЕЩЕНИЯ
+  "message.numenology.heating_station.changed.low": "§6[Нагреватель] §aУстановлен слабый нагрев",
+  "message.numenology.heating_station.changed.medium": "§6[Нагреватель] §eУстановлен средний нагрев",
+  "message.numenology.heating_station.changed.high": "§6[Нагреватель] §cУстановлен высокий нагрев!",
+
+  "message.numenology.heating_station.current.low": "§6Текущий режим: §aСлабый нагрев",
+  "message.numenology.heating_station.current.medium": "§6Текущий режим: §eСредний нагрев",
+  "message.numenology.heating_station.current.high": "§6Текущий режим: §cВысокий нагрев",
+
+//  "== ШАБЛОНЫ ДЛЯ КУБА И КРАНИКА (Делаются 1 раз на весь мод) =="
+  "message.numenology.distillation_still.filled": "§6[Куб] §a%s брага залита. Доступно 3 фракции.",
+  "message.numenology.distillation_still.full": "§6[Куб] §cКуб ещё перерабатывает старое сырьё!",
+  "message.numenology.distillation_still.empty": "§6[Куб] §cВнутри: Пусто",
+  "message.numenology.distillation_still.info": "§6[Куб] §7Содержимое: §a%s §8[ %s %s %s §8]",
+
+  "message.numenology.drain_tap.empty_still": "§6[Tap] §7Главная камера пуста. В кубе нет сырья для дистилляции.",
+
+  "message.numenology.drain_tap.need_flask": "§6[Краник] §7Для сбора фракции нужна Стеклянная колба.",
+  "message.numenology.drain_tap.already_drained": "§6[Краник] §cЭта фракция (%s) уже была полностью слита!",
+  "message.numenology.drain_tap.flowing": "%s стекает в колбу...",
+
+//  "== ЯБЛОЧНЫЙ НАБОР (Пример) =="
+  "raw.numenology.apple": "Яблочная",
+  "fraction.numenology.apple.head": "Яблочный эфир",
+  "fraction.numenology.apple.body": "Яблочный спирт",
+  "fraction.numenology.apple.tails": "Яблочное масло",
+
+//  "== ПШЕНИЧНЫЙ НАБОР (Добавляется за 5 секунд) =="
+  "raw.numenology.wheat": "Пшеничная",
+  "fraction.numenology.wheat.head": "Пшеничный первач",
+  "fraction.numenology.wheat.body": "Пшеничный дистиллят",
+  "fraction.numenology.wheat.tails": "Пшеничные сивушные масла",
+
+
+  "numenology.hint.resonance_discovered": "§3§oВы чувствуете странный резонанс энергии в этом мире... Стоит изучить эту силу. Для этого необходимо создать §3§n§oинструменты писаря§r§3§o для записей и поискать соответствующие знания на старых §3§n§oкнижных полках§r",
+
 
 // HUD / GUI
   "hud.numenology.chunk.title": "Анализ территории",
@@ -60,6 +98,9 @@
   "block.numenology.alchemical_pipe": "Перегонная трубка",
   "block.numenology.drain_tap": "Сливной краник",
   "block.numenology.heating_station": "Нагревательная станция",
+  "block.numenology.press_drive": "Механический привод",
+  "block.numenology.press_platform": "Пресс платформа",
+
 
 // БЛОКИ: НУМЕНОВОЕ ДЕРЕВО
   "block.numenology.numen_log": "Нуменовое бревно",
@@ -173,11 +214,85 @@
   "item.numenology.jam_sandwich": "Бутерброд с вареньем",
   "item.numenology.turquoise_jam_sandwich": "Бутерброд с  бирюзовым вареньем",
 
+  // ПРЕДМЕТЫ: АЛХИМИЯ
+  "item.numenology.clay_jug": "Глиняный кувшин",
+  "item.numenology.glass_flask": "Стеклянная колба",
+  "item.numenology.apple_mash_jug": "Яблочная брага",
+  "item.numenology.apple_alcohol_flask": "Яблочный спирт",
+  "item.numenology.apple_ether_flask": "Яблочный эфир",
+  "item.numenology.apple_oil_flask": "Яблочное сивушное масло",
+
 // ПРЕДМЕТЫ: СУМКИ И КОНТЕЙНЕРЫ
   "item.numenology.garden_bag": "Садовый мешок",
   "item.numenology.garden_bag.full": "Содержит: Куст Бирюзы",
   "item.numenology.garden_bag.empty": "Пусто",
   "item.numenology.duffel_bag": "Вещмешок",
+
+  // НЕ РАЗОБРАННЫЕ КАТЕГОРИИ
+  "item.numenology.numen_node_core": "Ядро Нумен-узла",
+  "item.numenology.numen_item_group": "Иконка Нуменологии",
+  "item.numenology.hematite_press_head": "Гематитовая пресс-головка",
+  "item.numenology.plate_mold": "Пресс-форма (Пластина)",
+  "item.numenology.tube_mold": "Пресс-форма (Трубка)",
+  "item.numenology.superconductor_plate": "Сверхпроводящая пластина",
+
+  "item.numenology.superconductor_tube": "Сверхпроводящая трубка",
+  "item.numenology.magnetite_chunk": "Магнетитовый кусочек",
+  "item.numenology.iron_press_head": "Железная пресс-головка",
+  "item.numenology.numen_press_head": "Нуменовая пресс-головка",
+  "block.numenology.fermentation_barrel": "Бродильная бочка",
+  "block.numenology.magnetic_mixer": "Магнитный смеситель",
+  "item.numenology.hardened_iron_ingot": "Слиток закалённого железа",
+
+  "item.numenology.apple_juice_jug": "Кувшин яблочного сока",
+
+  "message.numenology.mixer_empty": "§cНедостаточно ингредиентов для реакции!",
+  "message.numenology.need_gauntlet": "§cДля активации требуется Фокусировочная перчатка!",
+  "message.numenology.mixer_invalid_recipe": "§cЭти компоненты не вступают в реакцию!",
+
+  "message.numenology.barrel_accelerated": "§aПроцесс брожения ускорен сахаром!",
+  "message.numenology.barrel_already_boosted": "§cБрожение уже было ускорено или модифицировано!",
+  "message.numenology.barrel_resin_added": "§bДобавлен усиливающий катализатор. Сусло насыщается Нуменом...",
+
+  "raw.numenology.fruit": "Плодовая брага",
+  "raw.numenology.field": "Полевая брага",
+  "raw.numenology.turquoise": "Бирюзовая брага",
+
+  "fraction.numenology.fruit.head": "Плодовый эфир",
+  "fraction.numenology.fruit.body": "Плодовый спирт",
+  "fraction.numenology.fruit.tails": "Плодовое масло",
+
+  "fraction.numenology.field.head": "Полевой эфир",
+  "fraction.numenology.field.body": "Полевой спирт",
+  "fraction.numenology.field.tails": "Полевое масло",
+
+  "fraction.numenology.turquoise.head": "Бирюзовый эфир",
+  "fraction.numenology.turquoise.body": "Бирюзовый спирт",
+  "fraction.numenology.turquoise.tails": "Бирюзовое масло",
+
+  "item.numenology.fruit_juice_jug": "Кувшин с плодовым соком",
+  "item.numenology.fruit_mash_jug": "Кувшин с плодовой брагой",
+  "item.numenology.fruit_ether_flask": "Колба плодового эфира",
+  "item.numenology.fruit_alcohol_flask": "Колба плодового спирта",
+  "item.numenology.fruit_oil_flask": "Колба плодового масла",
+
+  "item.numenology.field_nectar_jug": "Кувшин с полевым нектаром",
+  "item.numenology.field_mash_jug": "Кувшин с полевой брагой",
+  "item.numenology.field_ether_flask": "Колба полевого эфира",
+  "item.numenology.field_alcohol_flask": "Колба полевого спирта",
+  "item.numenology.field_oil_flask": "Колба полевого масла",
+
+  "item.numenology.turquoise_juice_jug": "Кувшин с бирюзовым соком",
+  "item.numenology.turquoise_mash_jug": "Кувшин с бирюзовой брагой",
+  "item.numenology.turquoise_ether_flask": "Колба бирюзового эфира",
+  "item.numenology.turquoise_alcohol_flask": "Колба бирюзового спирта",
+  "item.numenology.turquoise_oil_flask": "Колба бирюзового масла",
+  "item.numenology.magnetite_plate": "Магнетитовая пластина",
+  "item.numenology.magnetite_sphere": "Магнетитовая сфера",
+  "item.numenology.glass_vial": "Стеклянный флакон",
+  "item.numenology.turquoise_brew": "Бирюзовое варево",
+  "message.numenology.barrel_need_vial": "§cДля сбора этого напитка требуется Стеклянный флакон!",
+  "message.numenology.barrel_need_jug": "§cДля сбора браги требуется Глиняный кувшин!",
 
 // КОДЕКС: КАТЕГОРИИ КРУГОВ
   "research.numenology.category.circle_0": "Круг исследований 0 - Естествознание",

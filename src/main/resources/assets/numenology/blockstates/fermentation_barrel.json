@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,ready=false": { "model": "numenology:block/fermentation_barrel" },
+    "facing=east,ready=false":  { "model": "numenology:block/fermentation_barrel", "y": 90 },
+    "facing=south,ready=false": { "model": "numenology:block/fermentation_barrel", "y": 180 },
+    "facing=west,ready=false":  { "model": "numenology:block/fermentation_barrel", "y": 270 },
+
+    "facing=north,ready=true":  { "model": "numenology:block/fermentation_barrel" },
+    "facing=east,ready=true":   { "model": "numenology:block/fermentation_barrel", "y": 90 },
+    "facing=south,ready=true":  { "model": "numenology:block/fermentation_barrel", "y": 180 },
+    "facing=west,ready=true":   { "model": "numenology:block/fermentation_barrel", "y": 270 }
+  }
+}

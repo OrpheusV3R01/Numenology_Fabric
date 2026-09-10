@@ -1,6 +1,7 @@
 package numenology.item.custom;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -50,6 +51,7 @@ public class ScriberToolsItem extends Item {
     public static boolean isEmpty(ItemStack stack) {
         return getUses(stack) >= MAX_USES;
     }
+
 
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {

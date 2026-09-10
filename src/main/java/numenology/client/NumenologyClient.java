@@ -4,15 +4,24 @@ import dev.emi.trinkets.api.client.TrinketRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.model.ModelLoadingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
+import net.minecraft.block.Blocks;
 import net.minecraft.client.color.world.BiomeColors;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.item.BuiltinModelItemRenderer;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.Hand;
+import net.minecraft.util.math.BlockPos;
 import numenology.client.render.*;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
+
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
+import numenology.block.ModBlockEntities;
+import numenology.client.render.PressDriveRenderer;
 
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
@@ -22,6 +31,7 @@ import net.minecraft.client.render.model.BakedModelManager;
 import net.minecraft.util.math.RotationAxis;
 import numenology.client.hud.NumenHudRenderer;
 import numenology.client.model.FocusingGauntletModel;
+import numenology.client.render.MagneticMixerRenderer;
 import numenology.client.screen.DryingTableScreen;
 import numenology.client.screen.NumenSmelteryScreen;
 import numenology.item.custom.NumenSteelChestplateItem;
@@ -162,9 +172,78 @@ public class NumenologyClient implements ClientModInitializer {
             }
         });
 
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            // Проверяем, что игрок в мире и игра не на паузе
+            if (client.world != null && client.player != null && !client.isPaused()) {
 
+                // Оптимизация: проверяем окружение раз в 5 тиков (0.25 сек), чтобы полет был плавным и плотным
+                if (client.world.getTime() % 5 == 0) {
+                    var player = client.player;
+                    var world = client.world;
+
+                    // Проверяем, держит ли игрок инструменты писаря в любой из рук
+                    ItemStack mainHand = player.getStackInHand(Hand.MAIN_HAND);
+                    ItemStack offHand = player.getStackInHand(Hand.OFF_HAND);
+
+                    if (mainHand.isOf(ModItems.SCRIBER_TOOLS) || offHand.isOf(ModItems.SCRIBER_TOOLS)) {
+                        BlockPos playerPos = player.getBlockPos();
+                        int radius = 6;
+
+                        // Перебираем область вокруг игрока
+                        for (int x = -radius; x <= radius; x++) {
+                            for (int y = -radius; y <= radius; y++) {
+                                for (int z = -radius; z <= radius; z++) {
+                                    BlockPos checkPos = playerPos.add(x, y, z);
+
+                                    // Если нашли книжную полку
+                                    if (world.getBlockState(checkPos).isOf(Blocks.BOOKSHELF)) {
+
+                                        // Координаты центра книжной полки
+                                        double shelfX = checkPos.getX() + 0.5;
+                                        double shelfY = checkPos.getY() + 0.5;
+                                        double shelfZ = checkPos.getZ() + 0.5;
+
+                                        // Точка назначения частицы — район груди/глаз игрока (чуть выше его ног)
+                                        double targetX = player.getX();
+                                        double targetY = player.getY() + 1.0;
+                                        double targetZ = player.getZ();
+
+                                        // Магия ванильного ENCHANT:
+                                        // 1. Первые три параметра — это КУДА прилетит буква (к игроку).
+                                        // 2. Следующие три параметра — это СМЕЩЕНИЕ относительно точки назначения,
+                                        //    то есть откуда она начнет полет (от книжной полки).
+                                        double offsetX = shelfX - targetX;
+                                        double offsetY = shelfY - targetY;
+                                        double offsetZ = shelfZ - targetZ;
+
+                                        // Спавним 2 частицы за один проход для плотности эффекта
+                                        for (int i = 0; i < 2; i++) {
+                                            world.addParticle(
+                                                    ParticleTypes.ENCHANT,
+                                                    targetX + (world.random.nextDouble() - 0.5) * 0.3, // Небольшой разброс у тела игрока
+                                                    targetY + (world.random.nextDouble() - 0.5) * 0.3,
+                                                    targetZ + (world.random.nextDouble() - 0.5) * 0.3,
+                                                    offsetX,
+                                                    offsetY,
+                                                    offsetZ
+                                            );
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
 
         TrinketRendererRegistry.registerRenderer(ModItems.FOCUSING_GAUNTLET, new FocusingGauntletRenderer());
+
+        BlockEntityRendererFactories.register(ModBlockEntities.PRESS_DRIVE_BE, PressDriveRenderer::new);
+
+        BlockEntityRendererFactories.register(ModBlockEntities.PRESS_PLATFORM_BE, PressPlatformRenderer::new);
+
+        BlockEntityRendererFactories.register(ModBlockEntities.MAGNETIC_MIXER_BE, MagneticMixerRenderer::new);
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TURQUOISE_BUSH, RenderLayer.getCutout());
 

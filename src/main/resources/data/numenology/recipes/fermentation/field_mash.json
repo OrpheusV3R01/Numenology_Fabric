@@ -1,0 +1,11 @@
+{
+  "type": "numenology:fermentation",
+  "base_juice": {
+    "item": "numenology:field_nectar_jug"
+  },
+  "time": 3600,
+  "result": {
+    "item": "numenology:field_mash_jug",
+    "count": 1
+  }
+}

@@ -38,7 +38,8 @@ public class KnowledgeManager {
             syncToClient(player);
         }
 
-        player.sendMessage(net.minecraft.text.Text.literal("Ты замечаешь странные свойства..."), true);
+        // Заменили хардкод на ключ
+        player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.suspected"), true);
     }
 
     public static void complete(ServerPlayerEntity player, String id) {
@@ -46,7 +47,8 @@ public class KnowledgeManager {
         if (!data.hasSuspected(id)) return;
 
         if (!data.canComplete(id)) {
-            player.sendMessage(net.minecraft.text.Text.literal("Хмм... Чего-то не хватает"), true);
+            // Заменили хардкод на ключ
+            player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.missing_reqs"), true);
             return;
         }
 
@@ -54,7 +56,8 @@ public class KnowledgeManager {
         data.addCompleted(id);
         syncToClient(player);
 
-        player.sendMessage(net.minecraft.text.Text.literal("Знание закреплено."), true);
+        // Заменили хардкод на ключ
+        player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.completed"), true);
         handleReward(player, id);
     }
 
@@ -82,11 +85,9 @@ public class KnowledgeManager {
     }
 
     private static void handleReward(ServerPlayerEntity player, String id) {
-        switch (id) {
-            case "numenology:hematite_processing" -> player.sendMessage(net.minecraft.text.Text.literal("Теперь я понимаю, как работать с гематитом..."), false);
-            case "numenology:crucible_basics" -> player.sendMessage(net.minecraft.text.Text.literal("Теперь я могу создать тигель..."), false);
-            case "numenology:numen_transmutation_tier1" -> player.sendMessage(net.minecraft.text.Text.literal("Я начинаю понимать трансмутацию..."), false);
-        }
+        // Динамически подхватываем ключ награды, если он есть, чтобы не делать огромный switch
+        String rewardKey = "message.numenology.reward." + id.replace("numenology:", "");
+        player.sendMessage(net.minecraft.text.Text.translatable(rewardKey), false);
     }
 
     public static void tick(ServerPlayerEntity player, long currentTime) {
@@ -98,8 +99,10 @@ public class KnowledgeManager {
             if (currentTime >= expireTime) {
                 data.removeSuspected(id);
                 data.setCooldown(id, currentTime + 24000);
-                player.sendMessage(net.minecraft.text.Text.literal("Кажется, я забыл что-то важное..."), true);
-                syncToClient(player); // Синхронизируем удаление подозрения[cite: 16]
+
+                // Заменили хардкод на ключ
+                player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.forgotten"), true);
+                syncToClient(player);
             }
         }
     }

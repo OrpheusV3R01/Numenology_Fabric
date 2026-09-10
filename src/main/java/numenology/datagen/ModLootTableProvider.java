@@ -29,6 +29,18 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.CANVAS_BED);
         addDrop(ModBlocks.RUNIC_TABLE);
 
+        // =========================
+        // МЕХАНИЗМЫ И СТАНЦИИ
+        // =========================
+        addDrop(ModBlocks.HEATING_STATION);
+        addDrop(ModBlocks.COOLING_COIL);
+        addDrop(ModBlocks.DISTILLATION_STILL);
+        addDrop(ModBlocks.ALCHEMICAL_PIPE);
+        addDrop(ModBlocks.DRAIN_TAP);
+        addDrop(ModBlocks.PRESS_PLATFORM);
+        addDrop(ModBlocks.PRESS_DRIVE);
+        addDrop(ModBlocks.FERMENTATION_BARREL);
+
 // ==========================================
         // 🌳 ДРОП ДЛЯ ОБЫЧНОГО БРЕВНА (NUMEN_LOG)
         // ==========================================

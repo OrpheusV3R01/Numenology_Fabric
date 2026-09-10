@@ -304,6 +304,114 @@ public class ModItems {
         return stack;
     }
 
+    public static final Item APPLE_JUICE_JUG = registerItem("apple_juice_jug", new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item HARDENED_IRON_INGOT = registerItem("hardened_iron_ingot",
+            new Item(new FabricItemSettings()));
+
+    public static final Item MAGNETITE_PLATE = registerItem("magnetite_plate",
+            new Item(new FabricItemSettings()));
+
+    public static final Item MAGNETITE_SPHERE = registerItem("magnetite_sphere",
+            new Item(new FabricItemSettings()));
+
+    public static final Item MAGNETITE_SPHERES = registerItem("magnetite_spheres",
+            new Item(new FabricItemSettings()));
+
+    public static final Item SUPERCONDUCTOR_TUBE = registerItem("superconductor_tube",
+            new Item(new FabricItemSettings()));
+
+    public static final Item MAGNETITE_CHUNK = registerItem("magnetite_chunk",
+            new Item(new FabricItemSettings()));
+
+    public static final Item IRON_PRESS_HEAD = registerItem("iron_press_head",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item NUMEN_PRESS_HEAD = registerItem("numen_press_head",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item SUPERCONDUCTOR_PLATE = registerItem("superconductor_plate",
+            new Item(new FabricItemSettings()));
+
+    public static final Item HEMATITE_PRESS_HEAD = registerItem("hematite_press_head",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item PLATE_MOLD = registerItem("plate_mold",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item TUBE_MOLD = registerItem("tube_mold",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    // ==========================================
+    // 🏺 ТАРА
+    // ==========================================
+    public static final Item CLAY_JUG = registerItem("clay_jug",
+            new Item(new FabricItemSettings().maxCount(16)));
+    public static final Item GLASS_FLASK = registerItem("glass_flask",
+            new Item(new FabricItemSettings().maxCount(16)));
+    public static final Item GLASS_VIAL = registerItem("glass_vial",
+            new Item(new FabricItemSettings().maxCount(16)));
+
+    // ==========================================
+    // 🍹 ГОТОВЫЕ НАПИТКИ И ВАРЕВА
+    // ==========================================
+    public static final Item TURQUOISE_BREW = registerItem("turquoise_brew",
+            new DrinkVialItem(new FabricItemSettings()
+                    .maxCount(16) // Флаконы с готовыми напитками можно стакать до 16, как зелья в некоторых модах или до 1
+                    .food(new net.minecraft.item.FoodComponent.Builder()
+                            .hunger(6)
+                            .saturationModifier(0.8f)
+                            .statusEffect(new net.minecraft.entity.effect.StatusEffectInstance(
+                                    net.minecraft.entity.effect.StatusEffects.REGENERATION, 200, 1), 1.0f)
+                            .statusEffect(new net.minecraft.entity.effect.StatusEffectInstance(
+                                    net.minecraft.entity.effect.StatusEffects.SPEED, 1800, 0), 1.0f)
+                            .statusEffect(new net.minecraft.entity.effect.StatusEffectInstance(
+                                    net.minecraft.entity.effect.StatusEffects.HASTE, 1800, 0), 1.0f)
+                            .alwaysEdible()
+                            .build()
+                    )));
+
+    // ==========================================
+    // 🍎 1. ПЛОДОВАЯ ГРУППА (Яблоки, ягоды)
+    // ==========================================
+    public static final Item FRUIT_JUICE_JUG = registerItem("fruit_juice_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FRUIT_MASH_JUG = registerItem("fruit_mash_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FRUIT_ETHER_FLASK = registerItem("fruit_ether_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FRUIT_ALCOHOL_FLASK = registerItem("fruit_alcohol_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FRUIT_OIL_FLASK = registerItem("fruit_oil_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    // ==========================================
+    // 🌾 2. ПОЛЕВАЯ ГРУППА (Зерновые, овощи)
+    // ==========================================
+    public static final Item FIELD_NECTAR_JUG = registerItem("field_nectar_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FIELD_MASH_JUG = registerItem("field_mash_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FIELD_ETHER_FLASK = registerItem("field_ether_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FIELD_ALCOHOL_FLASK = registerItem("field_alcohol_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item FIELD_OIL_FLASK = registerItem("field_oil_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+
+    // ==========================================
+    // 💠 3. БИРЮЗОВАЯ ГРУППА (Бирюзовые ягоды)
+    // ==========================================
+    public static final Item TURQUOISE_JUICE_JUG = registerItem("turquoise_juice_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item TURQUOISE_MASH_JUG = registerItem("turquoise_mash_jug",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item TURQUOISE_ETHER_FLASK = registerItem("turquoise_ether_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item TURQUOISE_ALCOHOL_FLASK = registerItem("turquoise_alcohol_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
+    public static final Item TURQUOISE_OIL_FLASK = registerItem("turquoise_oil_flask",
+            new Item(new FabricItemSettings().maxCount(1)));
     private static Item registerItem(String name, Item item) {
         return Registry.register(
                 Registries.ITEM,

@@ -18,9 +18,9 @@ public class ResearchDebugCommand {
                                 ServerCommandSource source = context.getSource();
                                 var player = source.getPlayer();
                                 if (player != null) {
-                                    PlayerKnowledge data = KnowledgeManager.get(player); //
-                                    player.sendMessage(Text.literal("Выполненные исследования (Completed): "
-                                            + data.getCompleted().toString()).formatted(Formatting.GREEN), false); //
+                                    PlayerKnowledge data = KnowledgeManager.get(player);
+                                    player.sendMessage(Text.translatable("command.numenology.research.completed")
+                                            .append(data.getCompleted().toString()).formatted(Formatting.GREEN), false);
                                 }
                                 return 1;
                             })
@@ -30,9 +30,10 @@ public class ResearchDebugCommand {
                                 ServerCommandSource source = context.getSource();
                                 var player = source.getPlayer();
                                 if (player != null) {
-                                    PlayerKnowledge data = KnowledgeManager.get(player); //
-                                    player.sendMessage(Text.literal("Подозрительные исследования (Suspected): "
-                                            + data.getAllSuspected().keySet().toString()).formatted(Formatting.YELLOW), false); //
+                                    PlayerKnowledge data = KnowledgeManager.get(player);
+                                    player.sendMessage(Text.translatable("command.numenology.research.suspected")
+                                            .append(data.getAllSuspected().keySet().toString()).formatted(Formatting.YELLOW), false);
+// ...
                                 }
                                 return 1;
                             })

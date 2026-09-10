@@ -1,0 +1,14 @@
+{
+  "type": "numenology:pressing",
+  "head": "HEMATITE",
+  "mold": {
+    "item": "numenology:tube_mold"
+  },
+  "input": {
+    "item": "numenology:superconductor"
+  },
+  "output": {
+    "item": "numenology:superconductor_tube",
+    "count": 1
+  }
+}

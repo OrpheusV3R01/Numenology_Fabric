@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
 import net.minecraft.data.server.recipe.*;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
@@ -298,6 +299,127 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "runic_table"));
 
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.FERMENTATION_BARREL, 1)
+                .pattern("ISI")
+                .pattern("W W")
+                .pattern("ISI")
+                .input('W', ItemTags.PLANKS)
+                .input('S', ItemTags.WOODEN_SLABS)
+                .input('I', Items.IRON_NUGGET)
+                .criterion(hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "fermentation_barrel"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.PRESS_DRIVE, 1)
+                .pattern("SWS")
+                .pattern("WPW")
+                .pattern("S S")
+                .input('W', ItemTags.PLANKS)
+                .input('S', Items.SMOOTH_STONE)
+                .input('P', Items.PISTON)
+                .criterion(hasItem(Items.PISTON), conditionsFromItem(Items.PISTON))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "press_drive"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.PRESS_PLATFORM, 1)
+                .pattern("SSS")
+                .pattern("BLB")
+                .pattern("B B")
+                .input('B', Items.SMOOTH_STONE)
+                .input('S', Items.SMOOTH_STONE_SLAB)
+                .input('L', ItemTags.LOGS)
+                .criterion(hasItem(Items.SMOOTH_STONE), conditionsFromItem(Items.SMOOTH_STONE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "press_platform"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.COOLING_COIL, 1)
+                .pattern("ISI")
+                .pattern("SFS")
+                .pattern("ISI")
+                .input('I', ModItems.IMBUED_LEATHER)
+                .input('S', ModItems.SUPERCONDUCTOR_TUBE)
+                .input('F', Items.ICE)
+                .criterion(hasItem(ModItems.SUPERCONDUCTOR_TUBE), conditionsFromItem(ModItems.SUPERCONDUCTOR_TUBE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "cooling_coil"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.ALCHEMICAL_PIPE, 1)
+                .pattern("III")
+                .pattern("ISI")
+                .pattern("III")
+                .input('I', ModItems.IMBUED_LEATHER)
+                .input('S', ModItems.SUPERCONDUCTOR_TUBE)
+                .criterion(hasItem(ModItems.SUPERCONDUCTOR_TUBE), conditionsFromItem(ModItems.SUPERCONDUCTOR_TUBE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "alchemical_pipe"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.DRAIN_TAP, 1)
+                .pattern(" C ")
+                .pattern("ISS")
+                .pattern("C  ")
+                .input('I', ModItems.IMBUED_LEATHER)
+                .input('S', ModItems.SUPERCONDUCTOR_TUBE)
+                .input('C', ModItems.SUPERCONDUCTOR)
+                .criterion(hasItem(ModItems.SUPERCONDUCTOR_TUBE), conditionsFromItem(ModItems.SUPERCONDUCTOR_TUBE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "drain_tap"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.DISTILLATION_STILL, 1)
+                .pattern(" P ")
+                .pattern("SSS")
+                .pattern("I I")
+                .input('I', ModItems.HARDENED_IRON_INGOT)
+                .input('S', ModItems.SUPERCONDUCTOR_PLATE)
+                .input('P', ModBlocks.ALCHEMICAL_PIPE)
+                .criterion(hasItem(ModItems.SUPERCONDUCTOR_PLATE), conditionsFromItem(ModItems.SUPERCONDUCTOR_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "distillation_still"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.HEATING_STATION, 1)
+                .pattern("III")
+                .pattern("IMI")
+                .pattern("III")
+                .input('I', ModItems.HARDENED_IRON_INGOT)
+                .input('M', Items.MAGMA_BLOCK)
+                .criterion(hasItem(ModItems.HARDENED_IRON_INGOT), conditionsFromItem(ModItems.HARDENED_IRON_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "heating_station"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.MAGNETITE_PLATE, 1)
+                .pattern("MMM")
+                .pattern("MMM")
+                .input('M', ModItems.MAGNETITE_CHUNK)
+                .criterion(hasItem(ModItems.MAGNETITE_CHUNK), conditionsFromItem(ModItems.MAGNETITE_CHUNK))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "magnetite_plate"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.MAGNETITE_SPHERE, 1)
+                .pattern("MM")
+                .pattern("MM")
+                .input('M', ModItems.MAGNETITE_CHUNK)
+                .criterion(hasItem(ModItems.MAGNETITE_CHUNK), conditionsFromItem(ModItems.MAGNETITE_CHUNK))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "m" +
+                        "agnetite_sphere"));
+
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.MAGNETIC_MIXER, 1)
+                .pattern("MFM")
+                .pattern("SPS")
+                .pattern("L L")
+                .input('M', ModItems.MAGNETITE_SPHERE)
+                .input('S', ItemTags.WOODEN_SLABS)
+                .input('L', ItemTags.LOGS)
+                .input('P', ModItems.MAGNETITE_PLATE)
+                .input('F', ModItems.GLASS_FLASK)
+                .criterion(hasItem(ModItems.MAGNETITE_PLATE), conditionsFromItem(ModItems.MAGNETITE_PLATE))
+                .criterion(hasItem(ModItems.MAGNETITE_SPHERE), conditionsFromItem(ModItems.MAGNETITE_SPHERE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "magnetic_mixer"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.HEMATITE_PRESS_HEAD, 1)
+                .pattern("HH")
+                .pattern("HH")
+                .input('H', ModBlocks.HEMATITE_BLOCK)
+                .criterion(hasItem(ModBlocks.HEMATITE_BLOCK), conditionsFromItem(ModBlocks.HEMATITE_BLOCK))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "hematite_press_head"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.IRON_PRESS_HEAD, 1)
+                .pattern("II")
+                .pattern("II")
+                .input('I', Items.IRON_INGOT)
+                .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "iron_press_head"));
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.JEWELERY_PLIERS, 1)
                 .pattern("I I")
                 .pattern(" I ")
@@ -355,6 +477,64 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numen_steel_boots"));
 
+        // =========================
+        // АЛХИМИЧЕСКАЯ ПОСУДА
+        // =========================
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.CLAY_JUG, 3)
+                .pattern(" W ")
+                .pattern("C C")
+                .pattern(" C ")
+                .input('W', ItemTags.PLANKS)
+                .input('C', Items.CLAY_BALL)
+                .criterion(hasItem(Items.CLAY_BALL), conditionsFromItem(Items.CLAY_BALL))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "clay_jug"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.GLASS_FLASK, 3)
+                .pattern(" W ")
+                .pattern("G G")
+                .pattern("GGG")
+                .input('W', ItemTags.PLANKS)
+                .input('G', ModBlocks.NUMEN_GLASS)
+                .criterion(hasItem(ModBlocks.NUMEN_GLASS), conditionsFromItem(ModBlocks.NUMEN_GLASS))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "glass_flask"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.GLASS_VIAL, 3)
+                .pattern(" W ")
+                .pattern("G G")
+                .pattern(" G ")
+                .input('W', ItemTags.PLANKS)
+                .input('G', Blocks.GLASS)
+                .criterion(hasItem(Blocks.GLASS), conditionsFromItem(Blocks.GLASS))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "glass_vial"));
+
+        // =========================
+        // ПРЕСС-ФОРМЫ И МАТЕРИАЛЫ
+        // =========================
+        CookingRecipeJsonBuilder.createBlasting(
+                        Ingredient.ofItems(Items.IRON_INGOT),
+                        RecipeCategory.MISC,
+                        ModItems.HARDENED_IRON_INGOT,
+                        0.5f, // Опыт
+                        100   // Время в тиках (5 секунд)
+                )
+                .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "hardened_iron_ingot_from_blasting"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.PLATE_MOLD, 1)
+                .pattern("II ")
+                .pattern("II ")
+                .pattern("   ")
+                .input('I', ModItems.HARDENED_IRON_INGOT)
+                .criterion(hasItem(ModItems.HARDENED_IRON_INGOT), conditionsFromItem(ModItems.HARDENED_IRON_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "plate_mold"));
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.TUBE_MOLD, 1)
+                .pattern("   ")
+                .pattern("III")
+                .pattern("   ")
+                .input('I', ModItems.HARDENED_IRON_INGOT)
+                .criterion(hasItem(ModItems.HARDENED_IRON_INGOT), conditionsFromItem(ModItems.HARDENED_IRON_INGOT))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "tube_mold"));
 
 
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.MONOCULAR, 1)

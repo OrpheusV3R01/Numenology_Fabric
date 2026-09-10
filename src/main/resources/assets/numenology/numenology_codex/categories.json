@@ -5,7 +5,9 @@
       "title_key": "research.numenology.category.circle_0",
       "home_page_key": "research.numenology.category.circle_0.home",
       "icon_item": "numenology:scriber_tools",
-      "research_ids": ["numenology:natural_science"]
+      "research_ids": [
+        "numenology:natural_science",
+        "numenology:mechanical_pressing"]
     },
     {
       "id": "circle_1",
@@ -30,7 +32,14 @@
       "title_key": "research.numenology.category.circle_2",
       "home_page_key": "research.numenology.category.circle_2.home",
       "icon_item": "numenology:numen_crucible",
-      "research_ids": []
+      "research_ids": [
+        "numenology:numen_transmutation_tier1",
+        "numenology:miraculous_cooking",
+        "numenology:intoxicating_aroma",
+        "numenology:fractional_distillation",
+        "numenology:magnetic_synthesis",
+        "numenology:lethal_drinks"
+      ]
     },
     {
       "id": "circle_3",

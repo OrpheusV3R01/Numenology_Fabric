@@ -1,6 +1,25 @@
 {
   // CREATIVE TAB
   "itemgroup.numenology": "Numenology",
+  "itemgroup.numenology_alchemy": "Numenology: Alchemy",
+
+  //  ALERT MESSAGES
+  "message.numenology.heating_station.changed.low": "§6[Heater] §aSet to Low heating",
+  "message.numenology.heating_station.changed.medium": "§6[Heater] §eSet to Medium heating",
+  "message.numenology.heating_station.changed.high": "§6[Heater] §cSet to High heating!",
+
+  "message.numenology.heating_station.current.low": "§6Current mode: §aLow heat",
+  "message.numenology.heating_station.current.medium": "§6Current mode: §eMedium heat",
+  "message.numenology.heating_station.current.high": "§6Current mode: §cHigh heat",
+
+  "message.numenology.drain_tap.disconnected": "§c[Tap] §7The tap is not connected to the alchemy system.",
+  "message.numenology.drain_tap.cold_still": "§b[Tap] §7The system is connected, but the alembic has cooled down.",
+  "message.numenology.drain_tap.empty_still": "§6[Tap] §7The main is empty. There is no raw material for distillation in the still.",
+  "message.numenology.drain_tap.flowing.head": "§6[Tap] §aDraining faction: Heads (Light Ethers)",
+  "message.numenology.drain_tap.flowing.body": "§6[Tap] §eDraining faction: Body (Pure Alcohol/Essence)",
+  "message.numenology.drain_tap.flowing.tails": "§6[Tap] §cDraining faction: Tails (Fuel oils)",
+
+  "numenology.hint.resonance_discovered": "§3§oYou sense a strange resonance of energy in this world... It's worth studying this power. To do so, you must create §3§n§oscribe's tools§r§3§o for writing and search old §3§n§obookshelves§r for relevant knowledge,",
 
   // HUD / GUI
   "hud.numenology.chunk.title": "Area Analysis",

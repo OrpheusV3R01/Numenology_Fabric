@@ -1,0 +1,14 @@
+{
+  "type": "numenology:magnetic_mixing",
+  "base_fluid": {
+    "item": "numenology:fruit_ether_flask"
+  },
+  "reagent": {
+    "item": "numenology:turquoise_jam"
+  },
+  "time": 100,
+  "result": {
+    "item": "numenology:fruit_mash_jug",
+    "count": 1
+  }
+}

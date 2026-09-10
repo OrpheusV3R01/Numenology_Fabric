@@ -1,0 +1,14 @@
+{
+  "type": "numenology:pressing",
+  "head": "IRON",
+  "mold": {
+    "item": "numenology:plate_mold"
+  },
+  "input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "output": {
+    "item": "minecraft:iron_nugget",
+    "count": 1
+  }
+}

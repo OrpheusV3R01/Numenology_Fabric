@@ -3,10 +3,10 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
-		"1": "block/chan",
-		"2": "block/termometr",
-		"3": "block/strelki",
-		"4": "block/texture",
+		"1": "numenology:block/chan",
+		"2": "numenology:block/termometr",
+		"3": "numenology:block/strelki",
+		"4": "numenology:block/stanina",
 		"particle": "numenology:item/superconductor"
 	},
 	"elements": [

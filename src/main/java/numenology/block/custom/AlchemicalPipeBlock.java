@@ -13,12 +13,17 @@ import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
+import net.minecraft.world.WorldView;
 import numenology.block.ModBlocks;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class AlchemicalPipeBlock extends Block {
+/**
+ * Класс алхимической трубы, теперь официально являющийся частью
+ * алхимической цепи благодаря интерфейсу AlchemicalComponent.
+ */
+public class AlchemicalPipeBlock extends Block implements AlchemicalComponent {
     public static final BooleanProperty NORTH = Properties.NORTH;
     public static final BooleanProperty EAST = Properties.EAST;
     public static final BooleanProperty SOUTH = Properties.SOUTH;
@@ -35,7 +40,6 @@ public class AlchemicalPipeBlock extends Block {
         put(Direction.DOWN, DOWN);
     }};
 
-    // Хитбоксы под размеры твоих моделей
     private static final VoxelShape CORE_SHAPE = Block.createCuboidShape(5, 5, 5, 11, 11, 11);
     private static final VoxelShape NORTH_SHAPE = Block.createCuboidShape(5, 5, 0, 11, 11, 5);
     private static final VoxelShape EAST_SHAPE = Block.createCuboidShape(11, 5, 5, 16, 11, 11);
@@ -49,8 +53,12 @@ public class AlchemicalPipeBlock extends Block {
     public AlchemicalPipeBlock(Settings settings) {
         super(settings);
         this.setDefaultState(this.stateManager.getDefaultState()
-                .with(NORTH, false).with(EAST, false).with(SOUTH, false)
-                .with(WEST, false).with(UP, false).with(DOWN, false));
+                .with(NORTH, false)
+                .with(EAST, false)
+                .with(SOUTH, false)
+                .with(WEST, false)
+                .with(UP, false)
+                .with(DOWN, false));
         this.shapeCache = this.makeShapeCache();
     }
 
@@ -59,43 +67,32 @@ public class AlchemicalPipeBlock extends Block {
         builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN);
     }
 
-    /**
-     * Логика проверки: с кем труба имеет право соединяться
-     */
-    public boolean canConnectTo(BlockState state, WorldAccess world, BlockPos pos, Direction side) {
-        Block block = state.getBlock();
-
-        // 1. Соединяемся со своими же трубками
-        if (block instanceof AlchemicalPipeBlock) {
-            return true;
-        }
-
-        // 2. Соединяемся с твоими алхимическими приборами (змеевик, куб и т.д.)
-        if (block == ModBlocks.COOLING_COIL || block == ModBlocks.DRAIN_TAP) {
-            return true;
-        }
-
-        return false;
-    }
-
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
-        World world = ctx.getWorld();
-        BlockPos pos = ctx.getBlockPos();
+        return this.getCurrentState(ctx.getWorld(), ctx.getBlockPos());
+    }
+
+    public BlockState getCurrentState(WorldView world, BlockPos pos) {
         return this.getDefaultState()
-                .with(NORTH, this.canConnectTo(world.getBlockState(pos.north()), world, pos.north(), Direction.NORTH))
-                .with(EAST, this.canConnectTo(world.getBlockState(pos.east()), world, pos.east(), Direction.EAST))
-                .with(SOUTH, this.canConnectTo(world.getBlockState(pos.south()), world, pos.south(), Direction.SOUTH))
-                .with(WEST, this.canConnectTo(world.getBlockState(pos.west()), world, pos.west(), Direction.WEST))
-                .with(UP, this.canConnectTo(world.getBlockState(pos.up()), world, pos.up(), Direction.UP))
-                .with(DOWN, this.canConnectTo(world.getBlockState(pos.down()), world, pos.down(), Direction.DOWN));
+                .with(NORTH, this.canConnectTo(world, pos.north(), Direction.NORTH))
+                .with(EAST, this.canConnectTo(world, pos.east(), Direction.EAST))
+                .with(SOUTH, this.canConnectTo(world, pos.south(), Direction.SOUTH))
+                .with(WEST, this.canConnectTo(world, pos.west(), Direction.WEST))
+                .with(UP, this.canConnectTo(world, pos.up(), Direction.UP))
+                .with(DOWN, this.canConnectTo(world, pos.down(), Direction.DOWN));
+    }
+
+    private boolean canConnectTo(WorldView world, BlockPos pos, Direction direction) {
+        BlockState state = world.getBlockState(pos);
+        // Труба может соединяться с ЛЮБЫМ блоком, реализующим интерфейс AlchemicalComponent
+        return state.getBlock() instanceof AlchemicalComponent;
     }
 
     @Override
     public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
         BooleanProperty property = FACING_PROPERTIES.get(direction);
         if (property != null) {
-            return state.with(property, this.canConnectTo(neighborState, world, neighborPos, direction));
+            return state.with(property, this.canConnectTo(world, neighborPos, direction));
         }
         return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
     }
@@ -131,8 +128,4 @@ public class AlchemicalPipeBlock extends Block {
         return cache;
     }
 
-    @Override
-    public boolean canPathfindThrough(BlockState state, BlockView world, BlockPos pos, NavigationType type) {
-        return false;
-    }
 }

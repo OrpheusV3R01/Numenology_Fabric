@@ -7,7 +7,7 @@
 		"2": "numenology:block/termometr",
 		"3": "numenology:block/strelki",
 		"4": "numenology:block/stanina",
-		"particle": "numenology:block/zmeevik"
+		"particle": "numenology:item/superconductor"
 	},
 	"elements": [
 		{

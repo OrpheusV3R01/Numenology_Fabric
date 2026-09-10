@@ -26,6 +26,13 @@
     "numenology:hematite_brick_wall",
     "numenology:numen_stone_wall",
     "numenology:numen_brick_wall",
-    "numenology:hematite_brick_stairs"
+    "numenology:hematite_brick_stairs",
+    "numenology:heating_station",
+    "numenology:cooling_coil",
+    "numenology:distillation_still",
+    "numenology:alchemical_pipe",
+    "numenology:drain_tap",
+    "numenology:press_platform",
+    "numenology:press_drive"
   ]
 }

@@ -10,15 +10,19 @@ import net.minecraft.block.BlockState;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import numenology.codex.CodexManager;
-import numenology.recipe.ModRecipes;
+import numenology.recipe.*;
 import numenology.research.ResearchEvents;
-import numenology.research.ResearchManager;
 import numenology.research.ResearchUseHandler;
 import numenology.screen.ModScreenHandlers;
+import numenology.util.ModLootTableModifiers;
 import numenology.world.LumenEnergySystem;
 import numenology.world.gen.ModBiomeModifications;
 import numenology.world.gen.ModStateProviders;
@@ -37,10 +41,6 @@ import numenology.world.gen.feature.ModFeatures;
 import numenology.world.NumenTreeManager;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.resource.ResourceType;
-import numenology.recipe.CrucibleRecipeManager;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.minecraft.resource.ResourceType;
-import numenology.recipe.CrucibleReloadListener;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -88,7 +88,38 @@ public class Numenology implements ModInitializer {
 		// ==============================
 		// ОСТАЛЬНОЕ
 		// ==============================
+
+		ServerTickEvents.START_SERVER_TICK.register(server -> {
+			// Раз в 20 тиков (1 секунда), чтобы не нагружать сервер постоянными проверками
+			if (server.getTicks() % 20 == 0) {
+				for (var player : server.getPlayerManager().getPlayerList()) {
+
+					// 🔥 ИСПРАВЛЕНО: используем getCommandTags() вместо getScoreboardTags()
+					if (!player.getCommandTags().contains("numenology_resonance_hint_shown")) {
+
+						// Проверяем, есть ли в инвентаре перо или чернильный мешок
+						if (player.getInventory().contains(Items.FEATHER.getDefaultStack()) ||
+								player.getInventory().contains(Items.INK_SAC.getDefaultStack())) {
+
+							// Отправляем текст из ru_ru.json
+							player.sendMessage(Text.translatable("numenology.hint.resonance_discovered"), false);
+
+							// 🔥 ИСПРАВЛЕНО: используем addCommandTag() вместо addScoreboardTag()
+							player.addCommandTag("numenology_resonance_hint_shown");
+						}
+					}
+				}
+			}
+		});
+
 		GeckoLib.initialize();
+
+		ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new FermentationReloadListener());
+		ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new MagneticMixerReloadListener());
+		ModLootTableModifiers.modifyLootTables();
+
+		Registry.register(Registries.RECIPE_SERIALIZER, new Identifier(MOD_ID, PressingRecipe.Serializer.ID), PressingRecipe.Serializer.INSTANCE);
+		Registry.register(Registries.RECIPE_TYPE, new Identifier(MOD_ID, PressingRecipe.Type.ID), PressingRecipe.Type.INSTANCE);
 
 		ModRecipes.register();
 		ModFeatures.register();

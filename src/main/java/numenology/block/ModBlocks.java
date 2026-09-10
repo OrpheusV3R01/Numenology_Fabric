@@ -222,7 +222,49 @@ public class ModBlocks {
             )
     );
 
+    public static final Block MAGNETIC_MIXER = registerBlock(
+            "magnetic_mixer",
+            new MagneticMixerBlock(AbstractBlock.Settings
+                    .create()
+                    .nonOpaque()
+                    .strength(2.5f)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.WOOD)
+            )
+    );
 
+    public static final Block FERMENTATION_BARREL = registerBlock(
+            "fermentation_barrel",
+            new FermentationBarrelBlock(AbstractBlock.Settings
+                    .create()
+                    .nonOpaque()
+                    .strength(2.5f)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.WOOD)
+            )
+    );
+
+    public static final Block PRESS_PLATFORM = registerBlock(
+            "press_platform",
+            new PressPlatformBlock(AbstractBlock.Settings
+                    .create()
+                    .nonOpaque()
+                    .strength(3.0f)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.STONE)
+            )
+    );
+
+    public static final Block PRESS_DRIVE = registerBlock(
+            "press_drive",
+            new PressDriveBlock(AbstractBlock.Settings
+                    .create()
+                    .nonOpaque()
+                    .strength(4.0f)
+                    .requiresTool()
+                    .sounds(BlockSoundGroup.METAL) // Металлический звук для привода
+            )
+    );
 
 
     public static final Block NUMEN_GLASS = registerBlock(

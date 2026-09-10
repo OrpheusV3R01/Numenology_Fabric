@@ -30,14 +30,21 @@ public class ModItemGroups {
                         entries.add(ModBlocks.DEEPSLATE_NUMEN_ORE);
                         entries.add(ModBlocks.NUMEN_CLUSTER);
 
+
                         //Materials
                         entries.add(ModItems.NUMEN_RESIN);
+                        entries.add(ModItems.HARDENED_IRON_INGOT);
+                        entries.add(ModItems.MAGNETITE_CHUNK);
+                        entries.add(ModItems.MAGNETITE_PLATE);
+                        entries.add(ModItems.MAGNETITE_SPHERE);
                         entries.add(ModItems.LAMELLAR_PLATE);
                         entries.add(ModItems.CANVAS_FABRIC);
                         entries.add(ModItems.IMBUED_LEATHER);
                         entries.add(ModItems.NUMEN_FABRIC);
                         entries.add(ModItems.NUMEN_STEEL_INGOT);
                         entries.add(ModItems.SUPERCONDUCTOR);
+                        entries.add(ModItems.SUPERCONDUCTOR_PLATE);
+                        entries.add(ModItems.SUPERCONDUCTOR_TUBE);
                         entries.add(ModBlocks.NUMEN_STEEL_BLOCK);
                         entries.add(ModBlocks.NUMEN_GLASS);
                         entries.add(ModItems.FOCUSING_LENS);
@@ -47,14 +54,25 @@ public class ModItemGroups {
                         entries.add(ModBlocks.CANVAS_BED);
                         entries.add(ModBlocks.RESEARCH_TABLE);
                         entries.add(ModBlocks.DRYING_TABLE);
+                        entries.add(ModBlocks.PRESS_DRIVE);
+                        entries.add(ModBlocks.PRESS_PLATFORM);
                         entries.add(ModBlocks.NUMEN_CRUCIBLE);
                         entries.add(ModBlocks.NUMEN_SMELTERY);
+                        entries.add(ModBlocks.FERMENTATION_BARREL);
                         entries.add(ModBlocks.HEATING_STATION);
                         entries.add(ModBlocks.DISTILLATION_STILL);
                         entries.add(ModBlocks.COOLING_COIL);
                         entries.add(ModBlocks.ALCHEMICAL_PIPE);
                         entries.add(ModBlocks.DRAIN_TAP);
+                        entries.add(ModBlocks.MAGNETIC_MIXER);
                         entries.add(ModBlocks.RUNIC_TABLE);
+
+
+                        //PressBlock
+                        entries.add(ModItems.HEMATITE_PRESS_HEAD);
+                        entries.add(ModItems.IRON_PRESS_HEAD);
+                        entries.add(ModItems.TUBE_MOLD);
+                        entries.add(ModItems.PLATE_MOLD);
 
                         //Accessories and Tools
                         entries.add(ModItems.DUFFEL_BAG);
@@ -93,6 +111,7 @@ public class ModItemGroups {
                         entries.add(ModItems.BERRIES_JAM);
                         entries.add(ModItems.TURQUOISE_JAM_SANDWICH);
                         entries.add(ModItems.JAM_SANDWICH);
+
 
                         //Flora
                         entries.add(ModBlocks.NUMEN_SAPLING);
@@ -164,6 +183,44 @@ public class ModItemGroups {
                     })
                     .build()
     );
+
+    // Новая алхимическая группа
+    public static final ItemGroup NUMENOLOGY_ALCHEMY_GROUP = Registry.register(
+            Registries.ITEM_GROUP,
+            new Identifier(Numenology.MOD_ID, "numenology_alchemy"),
+            FabricItemGroup.builder()
+                    .icon(() -> new ItemStack(ModItems.GLASS_FLASK)) // Иконка новой вкладки
+                    .displayName(Text.translatable("itemgroup.numenology_alchemy"))
+                    .entries((context, entries) -> {
+
+                        //Alchemy
+                        entries.add(ModItems.CLAY_JUG);
+                        entries.add(ModItems.GLASS_FLASK);
+                        entries.add(ModItems.GLASS_VIAL);
+                        entries.add(ModItems.FRUIT_JUICE_JUG);
+                        entries.add(ModItems.FIELD_NECTAR_JUG);
+                        entries.add(ModItems.TURQUOISE_JUICE_JUG);
+                        entries.add(ModItems.FRUIT_MASH_JUG);
+                        entries.add(ModItems.FIELD_MASH_JUG);
+                        entries.add(ModItems.TURQUOISE_MASH_JUG);
+                        entries.add(ModItems.FRUIT_ALCOHOL_FLASK);
+                        entries.add(ModItems.FRUIT_ETHER_FLASK);
+                        entries.add(ModItems.FRUIT_OIL_FLASK);
+                        entries.add(ModItems.FIELD_ALCOHOL_FLASK);
+                        entries.add(ModItems.FIELD_ETHER_FLASK);
+                        entries.add(ModItems.FIELD_OIL_FLASK);
+                        entries.add(ModItems.TURQUOISE_ALCOHOL_FLASK);
+                        entries.add(ModItems.TURQUOISE_ETHER_FLASK);
+                        entries.add(ModItems.TURQUOISE_OIL_FLASK);
+                        entries.add(ModItems.TURQUOISE_BREW);
+
+
+
+                    })
+                    .build()
+    );
+
+
 
     public static void registerItemGroups() {
         Numenology.LOGGER.info("Registering Item Groups for " + Numenology.MOD_ID);

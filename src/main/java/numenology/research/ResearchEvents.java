@@ -28,8 +28,15 @@ public class ResearchEvents {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
 
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                // Проверяем инвентарь только 1 раз в секунду (когда время кратно 20)
+                if (player.getWorld().getTime() % 20 != 0) continue;
 
-                if (player.age < 20) continue;
+                // 1. СНАЧАЛА объявляем переменную time
+                long time = player.getWorld().getTime();
+
+                // 2. ТЕПЕРЬ передаём её в метод
+                // 🔥 ВАЖНО: Вызываем обработку таймеров и кулдаунов!
+                KnowledgeManager.tick(player, time);
 
                 boolean hasCodex = false;
                 boolean hasSlate = false;
@@ -38,6 +45,12 @@ public class ResearchEvents {
                 boolean hasNumenBricks = false;
                 boolean hasNumenSteel = false;
                 boolean hasModLog = false;
+                boolean hasPiston = false;
+                boolean hasAnyJuice = false;
+                boolean hasTurquoiseJuice = false;
+                boolean hasTurquoiseBerries = false;
+                boolean hasSuperconductorPlate = false;
+                boolean hasAnyFraction = false;
 
                 // 🔍 проверка инвентаря
                 for (ItemStack stack : player.getInventory().main) {
@@ -82,9 +95,42 @@ public class ResearchEvents {
                         hasModLog = true;
                     }
 
+                    // Поршень (ваниль)
+                    if (stack.isOf(Items.PISTON)) {
+                        hasPiston = true;
+                    }
+
+                    // Ягоды бирюзы
+                    if (stack.isOf(ModItems.TURQUOISE_BERRIES)) {
+                        hasTurquoiseBerries = true;
+                    }
+
+                    // Бирюзовый сок
+                    if (stack.isOf(ModItems.TURQUOISE_JUICE_JUG)) {
+                        hasTurquoiseJuice = true;
+                    }
+
+                    // Любой сок или нектар
+                    if (stack.isOf(ModItems.FRUIT_JUICE_JUG) ||
+                            stack.isOf(ModItems.FIELD_NECTAR_JUG) ||
+                            stack.isOf(ModItems.TURQUOISE_JUICE_JUG)) {
+                        hasAnyJuice = true;
+                    }
+
+                    // Сверхпроводящая пластина
+                    if (stack.isOf(ModItems.SUPERCONDUCTOR_PLATE)) {
+                        hasSuperconductorPlate = true;
+                    }
+
+                    // Любая фракция дистиллята (колбы)
+                    if (stack.isOf(ModItems.FRUIT_ETHER_FLASK) || stack.isOf(ModItems.FRUIT_ALCOHOL_FLASK) || stack.isOf(ModItems.FRUIT_OIL_FLASK) ||
+                            stack.isOf(ModItems.FIELD_ETHER_FLASK) || stack.isOf(ModItems.FIELD_ALCOHOL_FLASK) || stack.isOf(ModItems.FIELD_OIL_FLASK) ||
+                            stack.isOf(ModItems.TURQUOISE_ETHER_FLASK) || stack.isOf(ModItems.TURQUOISE_ALCOHOL_FLASK) || stack.isOf(ModItems.TURQUOISE_OIL_FLASK)) {
+                        hasAnyFraction = true;
+                    }
+
                 }
 
-                long time = player.getWorld().getTime();
 
                 // =========================
                 // 🔹 FIRST CONTACT
@@ -156,6 +202,48 @@ public class ResearchEvents {
                             time,
                             72000
                     );
+                }
+
+                // =========================
+                // 🔹 МЕХАНИЧЕСКАЯ ПРЕССОВКА (Поршень)
+                // =========================
+                if (hasPiston && KnowledgeManager.get(player).hasCompleted("numenology:natural_science")) {
+                    KnowledgeManager.trigger(player, "numenology:mechanical_pressing", time, 72000);
+                }
+
+                // =========================
+                // 🔹 ЧУДОТВОРНАЯ КУЛИНАРИЯ (Ягоды Бирюзы + Трансмутация I)
+                // =========================
+                if (hasTurquoiseBerries && KnowledgeManager.get(player).hasCompleted("numenology:numen_transmutation_tier1")) {
+                    KnowledgeManager.trigger(player, "numenology:miraculous_cooking", time, 72000);
+                }
+
+                // =========================
+                // 🔹 ОПЬЯНЯЮЩИЙ АРОМАТ (Любой сок)
+                // =========================
+                if (hasAnyJuice && KnowledgeManager.get(player).hasCompleted("numenology:mechanical_pressing")) {
+                    KnowledgeManager.trigger(player, "numenology:intoxicating_aroma", time, 72000);
+                }
+
+                // =========================
+                // 🔹 ФРАКЦИОННАЯ ПЕРЕГОНКА (Сверхпроводящая пластина)
+                // =========================
+                if (hasSuperconductorPlate && KnowledgeManager.get(player).hasCompleted("numenology:intoxicating_aroma")) {
+                    KnowledgeManager.trigger(player, "numenology:fractional_distillation", time, 72000);
+                }
+
+                // =========================
+                // 🔹 МАГНИТНЫЙ СИНТЕЗ (Любая фракция дистиллята)
+                // =========================
+                if (hasAnyFraction && KnowledgeManager.get(player).hasCompleted("numenology:fractional_distillation")) {
+                    KnowledgeManager.trigger(player, "numenology:magnetic_synthesis", time, 72000);
+                }
+
+                // =========================
+                // 🔹 УБОЙНЫЕ НАПИТКИ (Бирюзовый сок)
+                // =========================
+                if (hasTurquoiseJuice && KnowledgeManager.get(player).hasCompleted("numenology:fractional_distillation")) {
+                    KnowledgeManager.trigger(player, "numenology:lethal_drinks", time, 72000);
                 }
 
             }

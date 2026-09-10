@@ -52,7 +52,8 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.LUMEN_FENCE)
                 .add(ModBlocks.LUMEN_FENCE_GATE)
                 .add(ModBlocks.RUNIC_TABLE)
-                .add(ModBlocks.CANVAS_BED);
+                .add(ModBlocks.CANVAS_BED)
+                .add(ModBlocks.FERMENTATION_BARREL);
 
         // Тег для оград (чтобы они соединялись)
         getOrCreateTagBuilder(BlockTags.WALLS)
@@ -94,7 +95,17 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.HEMATITE_BRICK_WALL)
                 .add(ModBlocks.NUMEN_STONE_WALL)
                 .add(ModBlocks.NUMEN_BRICK_WALL)
-                .add(ModBlocks.HEMATITE_BRICK_STAIRS);
+                .add(ModBlocks.HEMATITE_BRICK_STAIRS)
+
+                .add(ModBlocks.HEATING_STATION)
+                .add(ModBlocks.COOLING_COIL)
+                .add(ModBlocks.DISTILLATION_STILL)
+                .add(ModBlocks.ALCHEMICAL_PIPE)
+                .add(ModBlocks.DRAIN_TAP)
+                .add(ModBlocks.PRESS_PLATFORM)
+                .add(ModBlocks.PRESS_DRIVE);
+
+
 
 
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
