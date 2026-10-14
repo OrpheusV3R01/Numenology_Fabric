@@ -1,0 +1,14 @@
+{
+  "type": "numenology:magnetic_mixing",
+  "base_fluid": {
+    "item": "numenology:fruit_alcohol_flask"
+  },
+  "reagent": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "time": 100,
+  "result": {
+    "item": "numenology:owls_gaze_tincture",
+    "count": 1
+  }
+}

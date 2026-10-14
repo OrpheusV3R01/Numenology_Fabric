@@ -339,6 +339,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.SUPERCONDUCTOR_TUBE), conditionsFromItem(ModItems.SUPERCONDUCTOR_TUBE))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "cooling_coil"));
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.ORE_RESONATOR, 1)
+                .pattern(" S ")
+                .pattern(" IS")
+                .pattern("A  ")
+                .input('I', Items.STICK)
+                .input('S', ModItems.SUPERCONDUCTOR)
+                .input('A', Items.AMETHYST_SHARD)
+                .criterion(hasItem(ModItems.SUPERCONDUCTOR), conditionsFromItem(ModItems.SUPERCONDUCTOR))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "ore_resonator"));
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.ALCHEMICAL_PIPE, 1)
                 .pattern("III")
                 .pattern("ISI")

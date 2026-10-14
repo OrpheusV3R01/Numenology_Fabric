@@ -1,0 +1,100 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.mechanical_pressing.page1"
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page2",
+      "recipe": "numenology:press_drive",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page3",
+      "recipe": "numenology:press_platform",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page4",
+      "recipe": "numenology:hematite_press_head",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page5",
+      "recipe": "numenology:iron_press_head",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.mechanical_pressing.page6",
+      "image": "textures/gui/hardened_iron_ingot_craft.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page7",
+      "recipe": "numenology:plate_mold",
+      "x_offset": 0,
+      "y_offset": 0
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.mechanical_pressing.page8",
+      "recipe": "numenology:tube_mold",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.mechanical_pressing.page9",
+      "image": "textures/gui/iron_plate_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.mechanical_pressing.page10",
+      "image": "textures/gui/fruit_juice_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.mechanical_pressing.page11",
+      "image": "textures/gui/field_juice_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.mechanical_pressing.page12",
+      "image": "textures/gui/turquoise_juice_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": -10
+    }
+  ]
+}

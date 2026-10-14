@@ -6,7 +6,11 @@
 	"mixins": [
 		"HeldItemRendererMixin",
 		"FocusingGauntletMixin",
-		"ServerPlayerEntityMixin"
+		"ServerPlayerEntityMixin",
+		"MobEntityBlindnessMixin",
+		"LivingEntityHeatDamageMixin",
+		"client.BackgroundRendererMixin",
+		"client.GameRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

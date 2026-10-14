@@ -4,11 +4,11 @@
     "item": "numenology:fruit_ether_flask"
   },
   "reagent": {
-    "item": "numenology:turquoise_jam"
+    "tag": "minecraft:flowers"
   },
-  "time": 100,
+  "time": 80,
   "result": {
-    "item": "numenology:fruit_mash_jug",
+    "item": "numenology:radiant_meadows_oil",
     "count": 1
   }
 }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    " W ",
+    "G G",
+    " G "
+  ],
+  "result": {
+    "count": 3,
+    "item": "numenology:glass_vial"
+  },
+  "show_notification": true
+}

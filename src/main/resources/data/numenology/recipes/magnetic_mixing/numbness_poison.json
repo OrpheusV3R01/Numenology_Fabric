@@ -1,0 +1,14 @@
+{
+  "type": "numenology:magnetic_mixing",
+  "base_fluid": {
+    "item": "numenology:fruit_oil_flask"
+  },
+  "reagent": {
+    "item": "minecraft:spider_eye"
+  },
+  "time": 120,
+  "result": {
+    "item": "numenology:numbness_poison",
+    "count": 1
+  }
+}

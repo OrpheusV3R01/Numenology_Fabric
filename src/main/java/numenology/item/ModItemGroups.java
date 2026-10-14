@@ -34,6 +34,9 @@ public class ModItemGroups {
                         //Materials
                         entries.add(ModItems.NUMEN_RESIN);
                         entries.add(ModItems.HARDENED_IRON_INGOT);
+                        entries.add(ModItems.IRON_PLATE);
+                        entries.add(ModItems.COPPER_PLATE);
+                        entries.add(ModItems.COPPER_TUBE);
                         entries.add(ModItems.MAGNETITE_CHUNK);
                         entries.add(ModItems.MAGNETITE_PLATE);
                         entries.add(ModItems.MAGNETITE_SPHERE);
@@ -80,6 +83,7 @@ public class ModItemGroups {
                         entries.add(ModItems.NUMENOMETER);
                         entries.add(ModItems.MONOCULAR);
                         entries.add(ModItems.FOCUSING_GAUNTLET);
+                        entries.add(ModItems.ORE_RESONATOR);
                         entries.add(ModItems.JEWELERY_CHISEL);
                         entries.add(ModItems.JEWELERY_HAMMER);
                         entries.add(ModItems.JEWELERY_PLIERS);
@@ -87,6 +91,7 @@ public class ModItemGroups {
                         entries.add(ModItems.CUTTING_TOOLS);
 
                         //Weapon and Tools
+                        entries.add(ModItems.ICE_AXE);
                         entries.add(ModItems.NUMEN_SWORD);
                         entries.add(ModItems.NUMEN_SHOVEL);
                         entries.add(ModItems.NUMEN_PICKAXE);
@@ -103,6 +108,8 @@ public class ModItemGroups {
                         entries.add(ModItems.LAMELLAR_CHESTPLATE);
                         entries.add(ModItems.LAMELLAR_LEGGINGS);
                         entries.add(ModItems.LAMELLAR_BOOTS);
+                        entries.add(ModItems.IRON_LINING);
+                        entries.add(ModItems.RADIATOR_BACKPACK);
 
                         //Food
                         entries.add(ModItems.TURQUOISE_BERRIES);
@@ -189,7 +196,7 @@ public class ModItemGroups {
             Registries.ITEM_GROUP,
             new Identifier(Numenology.MOD_ID, "numenology_alchemy"),
             FabricItemGroup.builder()
-                    .icon(() -> new ItemStack(ModItems.GLASS_FLASK)) // Иконка новой вкладки
+                    .icon(() -> new ItemStack(ModItems.NUMEN_ALCHEMY_GROUP)) // Иконка новой вкладки
                     .displayName(Text.translatable("itemgroup.numenology_alchemy"))
                     .entries((context, entries) -> {
 
@@ -213,6 +220,12 @@ public class ModItemGroups {
                         entries.add(ModItems.TURQUOISE_ETHER_FLASK);
                         entries.add(ModItems.TURQUOISE_OIL_FLASK);
                         entries.add(ModItems.TURQUOISE_BREW);
+                        entries.add(ModItems.LIVING_SPARK_TINCTURE);
+                        entries.add(ModItems.OWLS_GAZE_TINCTURE);
+                        entries.add(ModItems.NUMBNESS_POISON);
+                        entries.add(ModItems.CLOUDED_GAZE_POISON);
+                        entries.add(ModItems.RADIANT_MEADOWS_OIL);
+                        entries.add(ModItems.BANE_OF_ARTHROPODS_OIL);
 
 
 

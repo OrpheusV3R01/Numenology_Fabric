@@ -1,0 +1,14 @@
+{
+  "type": "numenology:magnetic_mixing",
+  "base_fluid": {
+    "item": "numenology:fruit_oil_flask"
+  },
+  "reagent": {
+    "item": "minecraft:ink_sac"
+  },
+  "time": 120,
+  "result": {
+    "item": "numenology:clouded_gaze_poison",
+    "count": 1
+  }
+}

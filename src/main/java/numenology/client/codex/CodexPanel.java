@@ -83,7 +83,7 @@ public class CodexPanel {
             // 0 КРУГ: ЕСТЕСТВОЗНАНИЕ
             // ==========================================
             new Node("numenology:natural_science", Category.NATURAL_SCIENCE, 180, 45),
-            new Node("numenology:mechanical_pressing", Category.NATURAL_SCIENCE, 180, 85),
+            new Node("numenology:mechanical_pressing", Category.NATURAL_SCIENCE, 180, 75),
 
             // ==========================================
             // 1 КРУГ: ОСНОВЫ

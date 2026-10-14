@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "numenology:glass_flask"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": {
+      "item": "numenology:magnetite_sphere"
+    },
+    "P": {
+      "item": "numenology:magnetite_plate"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "SPS",
+    "L L"
+  ],
+  "result": {
+    "item": "numenology:magnetic_mixer"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magnetite_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "numenology:magnetite_plate"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_magnetite_sphere": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "numenology:magnetite_sphere"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "numenology:magnetic_mixer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_magnetite_plate",
+      "has_magnetite_sphere",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "numenology:magnetic_mixer"
+    ]
+  },
+  "sends_telemetry_event": false
+}

@@ -12,12 +12,38 @@ import numenology.item.custom.CodexItem;
 
 public class ModItems {
 
+    public static final Item RADIATOR_BACKPACK = registerItem(
+            "radiator_backpack",
+            new RadiatorBackpackItem(new FabricItemSettings().maxCount(1))
+    );
+
     public static final Item DUFFEL_BAG = registerItem("duffel_bag",
             new DuffelBagItem(new net.fabricmc.fabric.api.item.v1.FabricItemSettings().maxCount(1))
     );
 
     public static final Item NUMEN_STEEL_INGOT = registerItem("numen_steel_ingot",
             new Item(new Item.Settings()));
+
+    public static final Item ICE_AXE = registerItem("ice_axe",
+            new IceAxeItem(ToolMaterials.IRON, new FabricItemSettings().maxDamage(380)));
+
+    // Добавляем железную ремесленную пластину (если нужна для крафта):
+    public static final Item IRON_PLATE = registerItem(
+            "iron_plate",
+            new Item(new FabricItemSettings())
+    );
+
+    // Добавляем Железный поддоспешник:
+// Защита: +3 брони (как половина железного нагрудника), Прочность: 240, Ремонт: IRON_INGOT (или IRON_PLATE)
+    public static final Item IRON_LINING = registerItem(
+            "iron_lining",
+            new LiningItem(
+                    new FabricItemSettings().maxDamage(240), // maxCount(1) уже задан внутри maxDamage автоматически
+                    3,
+                    0.0f,
+                    () -> Items.IRON_INGOT
+            )
+    );
 
     public static final Item LAMELLAR_PLATE = registerItem("lamellar_plate",
             new Item(new Item.Settings()));
@@ -33,6 +59,11 @@ public class ModItems {
 
     public static final Item NUMEN_ITEM_GROUP = registerItem(
             "numen_item_group",
+            new Item(new FabricItemSettings())
+    );
+
+    public static final Item NUMEN_ALCHEMY_GROUP = registerItem(
+            "numen_alchemy_group",
             new Item(new FabricItemSettings())
     );
 
@@ -333,6 +364,14 @@ public class ModItems {
     public static final Item SUPERCONDUCTOR_PLATE = registerItem("superconductor_plate",
             new Item(new FabricItemSettings()));
 
+    public static final Item COPPER_PLATE = registerItem("copper_plate",
+            new Item(new FabricItemSettings()));
+
+
+    public static final Item COPPER_TUBE = registerItem("copper_tube",
+            new Item(new FabricItemSettings()));
+
+
     public static final Item HEMATITE_PRESS_HEAD = registerItem("hematite_press_head",
             new Item(new FabricItemSettings().maxCount(1)));
 
@@ -341,6 +380,9 @@ public class ModItems {
 
     public static final Item TUBE_MOLD = registerItem("tube_mold",
             new Item(new FabricItemSettings().maxCount(1)));
+
+    public static final Item ORE_RESONATOR = registerItem("ore_resonator",
+            new OreResonatorItem(new FabricItemSettings().maxCount(1)));
 
     // ==========================================
     // 🏺 ТАРА
@@ -370,6 +412,53 @@ public class ModItems {
                             .alwaysEdible()
                             .build()
                     )));
+
+    // ==========================================
+    // 🧪 АЛХИМИЯ: НАСТОЙКИ (СПИРТОВАЯ ФРАКЦИЯ)
+    // ==========================================
+    public static final Item LIVING_SPARK_TINCTURE = registerItem("living_spark_tincture",
+            new DrinkVialItem(new FabricItemSettings()
+                    .maxCount(16)
+                    .food(new net.minecraft.item.FoodComponent.Builder()
+                            .hunger(2)
+                            .saturationModifier(0.2f)
+                            // Скорость I на 1:30 мин (1800 тиков)
+                            .statusEffect(new net.minecraft.entity.effect.StatusEffectInstance(
+                                    net.minecraft.entity.effect.StatusEffects.SPEED, 1800, 0), 1.0f)
+                            .alwaysEdible()
+                            .build()
+                    )));
+
+    public static final Item OWLS_GAZE_TINCTURE = registerItem("owls_gaze_tincture",
+            new DrinkVialItem(new FabricItemSettings()
+                    .maxCount(16)
+                    .food(new net.minecraft.item.FoodComponent.Builder()
+                            .hunger(2)
+                            .saturationModifier(0.2f)
+                            // Ночное зрение на 2:00 мин (2400 тиков)
+                            .statusEffect(new net.minecraft.entity.effect.StatusEffectInstance(
+                                    net.minecraft.entity.effect.StatusEffects.NIGHT_VISION, 2400, 0), 1.0f)
+                            .alwaysEdible()
+                            .build()
+                    )));
+
+    // ==========================================
+    // ☠️ АЛХИМИЯ: ЯДЫ (СИВУШНАЯ ФРАКЦИЯ)
+    // ==========================================
+    public static final Item NUMBNESS_POISON = registerItem("numbness_poison",
+            new PoisonVialItem(new FabricItemSettings().maxCount(16), PoisonVialItem.PoisonType.NUMBNESS));
+
+    public static final Item CLOUDED_GAZE_POISON = registerItem("clouded_gaze_poison",
+            new PoisonVialItem(new FabricItemSettings().maxCount(16), PoisonVialItem.PoisonType.CLOUDED_GAZE));
+
+    // ==========================================
+    // 💨 АЛХИМИЯ: АРОМА-МАСЛА (ЭФИРНАЯ ФРАКЦИЯ)
+    // ==========================================
+    public static final Item RADIANT_MEADOWS_OIL = registerItem("radiant_meadows_oil",
+            new AromaOilItem(new FabricItemSettings().maxCount(16), AromaOilItem.AromaType.RADIANT_MEADOWS));
+
+    public static final Item BANE_OF_ARTHROPODS_OIL = registerItem("bane_of_arthropods_oil",
+            new AromaOilItem(new FabricItemSettings().maxCount(16), AromaOilItem.AromaType.BANE_OF_ARTHROPODS));
 
     // ==========================================
     // 🍎 1. ПЛОДОВАЯ ГРУППА (Яблоки, ягоды)

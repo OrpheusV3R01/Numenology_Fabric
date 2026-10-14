@@ -3,6 +3,8 @@
     "player"
   ],
   "slots": [
-    "chest/back"
+    "chest/cape",
+    "chest/back",
+    "chest/lining"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "type": "numenology:magnetic_mixing",
+  "base_fluid": {
+    "item": "numenology:fruit_ether_flask"
+  },
+  "reagent": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "time": 100,
+  "result": {
+    "item": "numenology:bane_of_arthropods_oil",
+    "count": 1
+  }
+}

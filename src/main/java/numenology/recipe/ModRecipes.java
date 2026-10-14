@@ -44,6 +44,13 @@ public class ModRecipes {
                     new DryingTableRecipeSerializer()
             );
 
+    public static final RecipeSerializer<WeaponPoisoningRecipe> WEAPON_POISONING_SERIALIZER =
+            Registry.register(
+                    Registries.RECIPE_SERIALIZER,
+                    new Identifier("numenology", "crafting_special_weapon_poisoning"),
+                    new net.minecraft.recipe.SpecialRecipeSerializer<>(WeaponPoisoningRecipe::new)
+            );
+
     public static void register() {
         // вызывается в main классе мода
     }

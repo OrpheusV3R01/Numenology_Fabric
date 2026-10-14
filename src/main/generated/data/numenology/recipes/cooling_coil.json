@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:ice"
+    },
+    "I": {
+      "item": "numenology:imbued_leather"
+    },
+    "S": {
+      "item": "numenology:superconductor_tube"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "SFS",
+    "ISI"
+  ],
+  "result": {
+    "item": "numenology:cooling_coil"
+  },
+  "show_notification": true
+}

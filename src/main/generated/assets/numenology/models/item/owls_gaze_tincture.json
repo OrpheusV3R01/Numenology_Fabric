@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "numenology:item/owls_gaze_tincture"
+  }
+}

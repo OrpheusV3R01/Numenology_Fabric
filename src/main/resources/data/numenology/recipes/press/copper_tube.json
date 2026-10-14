@@ -1,0 +1,14 @@
+{
+  "type": "numenology:pressing",
+  "head": "HEMATITE",
+  "mold": {
+    "item": "numenology:tube_mold"
+  },
+  "input": {
+    "item": "minecraft:copper_ingot"
+  },
+  "output": {
+    "item": "numenology:copper_tube",
+    "count": 1
+  }
+}

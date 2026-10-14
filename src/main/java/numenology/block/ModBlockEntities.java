@@ -23,10 +23,19 @@ public class ModBlockEntities {
     public static BlockEntityType<PressPlatformBlockEntity> PRESS_PLATFORM_BE;
     public static BlockEntityType<FermentationBarrelBlockEntity> FERMENTATION_BARREL_BE;
     public static BlockEntityType<MagneticMixerBlockEntity> MAGNETIC_MIXER_BE;
-
+    public static BlockEntityType<AromaOilBlockEntity> AROMA_OIL_BE;
     public static void registerBlockEntities() {
 
         System.out.println("REGISTERING BLOCK ENTITIES");
+
+        AROMA_OIL_BE = Registry.register(
+                Registries.BLOCK_ENTITY_TYPE,
+                new Identifier(Numenology.MOD_ID, "aroma_oil_be"),
+                FabricBlockEntityTypeBuilder.create(
+                        AromaOilBlockEntity::new,
+                        ModBlocks.AROMA_OIL_BLOCK
+                ).build(null)
+        );
 
         // =========================
         // NUMEN NODE

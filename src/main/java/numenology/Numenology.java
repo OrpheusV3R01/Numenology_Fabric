@@ -2,6 +2,7 @@ package numenology;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
@@ -17,12 +18,17 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
+import numenology.client.render.RadiatorBackpackTrinketRenderer;
 import numenology.codex.CodexManager;
+import numenology.effect.ModEffects;
+import numenology.event.WeaponPoisonHandler;
+import numenology.item.client.PoisonTooltipHandler;
 import numenology.recipe.*;
 import numenology.research.ResearchEvents;
 import numenology.research.ResearchUseHandler;
 import numenology.screen.ModScreenHandlers;
 import numenology.util.ModLootTableModifiers;
+import numenology.util.ResonatorHelper;
 import numenology.world.LumenEnergySystem;
 import numenology.world.gen.ModBiomeModifications;
 import numenology.world.gen.ModStateProviders;
@@ -65,6 +71,7 @@ public class Numenology implements ModInitializer {
 	public void onInitialize() {
 
 
+
 		LOGGER.info("Loading Numenology...");
 
 		// ==============================
@@ -74,16 +81,15 @@ public class Numenology implements ModInitializer {
 		CodexManager.init();
 		//ResearchManager.init();
 
-		// ==============================
-		// 🔥 СНАЧАЛА БАЗА (КРИТИЧНО)
-		// ==============================
 
+		// ==============================
+		// 🔥 СНАЧАЛА БАЗА (КРИТИЧНО) — ДОЛЖНО БЫТЬ В НАЧАЛЕ!
+		// ==============================
+		ModEffects.registerEffects();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
-
-
-		// 🔥 ВАЖНО: ПЕРЕНЕСЛИ СЮДА
 		ModBlockEntities.registerBlockEntities();
+
 
 		// ==============================
 		// ОСТАЛЬНОЕ
@@ -128,6 +134,7 @@ public class Numenology implements ModInitializer {
 
 		ModPackets.registerC2S();
 		ModScreenHandlers.register();
+		RadiatorBackpackTrinketRenderer.register();
 		// ==============================
 		// 🔥 ОБТЁСЫВАНИЕ
 		// ==============================
@@ -164,6 +171,72 @@ public class Numenology implements ModInitializer {
 		StrippableBlockRegistry.register(ModBlocks.LUMEN_LOG, ModBlocks.STRIPPED_LUMEN_LOG);
 		StrippableBlockRegistry.register(ModBlocks.LUMEN_RESIN_LOG, ModBlocks.STRIPPED_LUMEN_LOG);
 
+
+
+		// ==============================
+		// 🔔 КАЛИБРОВКА РЕЗОНАТОРА ЧЕРЕЗ НОТНЫЙ БЛОК
+		// ==============================
+		UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
+			if (hand != Hand.MAIN_HAND) {
+				return ActionResult.PASS;
+			}
+
+			ItemStack mainStack = player.getStackInHand(Hand.MAIN_HAND);
+			if (!mainStack.isOf(ModItems.ORE_RESONATOR)) {
+				return ActionResult.PASS;
+			}
+
+			BlockState state = world.getBlockState(hitResult.getBlockPos());
+			if (state.isOf(net.minecraft.block.Blocks.NOTE_BLOCK)) {
+				if (!world.isClient()) {
+					ItemStack offHandStack = player.getStackInHand(Hand.OFF_HAND);
+
+					if (offHandStack.isEmpty()) {
+						player.sendMessage(
+								Text.translatable("message.numenology.resonator.need_sample").formatted(net.minecraft.util.Formatting.YELLOW),
+								true
+						);
+						world.playSound(null, hitResult.getBlockPos(), net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_DIDGERIDOO.value(), net.minecraft.sound.SoundCategory.BLOCKS, 1.0F, 0.7F);
+						return ActionResult.SUCCESS;
+					}
+
+					// 1. Распознаём руду по предмету в левой руке
+					net.minecraft.block.Block targetBlock = ResonatorHelper.resolveTargetBlock(offHandStack);
+
+					if (targetBlock != null && targetBlock != net.minecraft.block.Blocks.AIR) {
+						// 2. Убираем "Глубинная" — приводим к базовому варианту руды
+						targetBlock = ResonatorHelper.normalizeToRegularOre(targetBlock);
+						net.minecraft.util.Identifier targetId = Registries.BLOCK.getId(targetBlock);
+
+						// 3. Записываем чистый ID в NBT резонатора
+						mainStack.getOrCreateNbt().putString(numenology.item.custom.OreResonatorItem.TARGET_KEY, targetId.toString());
+
+						world.playSound(null, hitResult.getBlockPos(), net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), net.minecraft.sound.SoundCategory.BLOCKS, 1.2F, 1.8F);
+						world.playSound(null, hitResult.getBlockPos(), net.minecraft.sound.SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, net.minecraft.sound.SoundCategory.BLOCKS, 1.0F, 1.4F);
+
+						// Выведет чистое название: например, "Частота настроена на: Железная руда"
+						player.sendMessage(
+								Text.translatable("message.numenology.resonator.calibrated", targetBlock.getName()).formatted(net.minecraft.util.Formatting.AQUA),
+								true
+						);
+					} else {
+						player.sendMessage(
+								Text.translatable("message.numenology.resonator.invalid_sample").formatted(net.minecraft.util.Formatting.RED),
+								true
+						);
+						world.playSound(null, hitResult.getBlockPos(), net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_BASS.value(), net.minecraft.sound.SoundCategory.BLOCKS, 1.0F, 0.6F);
+					}
+				}
+				return ActionResult.SUCCESS;
+			}
+
+			return ActionResult.PASS;
+		});
+
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			ResonatorHelper.buildDynamicCache(server);
+			LOGGER.info("Resonator ore cache built successfully for all loaded mods.");
+		});
 		// ==============================
 		// 🌍 ГЕНЕРАЦИЯ
 		// ==============================
@@ -172,6 +245,8 @@ public class Numenology implements ModInitializer {
 		ModBiomeModifications.register();
 		ModStateProviders.register();
 		NumenTreeManager.register();
+		PoisonTooltipHandler.register();
+		WeaponPoisonHandler.register();
 
 		// ==============================
 		// 🔥 ТОПЛИВО

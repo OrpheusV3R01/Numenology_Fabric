@@ -35,6 +35,23 @@
       "recipe": "numenology:focusing_gauntlet",
       "x_offset": -10,
       "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.research_tools.ore_resonator",
+      "recipe": "numenology:ore_resonator",
+      "x_offset": -10,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text":  "research.numenology.research_tools.ore_resonator_page2",
+      "image": "textures/gui/resonator_tuning.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
     }
   ]
 }

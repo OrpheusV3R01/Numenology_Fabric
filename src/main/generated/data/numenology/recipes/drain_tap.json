@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "numenology:superconductor"
+    },
+    "I": {
+      "item": "numenology:imbued_leather"
+    },
+    "S": {
+      "item": "numenology:superconductor_tube"
+    }
+  },
+  "pattern": [
+    " C ",
+    "ISS",
+    "C  "
+  ],
+  "result": {
+    "item": "numenology:drain_tap"
+  },
+  "show_notification": true
+}

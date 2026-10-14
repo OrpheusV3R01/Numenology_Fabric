@@ -3,11 +3,14 @@ package numenology.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.BlockTags;
 
 import java.util.concurrent.CompletableFuture;
 
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.Identifier;
 import numenology.block.ModBlocks;
 
 public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
@@ -108,6 +111,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
 
 
+
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.NUMEN_ORE)
                 .add(ModBlocks.DEEPSLATE_NUMEN_ORE)
@@ -134,6 +138,10 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.NUMEN_LEAVES)
                 .add(ModBlocks.UMBRA_LEAVES)
                 .add(ModBlocks.LUMEN_LEAVES);
+
+        getOrCreateTagBuilder(TagKey.of(RegistryKeys.BLOCK, new Identifier("c", "ores")))
+                .add(ModBlocks.NUMEN_ORE)
+                .add(ModBlocks.DEEPSLATE_NUMEN_ORE);
 
         getOrCreateTagBuilder(BlockTags.LOGS_THAT_BURN)
                 .add(ModBlocks.NUMEN_LOG)

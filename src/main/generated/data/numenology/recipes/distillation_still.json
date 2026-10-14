@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "numenology:hardened_iron_ingot"
+    },
+    "P": {
+      "item": "numenology:alchemical_pipe"
+    },
+    "S": {
+      "item": "numenology:superconductor_plate"
+    }
+  },
+  "pattern": [
+    " P ",
+    "SSS",
+    "I I"
+  ],
+  "result": {
+    "item": "numenology:distillation_still"
+  },
+  "show_notification": true
+}

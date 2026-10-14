@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "numenology:imbued_leather"
+    },
+    "S": {
+      "item": "numenology:superconductor_tube"
+    }
+  },
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "result": {
+    "item": "numenology:alchemical_pipe"
+  },
+  "show_notification": true
+}

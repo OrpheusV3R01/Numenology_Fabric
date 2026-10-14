@@ -201,11 +201,18 @@ public class ModBlockModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerator generator) {
         generator.register(ModItems.NUMEN_RESIN, Models.GENERATED);
 
+        generator.register(ModItems.RADIATOR_BACKPACK, Models.GENERATED);
+        generator.register(ModItems.IRON_LINING, Models.GENERATED);
+        generator.register(ModItems.IRON_PLATE, Models.GENERATED);
+        generator.register(ModItems.COPPER_PLATE, Models.GENERATED);
+        generator.register(ModItems.COPPER_TUBE, Models.GENERATED);
+        generator.register(ModItems.ORE_RESONATOR, Models.HANDHELD);
         generator.register(ModItems.IMBUED_LEATHER, Models.GENERATED);
         generator.register(ModItems.NUMEN_FABRIC, Models.GENERATED);
         generator.register(ModBlocks.CANVAS_BED.asItem(), Models.GENERATED);
         generator.register(ModItems.GLASS_VIAL, Models.GENERATED);
         generator.register(ModItems.TURQUOISE_BREW, Models.GENERATED);
+        generator.register(ModItems.NUMEN_ALCHEMY_GROUP, Models.GENERATED);
 
         // 1. Плодовая группа
         generator.register(ModItems.FRUIT_JUICE_JUG, Models.GENERATED);
@@ -227,5 +234,13 @@ public class ModBlockModelProvider extends FabricModelProvider {
         generator.register(ModItems.TURQUOISE_ETHER_FLASK, Models.GENERATED);
         generator.register(ModItems.TURQUOISE_ALCOHOL_FLASK, Models.GENERATED);
         generator.register(ModItems.TURQUOISE_OIL_FLASK, Models.GENERATED);
+
+        // 4. Варева, настойки, яды, арома-масла/свечи
+        generator.register(ModItems.LIVING_SPARK_TINCTURE, Models.GENERATED);
+        generator.register(ModItems.OWLS_GAZE_TINCTURE, Models.GENERATED);
+        generator.register(ModItems.NUMBNESS_POISON, Models.GENERATED);
+        generator.register(ModItems.CLOUDED_GAZE_POISON, Models.GENERATED);
+        generator.register(ModItems.RADIANT_MEADOWS_OIL, Models.GENERATED);
+        generator.register(ModItems.BANE_OF_ARTHROPODS_OIL, Models.GENERATED);
     }
 }

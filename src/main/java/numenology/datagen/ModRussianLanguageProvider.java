@@ -233,6 +233,8 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.NUMEN_STEEL_INGOT, "Слиток нуменовой стали");
         builder.add(ModItems.HARDENED_IRON_INGOT, "Слиток закалённого железа");
         builder.add(ModItems.SUPERCONDUCTOR, "Сверхпроводник");
+        builder.add(ModItems.COPPER_PLATE, "Медная пластина");
+        builder.add(ModItems.COPPER_TUBE, "Медная трубка");
         builder.add(ModItems.SUPERCONDUCTOR_PLATE, "Сверхпроводящая пластина");
         builder.add(ModItems.SUPERCONDUCTOR_TUBE, "Сверхпроводящая трубка");
         builder.add(ModItems.LAMELLAR_PLATE, "Ламеллярная пластина");
@@ -299,6 +301,9 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.JEWELERY_TOOLS, "Ювелирные инструменты");
         builder.add(ModItems.CUTTING_TOOLS, "Инструменты для резки");
         builder.add(ModItems.NUMEN_SWORD, "Нуменово-стальной меч");
+        builder.add(ModItems.ORE_RESONATOR, "Рудный резонатор");
+        builder.add(ModItems.ICE_AXE, "Ледоруб");
+        builder.add("tooltip.numenology.ice_axe.climbing", "В левой руке + Shift + ПКМ: подтягивание по отвесной стене");
 
         // ==========================================
         // ПРЕДМЕТЫ: БРОНЯ
@@ -311,6 +316,15 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.LAMELLAR_CHESTPLATE, "Ламеллярная кираса");
         builder.add(ModItems.LAMELLAR_LEGGINGS, "Ламеллярные поножи");
         builder.add(ModItems.LAMELLAR_BOOTS, "Ламеллярные сапоги");
+
+        // ==========================================
+        // РАДИАТОРНЫЙ РАНЕЦ И МАТЕРИАЛЫ
+        // ==========================================
+
+        builder.add(ModItems.RADIATOR_BACKPACK, "Радиаторный ранец");
+        builder.add("tooltip.numenology.radiator_backpack.water", "Запас воды: %s / %s мВ");
+        builder.add("tooltip.numenology.radiator_backpack.desc", "Поглощает экстремальный жар и гасит открытое пламя за счёт испарения воды.");
+        builder.add("tooltip.numenology.radiator_backpack.how_to_refill", "ПКМ по источнику воды или котлу для заправки");
 
         // ==========================================
         // ПРЕДМЕТЫ: ЕДА И СУМКИ
@@ -326,6 +340,55 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("item.numenology.garden_bag.full", "Содержит: Куст Бирюзы");
         builder.add("item.numenology.garden_bag.empty", "Пусто");
         builder.add("item.numenology.duffel_bag", "Вещмешок");
+
+        builder.add(ModItems.LIVING_SPARK_TINCTURE, "Настой «Живая искра»");
+        builder.add(ModItems.OWLS_GAZE_TINCTURE, "Настой «Совиный взор»");
+        builder.add(ModItems.NUMBNESS_POISON, "Яд «Оцепенение»");
+        builder.add(ModItems.CLOUDED_GAZE_POISON, "Яд «Туманный взор»");
+        builder.add(ModItems.RADIANT_MEADOWS_OIL, "Арома-масло «Лучистые луга»");
+        builder.add(ModItems.BANE_OF_ARTHROPODS_OIL, "Арома-масло «Бич членистоногих»");
+
+
+        // ==========================================
+        // ТУЛТИПЫ И СТАТУСЫ ЯДОВ
+        // ==========================================
+        builder.add("tooltip.numenology.poisoned", "▪ Смазано: %s (%s зар.)");
+        builder.add("poison.numenology.numbness", "Оцепенение");
+        builder.add("poison.numenology.clouded_gaze", "Туманный взор");
+
+        // ==========================================
+        // РУДНЫЙ РЕЗОНАТОР И ЭФФЕКТЫ
+        // ==========================================
+        builder.add("effect.numenology.concussion", "Контузия");
+        builder.add("message.numenology.resonator.uncalibrated", "Резонатор не откалиброван под частоту руды!");
+        builder.add("message.numenology.resonator.overload", "Акустический перегруз! Отражённая волна ударила по вам!");
+
+        // Новые строки для калибровки и тултипов:
+        builder.add("message.numenology.resonator.calibrated", "Частота настроена на: %s");
+        builder.add("message.numenology.resonator.need_sample", "Возьмите образец породы или руды во вторую руку для настройки");
+        builder.add("message.numenology.resonator.invalid_sample", "Образец должен быть блоком породы или руды!");
+        builder.add("tooltip.numenology.resonator.tuned", "Частота: %s");
+        builder.add("tooltip.numenology.resonator.empty", "Не настроен");
+        builder.add("tooltip.numenology.resonator.unknown", "Неизвестная частота");
+        builder.add("tooltip.numenology.resonator.how_to_calibrate", "ПКМ по нотному блоку с образцом в левой руке для калибровки");
+
+        // ==========================================
+        // ПРЕДМЕТЫ: МАТЕРИАЛЫ, СТАЛЬ И МЕТАЛЛУРГИЯ
+        // ==========================================
+        builder.add("item.numenology.iron_plate", "Железная пластина");
+
+        // ==========================================
+        // ПРЕДМЕТЫ: БРОНЯ И ПОДДОСПЕШНИКИ
+        // ==========================================
+
+        builder.add("item.numenology.iron_lining", "Железный поддоспешник");
+        builder.add("item.numenology.leather_lining", "Кожаный поддоспешник");
+
+        // ==========================================
+        // СЛОТЫ TRINKETS
+        // ==========================================
+        builder.add("trinkets.slot.chest.lining", "Поддоспешник");
+        builder.add("trinkets.tooltip.slots.chest.lining", "Слот внутреннего слоя брони");
 
         // ==========================================
         // КОДЕКС: КАТЕГОРИИ КРУГОВ
@@ -349,6 +412,21 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.natural_science.page1", "Если ты читаешь это, мой труд не пропал. Годами я созерцал звёзды и понял: на космическом уровне мир пронизан силой. Невидимой галактической энергией. Я назвал её Нумен. Мои первые опыты с ней были пугающими.,");
         builder.add("research.numenology.natural_science.page2", "Увы, обстоятельства вынудили меня бежать. Я не смог сохранить поздние открытия — ценные свитки сожжены, а мой разум затуманен. Но на этих первых страницах я оставил основу. Крупицы простых наблюдений за природой.");
         builder.add("research.numenology.natural_science.page3", "Пусть это естествознание станет твоим щитом перед погружением в истинную магию. Путь будет долгим. Чтобы упорядочить мысли и фиксировать открытия, тебе понадобится Стол для записей. Его чертеж я оставил ниже.");
+
+
+        builder.add("research.numenology.mechanical_pressing.page1", "Не всякую тайну природы можно выведать огнём или клинком. Некоторые растения и волокна требуют лишь чистого, равномерного давления. Размышляя над задачей, я обратил внимание на конструкцию поршня.");
+        builder.add("research.numenology.mechanical_pressing.page2", "Его толкающая сила оказалась идеальным решением. Закрепив механизм над прочной опорой, я получил пресс для извлечения соков и штамповки.");
+        builder.add("research.numenology.mechanical_pressing.page3", "Для работы мне понадобится ответная часть для установки форм и выжимки соков с нектарами, для этого отлично подойдёт пресс-платформа.");
+        builder.add("research.numenology.mechanical_pressing.page4", "Для базовой работы с мягкими материалами и агрокультурами подойдёт гематитовая пресс-головка, грубая, хрупкая но дешёвая.");
+        builder.add("research.numenology.mechanical_pressing.page5", "Следующий уровень в обработке - это железо, достаточно твёрдое для обработки большинства материалов с высокой прочностью.");
+        builder.add("research.numenology.mechanical_pressing.page6", "Для задач понадобятся пресс-формы, обычное железо не подойдёт, оно слишком мягкое, его нужно закалить в плавильной печи");
+        builder.add("research.numenology.mechanical_pressing.page7", "Первой и основной формой выступает Форма: Пластина, с помощью которой я буду расплющивать материалы.");
+        builder.add("research.numenology.mechanical_pressing.page8", "Также для большинства изобретений мне могут понадобится трубки, для чего я разработал Форму: Трубка.");
+        builder.add("research.numenology.mechanical_pressing.page9", "Для первой базовой пластины я выбрал железо, её твёрдые свойства мне пригодятся, например в защите.");
+        builder.add("research.numenology.mechanical_pressing.page10", "В будущем для алхимии и напитков мне нужен сок, из фруктов получается Плодовый сок.");
+        builder.add("research.numenology.mechanical_pressing.page11", "Овощи, корнеплоды и злаковые при выжимке дают крахмалистый Полевой нектар.");
+        builder.add("research.numenology.mechanical_pressing.page12", "Редкие Бирюзовые ягоды выжимаются полностью в яркий, бирюзовый сок.");
+
 
         // ==========================================
         // КОДЕКС: КРУГ I — ОСНОВЫ
@@ -394,6 +472,10 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.research_tools.numenometer_craft", "Нуменометр — важнейшее устройство для поиска и анализа Нумен-узлов в окружающем мире.");
         builder.add("research.numenology.research_tools.monocular_craft", "Монокуляр — позволяет визуально наблюдать за границами энергетических полей на расстоянии.");
         builder.add("research.numenology.research_tools.gauntlet_craft", "Фокусировочная перчатка — первый шаг к прямому манипулированию и управлению энергией.");
+        builder.add("research.numenology.research_tools.ore_resonator", "В моих исследования мне понадобится много ресурсов для их поиска я придумал новый инструмент - Рудный Резонатор.");
+        builder.add("research.numenology.research_tools.ore_resonator_page2", "Для его настройки мне понадобится Нотный блок и искомый мной ресурс, чтобы я мог снять с него ноту звучания");
+
+
 
         builder.add("research.numenology.nodes_and_aspects.title", "Узлы и аспекты");
         builder.add("research.numenology.nodes_and_aspects.desc", "Энергия Нумена концентрируется в особых местах. Эти узлы бывают разными и влияют на окружающий мир.");
