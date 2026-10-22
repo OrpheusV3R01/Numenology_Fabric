@@ -18,9 +18,9 @@ public class ResearchEvents {
             KnowledgeManager.syncToClient(handler.getPlayer());
         });
 
-        // Сохраняем данные при выходе игрока
+        // Сохраняем данные при выходе игрока и очищаем серверный кэш
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            KnowledgeManager.save(handler.getPlayer());
+            KnowledgeManager.unload(handler.getPlayer());
         });
 
         
@@ -38,6 +38,11 @@ public class ResearchEvents {
                 // 🔥 ВАЖНО: Вызываем обработку таймеров и кулдаунов!
                 KnowledgeManager.tick(player, time);
 
+                // Автосохранение раз в 5 минут (6000 тиков)
+                if (server.getTicks() % 6000 == 0) {
+                    KnowledgeManager.save(player);
+                }
+
                 boolean hasCodex = false;
                 boolean hasSlate = false;
                 boolean hasIron = false;
@@ -46,6 +51,8 @@ public class ResearchEvents {
                 boolean hasNumenSteel = false;
                 boolean hasModLog = false;
                 boolean hasPiston = false;
+                boolean hasPlateMold = false;
+                boolean hasTubeMold = false;
                 boolean hasAnyJuice = false;
                 boolean hasTurquoiseJuice = false;
                 boolean hasTurquoiseBerries = false;
@@ -98,6 +105,15 @@ public class ResearchEvents {
                     // Поршень (ваниль)
                     if (stack.isOf(Items.PISTON)) {
                         hasPiston = true;
+                    }
+
+                    // Пресс-формы
+                    if (stack.isOf(ModItems.PLATE_MOLD)) {
+                        hasPlateMold = true;
+                    }
+
+                    if (stack.isOf(ModItems.TUBE_MOLD)) {
+                        hasTubeMold = true;
                     }
 
                     // Ягоды бирюзы
@@ -209,6 +225,14 @@ public class ResearchEvents {
                 // =========================
                 if (hasPiston && KnowledgeManager.get(player).hasCompleted("numenology:natural_science")) {
                     KnowledgeManager.trigger(player, "numenology:mechanical_pressing", time, 72000);
+                }
+
+                // =========================
+                // 🛡️ ЗАЩИТНАЯ ЭКИПИРОВКА (любая из пресс-форм + изученная прессовка)
+                // =========================
+                if ((hasPlateMold || hasTubeMold)
+                        && KnowledgeManager.get(player).hasCompleted("numenology:mechanical_pressing")) {
+                    KnowledgeManager.trigger(player, "numenology:defensive_equipment", time, 72000);
                 }
 
                 // =========================

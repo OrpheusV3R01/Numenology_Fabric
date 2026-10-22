@@ -8,7 +8,11 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import numenology.research.KnowledgeManager;
 import numenology.research.KnowledgeRegistry;
@@ -84,6 +88,7 @@ public class CodexPanel {
             // ==========================================
             new Node("numenology:natural_science", Category.NATURAL_SCIENCE, 180, 45),
             new Node("numenology:mechanical_pressing", Category.NATURAL_SCIENCE, 180, 75),
+            new Node("numenology:defensive_equipment", Category.NATURAL_SCIENCE, 150, 75),
 
             // ==========================================
             // 1 КРУГ: ОСНОВЫ
@@ -117,6 +122,61 @@ public class CodexPanel {
 
     private String selectedResearch = null;
     private int pageIndex = 0;
+
+    // Кэш categories.json: читается один раз на открытие экрана
+    private record CategoryData(String titleKey, String homePageKey, String iconItem, Set<String> researchIds) {}
+
+    private Map<String, CategoryData> categoryCache = null;
+
+    private Map<String, CategoryData> categories() {
+        if (categoryCache != null) return categoryCache;
+
+        categoryCache = new HashMap<>();
+        MinecraftClient client = MinecraftClient.getInstance();
+        Identifier jsonPath = new Identifier("numenology", "numenology_codex/categories.json");
+
+        try {
+            Optional<Resource> resource = client.getResourceManager().getResource(jsonPath);
+            if (resource.isPresent()) {
+                try (InputStreamReader reader = new InputStreamReader(resource.get().getInputStream(), StandardCharsets.UTF_8)) {
+                    JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
+                    JsonArray categoriesArray = jsonObject.getAsJsonArray("categories");
+
+                    for (JsonElement element : categoriesArray) {
+                        JsonObject catObj = element.getAsJsonObject();
+                        String id = catObj.get("id").getAsString();
+
+                        Set<String> researchIds = new HashSet<>();
+                        if (catObj.has("research_ids")) {
+                            for (JsonElement resIdElement : catObj.getAsJsonArray("research_ids")) {
+                                researchIds.add(resIdElement.getAsString());
+                            }
+                        }
+
+                        categoryCache.put(id, new CategoryData(
+                                catObj.has("title_key") ? catObj.get("title_key").getAsString() : "",
+                                catObj.has("home_page_key") ? catObj.get("home_page_key").getAsString() : "",
+                                catObj.has("icon_item") ? catObj.get("icon_item").getAsString() : "",
+                                researchIds
+                        ));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return categoryCache;
+    }
+
+    private String getCategoryId(Category cat) {
+        return switch (cat) {
+            case NATURAL_SCIENCE -> "circle_0";
+            case BASICS -> "circle_1";
+            case ALCHEMY -> "circle_2";
+            case METALLURGY -> "circle_3";
+        };
+    }
 
     public CodexPanel(int x, int y, int width, int height) {
         this.x = x;
@@ -376,44 +436,8 @@ public class CodexPanel {
     }
 
     private boolean belongsToCategory(String id) {
-        String catId = switch (currentCategory) {
-            case NATURAL_SCIENCE -> "circle_0";
-            case BASICS -> "circle_1";
-            case ALCHEMY -> "circle_2";
-            case METALLURGY -> "circle_3";
-        };
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        Identifier jsonPath = new Identifier("numenology", "numenology_codex/categories.json");
-
-        try {
-            Optional<Resource> resource = client.getResourceManager().getResource(jsonPath);
-            if (resource.isPresent()) {
-                try (InputStreamReader reader = new InputStreamReader(resource.get().getInputStream(), StandardCharsets.UTF_8)) {
-                    JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
-                    JsonArray categoriesArray = jsonObject.getAsJsonArray("categories");
-
-                    for (JsonElement element : categoriesArray) {
-                        JsonObject catObj = element.getAsJsonObject();
-
-                        if (catId.equals(catObj.get("id").getAsString())) {
-                            if (catObj.has("research_ids")) {
-                                JsonArray researchIds = catObj.getAsJsonArray("research_ids");
-                                for (JsonElement resIdElement : researchIds) {
-                                    if (resIdElement.getAsString().equals(id)) {
-                                        return true;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return false;
+        CategoryData data = categories().get(getCategoryId(currentCategory));
+        return data != null && data.researchIds().contains(id);
     }
 
     private void drawNode(DrawContext ctx, TextRenderer tr, String id,
@@ -634,6 +658,11 @@ public class CodexPanel {
         return selectedResearch;
     }
 
+    // Выбрана ли нода, которую можно закрепить прямо сейчас
+    public boolean isSelectedSuspected() {
+        return selectedResearch != null && suspectedList.contains(selectedResearch);
+    }
+
     public boolean isSelectedCompleted() {
         return completedList.contains(selectedResearch);
     }
@@ -816,35 +845,14 @@ public class CodexPanel {
     }
 
     private String getCategoryJsonKey(Category cat, String fieldName) {
-        String catId = switch (cat) {
-            case NATURAL_SCIENCE -> "circle_0";
-            case BASICS -> "circle_1";
-            case ALCHEMY -> "circle_2";
-            case METALLURGY -> "circle_3";
+        CategoryData data = categories().get(getCategoryId(cat));
+        if (data == null) return "numenology.category.basics.title";
+
+        return switch (fieldName) {
+            case "title_key" -> data.titleKey();
+            case "home_page_key" -> data.homePageKey();
+            case "icon_item" -> data.iconItem();
+            default -> "";
         };
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        Identifier jsonPath = new Identifier("numenology", "numenology_codex/categories.json");
-
-        try {
-            Optional<Resource> resource = client.getResourceManager().getResource(jsonPath);
-            if (resource.isPresent()) {
-                try (InputStreamReader reader = new InputStreamReader(resource.get().getInputStream(), StandardCharsets.UTF_8)) {
-                    JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
-                    JsonArray categoriesArray = jsonObject.getAsJsonArray("categories");
-
-                    for (JsonElement element : categoriesArray) {
-                        JsonObject catObj = element.getAsJsonObject();
-                        if (catId.equals(catObj.get("id").getAsString())) {
-                            return catObj.get(fieldName).getAsString();
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return "numenology.category.basics.title";
     }
 }

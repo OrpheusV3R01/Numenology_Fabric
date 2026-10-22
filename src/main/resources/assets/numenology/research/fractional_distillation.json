@@ -1,0 +1,70 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.fractional_distillation.page1"
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.fractional_distillation.page2",
+      "image": "textures/gui/distillation_guide.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page3",
+      "recipe": "numenology:heating_station",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page4",
+      "recipe": "numenology:distillation_still",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page5",
+      "recipe": "numenology:cooling_coil",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page6",
+      "recipe": "numenology:drain_tap",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page7",
+      "recipe": "numenology:alchemical_pipe",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.fractional_distillation.page8",
+      "image": "textures/gui/mash_distillation.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.fractional_distillation.page9",
+      "recipe": "numenology:glass_flask",
+      "x_offset": -6,
+      "y_offset": -10
+    }
+  ]
+}

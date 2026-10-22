@@ -93,12 +93,8 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
             return false;
         }
 
-        if (client == null || client.player == null) return false;
-
-        var data = numenology.research.KnowledgeManager
-                .getUnsafeClient(client.player.getUuid());
-
-        return !data.getAllSuspected().isEmpty();
+        // Кнопка активна только когда выбрана конкретная "подозреваемая" нода
+        return codexPanel != null && codexPanel.isSelectedSuspected();
     }
 
     @Override
@@ -138,9 +134,6 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
 
     @Override
     protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
-
-        int invX = (backgroundWidth - 162) / 2;
-        int invY = 150;
 
         context.drawText(this.textRenderer,
                 Text.translatable("container.inventory"),

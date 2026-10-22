@@ -1,5 +1,7 @@
 package numenology.item;
 
+import com.terraformersmc.terraform.boat.impl.item.TerraformBoatItem;
+
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
@@ -8,6 +10,7 @@ import net.minecraft.util.Identifier;
 import numenology.item.custom.*;
 
 import numenology.Numenology;
+import numenology.boat.ModBoats;
 import numenology.item.custom.CodexItem;
 
 public class ModItems {
@@ -322,7 +325,7 @@ public class ModItems {
 
     public static final Item JAM_JAR = registerItem(
             "jam_jar",
-            new ScriberToolsItem(new Item.Settings().maxCount(16))
+            new Item(new Item.Settings().maxCount(16))
     );
 
     // Садовый мешок для пересадки
@@ -369,6 +372,9 @@ public class ModItems {
 
 
     public static final Item COPPER_TUBE = registerItem("copper_tube",
+            new Item(new FabricItemSettings()));
+
+    public static final Item COPPER_TANK = registerItem("copper_tank",
             new Item(new FabricItemSettings()));
 
 
@@ -501,6 +507,19 @@ public class ModItems {
             new Item(new FabricItemSettings().maxCount(1)));
     public static final Item TURQUOISE_OIL_FLASK = registerItem("turquoise_oil_flask",
             new Item(new FabricItemSettings().maxCount(1)));
+
+    // ==========================================
+    // 🛶 ЛОДКИ (Terraform Boat API)
+    // ==========================================
+    public static final Item NUMEN_BOAT = registerItem("numen_boat",
+            new TerraformBoatItem(ModBoats.NUMEN_BOAT_KEY, false, new FabricItemSettings().maxCount(1)));
+
+    public static final Item UMBRA_BOAT = registerItem("umbra_boat",
+            new TerraformBoatItem(ModBoats.UMBRA_BOAT_KEY, false, new FabricItemSettings().maxCount(1)));
+
+    public static final Item LUMEN_BOAT = registerItem("lumen_boat",
+            new TerraformBoatItem(ModBoats.LUMEN_BOAT_KEY, false, new FabricItemSettings().maxCount(1)));
+
     private static Item registerItem(String name, Item item) {
         return Registry.register(
                 Registries.ITEM,

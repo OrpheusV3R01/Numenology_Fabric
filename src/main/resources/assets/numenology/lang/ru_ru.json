@@ -55,6 +55,9 @@
   "gui.numenology.smeltery.line1": "Нуменовая",
   "gui.numenology.smeltery.line2": "плавильня",
   "gui.numenology.research_table.button.research": "Изучить",
+  "container.numenology.research_table": "Стол исследований",
+  "message.numenology.research.tools_empty": "Чернила в инструментах писаря закончились.",
+  "message.numenology.research.debug_header": "=== Исследования (отладка) ===",
   "container.inventory": "Инвентарь",
 
 // УПРАВЛЕНИЕ

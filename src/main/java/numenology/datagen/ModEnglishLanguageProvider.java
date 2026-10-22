@@ -20,10 +20,14 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.research.missing_reqs", "Hmm... Something is missing to understand");
         builder.add("message.numenology.research.completed", "Knowledge consolidated.");
         builder.add("message.numenology.research.forgotten", "I think I forgot something important...");
+        builder.add("message.numenology.research.tools_empty", "The scribing tools are out of ink.");
+        builder.add("message.numenology.research.debug_header", "=== Research (debug) ===");
+        builder.add("container.numenology.research_table", "Research Table");
 
         builder.add("message.numenology.reward.hematite_processing", "I now understand how to work with hematite...");
         builder.add("message.numenology.reward.crucible_basics", "I can now create a crucible...");
         builder.add("message.numenology.reward.numen_transmutation_tier1", "I'm beginning to understand transmutation...");
+        builder.add("message.numenology.reward.defensive_equipment", "I now know how to craft protective equipment...");
 
         builder.add("command.numenology.research.completed", "Completed research: ");
         builder.add("command.numenology.research.suspected", "Suspicious research: ");
@@ -175,6 +179,7 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.NUMEN_FENCE, "Numen Fence");
         builder.add(ModBlocks.NUMEN_FENCE_GATE, "Numen Fence Gate");
         builder.add("block.numenology.numen_door", "Numen Door");
+        builder.add("item.numenology.numen_boat", "Numen Boat");
 
         builder.add(ModBlocks.UMBRA_LOG, "Umbra Log");
         builder.add(ModBlocks.UMBRA_RESIN_LOG, "Umbra Resin Log");
@@ -187,6 +192,7 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.UMBRA_FENCE, "Umbra Fence");
         builder.add(ModBlocks.UMBRA_FENCE_GATE, "Umbra Fence Gate");
         builder.add("block.numenology.umbra_door", "Umbra Door");
+        builder.add("item.numenology.umbra_boat", "Umbra Boat");
 
         builder.add(ModBlocks.LUMEN_LOG, "Lumen Log");
         builder.add(ModBlocks.LUMEN_RESIN_LOG, "Lumen Resin Log");
@@ -199,6 +205,7 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.LUMEN_FENCE, "Lumen Fence");
         builder.add(ModBlocks.LUMEN_FENCE_GATE, "Lumen Fence Gate");
         builder.add("block.numenology.lumen_door", "Lumen Door");
+        builder.add("item.numenology.lumen_boat", "Lumen Boat");
 
         // ==========================================
         // BLOCKS: HEMATITE, NUMEN STONE & BRICKS
@@ -241,6 +248,15 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MAGNETITE_CHUNK, "Magnetite Chunk");
         builder.add(ModItems.MAGNETITE_PLATE, "Magnetite Plate");
         builder.add(ModItems.MAGNETITE_SPHERE, "Magnetite Sphere");
+        builder.add(ModItems.COPPER_PLATE, "Copper Plate");
+        builder.add(ModItems.COPPER_TUBE, "Copper Tube");
+        builder.add(ModItems.IRON_PLATE, "Iron Plate");
+        builder.add(ModItems.COPPER_TANK, "Copper Tank");
+        builder.add(ModItems.IRON_LINING, "Iron Lining");
+        builder.add(ModItems.RADIATOR_BACKPACK, "Radiator Backpack");
+        builder.add("tooltip.numenology.radiator_backpack.water", "Water: %s / %s mB");
+        builder.add("tooltip.numenology.radiator_backpack.desc", "Absorbs extreme heat and extinguishes open flames by evaporating water.");
+        builder.add("tooltip.numenology.radiator_backpack.how_to_refill", "Right-click a water source or cauldron to refill");
         builder.add(ModItems.NUMEN_NODE_CORE, "Numen Node Core");
         builder.add("item.numenology.numen_item_group", "Numenology Icon");
 
@@ -282,6 +298,34 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.TURQUOISE_OIL_FLASK, "Turquoise Oil Flask");
         builder.add(ModItems.TURQUOISE_BREW, "Turquoise Brew");
 
+        builder.add(ModItems.LIVING_SPARK_TINCTURE, "Living Spark Tincture");
+        builder.add(ModItems.OWLS_GAZE_TINCTURE, "Owl's Gaze Tincture");
+        builder.add(ModItems.NUMBNESS_POISON, "Numbness Poison");
+        builder.add(ModItems.CLOUDED_GAZE_POISON, "Clouded Gaze Poison");
+        builder.add(ModItems.RADIANT_MEADOWS_OIL, "Radiant Meadows Oil");
+        builder.add(ModItems.BANE_OF_ARTHROPODS_OIL, "Bane of Arthropods Oil");
+
+        // ==========================================
+        // POISON TOOLTIPS & STATUSES
+        // ==========================================
+        builder.add("tooltip.numenology.poisoned", "▪ Coated: %s (%s charges)");
+        builder.add("poison.numenology.numbness", "Numbness");
+        builder.add("poison.numenology.clouded_gaze", "Clouded Gaze");
+
+        // ==========================================
+        // ORE RESONATOR & EFFECTS
+        // ==========================================
+        builder.add("effect.numenology.concussion", "Concussion");
+        builder.add("message.numenology.resonator.uncalibrated", "The resonator is not calibrated to an ore frequency!");
+        builder.add("message.numenology.resonator.overload", "Acoustic overload! The reflected wave struck you!");
+        builder.add("message.numenology.resonator.calibrated", "Frequency tuned to: %s");
+        builder.add("message.numenology.resonator.need_sample", "Hold a rock or ore sample in your off hand to tune");
+        builder.add("message.numenology.resonator.invalid_sample", "The sample must be a rock or ore block!");
+        builder.add("tooltip.numenology.resonator.tuned", "Frequency: %s");
+        builder.add("tooltip.numenology.resonator.empty", "Not tuned");
+        builder.add("tooltip.numenology.resonator.unknown", "Unknown frequency");
+        builder.add("tooltip.numenology.resonator.how_to_calibrate", "Right-click a note block with a sample in your off hand to calibrate");
+
         // ==========================================
         // ITEMS: TOOLS, INSTRUMENTS & WEAPONS
         // ==========================================
@@ -301,6 +345,9 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.JEWELERY_TOOLS, "Jewelry Tools");
         builder.add(ModItems.CUTTING_TOOLS, "Cutting Tools");
         builder.add(ModItems.NUMEN_SWORD, "Numen Steel Sword");
+        builder.add(ModItems.ORE_RESONATOR, "Ore Resonator");
+        builder.add(ModItems.ICE_AXE, "Ice Axe");
+        builder.add("tooltip.numenology.ice_axe.climbing", "In off hand + Shift + Right-click: pull yourself up a sheer wall");
 
         // ==========================================
         // ITEMS: ARMOR
@@ -313,6 +360,9 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.LAMELLAR_CHESTPLATE, "Lamellar Chestplate");
         builder.add(ModItems.LAMELLAR_LEGGINGS, "Lamellar Leggings");
         builder.add(ModItems.LAMELLAR_BOOTS, "Lamellar Boots");
+        builder.add("item.numenology.leather_lining", "Leather Lining");
+        builder.add("trinkets.slot.chest.lining", "Lining");
+        builder.add("trinkets.tooltip.slots.chest.lining", "Inner armor layer slot");
 
         // ==========================================
         // ITEMS: FOOD & BAGS
@@ -396,6 +446,8 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.research_tools.numenometer_craft", "Numenometer — a crucial device for locating and analyzing Numen nodes in the surrounding world.");
         builder.add("research.numenology.research_tools.monocular_craft", "Monocular — allows visual observation of energy field boundaries from a distance.");
         builder.add("research.numenology.research_tools.gauntlet_craft", "Focusing Gauntlet — the first step toward directly manipulating and controlling energy.");
+        builder.add("research.numenology.research_tools.ore_resonator", "My research will require many resources, so I invented a new tool for finding them — the Ore Resonator.");
+        builder.add("research.numenology.research_tools.ore_resonator_page2", "To tune it, I will need a Note Block and the resource I am looking for, so that I can capture its resonant note");
 
         builder.add("research.numenology.nodes_and_aspects.title", "Nodes and Aspects");
         builder.add("research.numenology.nodes_and_aspects.desc", "Numen energy concentrates in special locations. These nodes vary in nature and influence the world around them.");
@@ -416,20 +468,67 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         // ==========================================
         builder.add("research.numenology.mechanical_pressing.title", "Mechanical Pressing");
         builder.add("research.numenology.mechanical_pressing.desc", "Primary extraction through mechanical pressure.");
+        builder.add("research.numenology.mechanical_pressing.page1", "Not every secret of nature can be coaxed out by fire or blade. Some plants and fibers require only clean, even pressure. While pondering the problem, I turned my attention to the design of the piston.");
+        builder.add("research.numenology.mechanical_pressing.page2", "Its pushing force proved the ideal solution. Mounting the mechanism over a sturdy support, I built a press for extracting juices and stamping.");
+        builder.add("research.numenology.mechanical_pressing.page3", "For it to work I will need a counterpart for mounting molds and squeezing juices and nectars; a press platform will do perfectly.");
+        builder.add("research.numenology.mechanical_pressing.page4", "For basic work with soft materials and crops, a hematite press head will do — rough and brittle, but cheap.");
+        builder.add("research.numenology.mechanical_pressing.page5", "The next level of processing is iron, hard enough to handle most materials with high durability.");
+        builder.add("research.numenology.mechanical_pressing.page6", "These tasks will require press molds; ordinary iron will not do — it is too soft and must be hardened in a furnace.");
+        builder.add("research.numenology.mechanical_pressing.page7", "The first and main mold is the Plate Mold, with which I will flatten materials.");
+        builder.add("research.numenology.mechanical_pressing.page8", "I will also need tubes for most of my inventions, for which I developed the Tube Mold.");
+        builder.add("research.numenology.mechanical_pressing.page9", "For the first basic plate I chose iron; its hard properties will serve me well, for example in protection.");
+        builder.add("research.numenology.mechanical_pressing.page10", "In the future, for alchemy and drinks I will need juice; fruit yields Fruit Juice.");
+        builder.add("research.numenology.mechanical_pressing.page11", "Vegetables, root crops and grains yield starchy Field Nectar when pressed.");
+        builder.add("research.numenology.mechanical_pressing.page12", "Rare Turquoise Berries press entirely into bright turquoise juice.");
+
+        builder.add("research.numenology.defensive_equipment.title", "Defensive Equipment");
+        builder.add("research.numenology.defensive_equipment.desc", "Crafting protective gear from processed metal.");
+        builder.add("research.numenology.defensive_equipment.page1", "In my research and adventures I need reliable and varied equipment; in this section I have gathered the starting gear of an explorer.");
+        builder.add("research.numenology.defensive_equipment.page2", "For exploring hot places, a heat distributor would come in handy, so I came up with the \"Radiator Backpack\",");
+        builder.add("research.numenology.defensive_equipment.page3", "which will circulate water through its system to draw heat away from me, but it will still have to be refilled with water.");
+        builder.add("research.numenology.defensive_equipment.page4", "To craft the heat-distributing backpack I will need a tank; a barrel clad in copper will do.");
+        builder.add("research.numenology.defensive_equipment.page5", "Copper Plate");
+        builder.add("research.numenology.defensive_equipment.page6", "Copper Tube");
+        builder.add("research.numenology.defensive_equipment.page7", "I noticed that my protection is sometimes lacking, so I decided to make a defensive lining that I can install under my main armor.");
 
         builder.add("research.numenology.miraculous_cooking.title", "Miraculous Cooking");
         builder.add("research.numenology.miraculous_cooking.desc", "Infusing food and brews with magical energy.");
+        builder.add("research.numenology.miraculous_cooking.page1", "Not all food merely fills the belly. Dishes imbued with Numen's power give that power to the body: they restore satiety, sharpen the eye, and close wounds. They can be made from various fruits, and each dish strengthens a traveller in its own way.");
+        builder.add("research.numenology.miraculous_cooking.page2", "\"Turquoise Jam\" — a thick sweetness of turquoise berries. The light of the berries lingers in the blood: it sharpens sight in the dark and closes wounds.");
+        builder.add("research.numenology.miraculous_cooking.page3", "\"Turquoise Jam Sandwich\" — four slices from one jar. The berries' light fades sooner, but it is a hearty meal on the road.");
 
         builder.add("research.numenology.intoxicating_aroma.title", "Intoxicating Aroma");
         builder.add("research.numenology.intoxicating_aroma.desc", "Natural barrel fermentation process.");
+        builder.add("research.numenology.intoxicating_aroma.page1", "Juices from the press cloud and turn sharp-smelling in clay vessels. This is not spoilage but fermentation: yeast on the clay walls consumes sugar. To control the process, I built a fermentation barrel.");
+        builder.add("research.numenology.intoxicating_aroma.page2", "Three juices — three mashes. Catalysts speed fermentation or alter properties; sugar and resin are only the first.");
 
         builder.add("research.numenology.fractional_distillation.title", "Fractional Distillation");
         builder.add("research.numenology.fractional_distillation.desc", "Separating mash into ethers, alcohols, and oils.");
+        builder.add("research.numenology.fractional_distillation.page1", "Mash from the barrel is only the beginning. When heated, it separates into three fractions: light ethers rise first, then alcohol, while heavy fusel oils remain in the still. Separated, they give me pure substances for further work.");
+        builder.add("research.numenology.fractional_distillation.page2", "The station grows from the bottom up: a heater, the still with mash, a tube to the coil, and the drain tap.");
+        builder.add("research.numenology.fractional_distillation.page3", "The heart of the station is its heat: a gentle flame carries off ethers, moderate heat raises alcohol, a fierce fire drives out fusel oils. Heat decides what separates next.");
+        builder.add("research.numenology.fractional_distillation.page4", "Mash is poured into the still: fruit, field, or turquoise. A single batch conceals all three fractions. Looking inside, I can always see what remains.");
+        builder.add("research.numenology.fractional_distillation.page5", "Cools the vapour rising from the still and turns it back into liquid. Without the coil, hot vapour would simply escape into the air.");
+        builder.add("research.numenology.fractional_distillation.page6", "The last link in the chain. With a flask, the tap releases the fraction. It searches for the still through the tubes behind it — the chain must stay unbroken.");
+        builder.add("research.numenology.fractional_distillation.page7", "Connects the still, coil, and tap, automatically adapting to neighbouring parts. A break in the chain stops the distillation.");
+        builder.add("research.numenology.fractional_distillation.page8", "Heat divides the mash into three fractions: ethers, alcohol, and fusel oils. By changing the temperature, I choose which one to drain next.");
+        builder.add("research.numenology.fractional_distillation.page9", "The vessel for finished fractions. Without a Glass Flask, the tap will not release a single drop. Crafted from Numen Glass.");
 
         builder.add("research.numenology.magnetic_synthesis.title", "Magnetic Synthesis");
         builder.add("research.numenology.magnetic_synthesis.desc", "Contactless blending of distillates.");
+        builder.add("research.numenology.magnetic_synthesis.page1", "Distillation gave me pure ethers, alcohols, and oils, but apart they are only blanks. Magnetic synthesis binds them with reagents: the device's field suspends the liquids, and they react without fire or vessel. Thus are aromas and poisons born.");
+        builder.add("research.numenology.magnetic_synthesis.page2", "The Mixer holds two liquids in an invisible field and merges them without touch. It needs Numen energy from the chunk and a focusing gauntlet.");
+        builder.add("research.numenology.magnetic_synthesis.page3", "An ether, alcohol, or oil is poured into the mixer's flask as a base, with a reagent placed beside it. Wearing the gauntlet, I start the field: the liquids begin to spin and in moments merge into a finished brew. The result is taken with a flask or vial, depending on what it is.");
+        builder.add("research.numenology.magnetic_synthesis.page4", "\"Bane of Arthropods\" — a pungent aroma that drives spiders away. A single drop clears the area for several minutes.");
+        builder.add("research.numenology.magnetic_synthesis.page5", "\"Radiant Meadows\" — the warm scent of a flowering meadow. Cattle and bees flock to it from all around.");
+        builder.add("research.numenology.magnetic_synthesis.page6", "\"Numbness\" — a heavy poison: muscles stiffen, steps slow, blows weaken. One drop on the blade freezes a foe.");
+        builder.add("research.numenology.magnetic_synthesis.page7", "\"Clouded Gaze\" — a poison that draws a veil over the eyes: the victim goes blind, loses its target, and slowly withers away.");
 
         builder.add("research.numenology.lethal_drinks.title", "Lethal Drinks");
         builder.add("research.numenology.lethal_drinks.desc", "Concentrated combat extracts.");
+        builder.add("research.numenology.lethal_drinks.page1", "The alcohol fraction is a base for drinks that draw power from reagents. A sip of tincture or brew briefly strengthens the body: quickens the step, sharpens the eye, closes wounds. They are drunk before battle and long journeys. The empty vial stays in hand.");
+        builder.add("research.numenology.lethal_drinks.page2", "\"Turquoise Brew\" — a thick drink of turquoise juice. Numen resin quickens the step and the strike, and closes wounds.");
+        builder.add("research.numenology.lethal_drinks.page3", "\"Living Spark\" — a tincture of fruit alcohol and redstone. The blood runs faster, and the step turns light.");
+        builder.add("research.numenology.lethal_drinks.page4", "\"Owl's Gaze\" — a tincture with glowstone dust. The pupils widen, darkness recedes: I see at night like an owl.");
     }
 }

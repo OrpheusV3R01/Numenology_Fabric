@@ -42,14 +42,14 @@ public class KnowledgeManager {
         player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.suspected"), true);
     }
 
-    public static void complete(ServerPlayerEntity player, String id) {
+    public static boolean complete(ServerPlayerEntity player, String id) {
         var data = get(player);
-        if (!data.hasSuspected(id)) return;
+        if (!data.hasSuspected(id)) return false;
 
         if (!data.canComplete(id)) {
             // Заменили хардкод на ключ
             player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.missing_reqs"), true);
-            return;
+            return false;
         }
 
         data.removeSuspected(id);
@@ -59,6 +59,7 @@ public class KnowledgeManager {
         // Заменили хардкод на ключ
         player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.completed"), true);
         handleReward(player, id);
+        return true;
     }
 
     public static void syncToClient(ServerPlayerEntity player) {
@@ -67,15 +68,28 @@ public class KnowledgeManager {
 
     // 🔥 ИСПРАВЛЕНО: Сохранение данных игрока в PersistentState мира[cite: 16, 21, 22]
     public static void save(ServerPlayerEntity player) {
+        if (player.getServer() == null) return;
+
         PlayerKnowledge data = get(player);
         var state = KnowledgeState.get(player.getServer().getOverworld());
         state.setPlayerData(player.getUuid(), data.toNbt());
     }
 
+    // Сохраняет данные игрока и убирает его из серверного кэша при выходе
+    public static void unload(ServerPlayerEntity player) {
+        save(player);
+        SERVER_CACHE.remove(player.getUuid());
+    }
 
+    // Очищает клиентский кэш при отключении от сервера/смене мира
+    public static void clearClientCache() {
+        CLIENT_CACHE.clear();
+    }
 
-    // 🔥 ИСПРАВЛЕНО: Загрузка данных из PersistentState в SERVER_CACHE[cite: 16, 21, 22]
+    // 🔥 ИСПРАВЛЕНО: Загрузка данных из PersistentState в SERVER_CACHE[cite: 16, 18, 21, 22]
     public static void load(ServerPlayerEntity player) {
+        if (player.getServer() == null) return;
+
         var state = KnowledgeState.get(player.getServer().getOverworld());
         var nbt = state.getPlayerData(player.getUuid());
 

@@ -1,0 +1,59 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.magnetic_synthesis.page1"
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.magnetic_synthesis.page2",
+      "recipe": "numenology:magnetic_mixer",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "text",
+      "text": "research.numenology.magnetic_synthesis.page3"
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.magnetic_synthesis.page4",
+      "image": "textures/gui/bane_of_arthropods_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.magnetic_synthesis.page5",
+      "image": "textures/gui/radiant_meadows_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.magnetic_synthesis.page6",
+      "image": "textures/gui/numbness_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.magnetic_synthesis.page7",
+      "image": "textures/gui/clouded_gaze_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}

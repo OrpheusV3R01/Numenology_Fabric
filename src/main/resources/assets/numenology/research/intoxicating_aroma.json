@@ -1,0 +1,18 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.intoxicating_aroma.page1"
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.intoxicating_aroma.page2",
+      "image": "textures/gui/mash_fermentation.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.defensive_equipment.page1"
+    },
+    {
+      "type": "text",
+      "text": "research.numenology.defensive_equipment.page2"
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.defensive_equipment.page3",
+      "recipe": "numenology:radiator_backpack",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.defensive_equipment.page4",
+      "recipe": "numenology:copper_tank",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.defensive_equipment.page5",
+      "image": "textures/gui/copper_plate_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": -10,
+      "y_offset": 12
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.defensive_equipment.page6",
+      "image": "textures/gui/copper_tube_pressing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.6,
+      "x_offset": 0,
+      "y_offset": 12
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.defensive_equipment.page7",
+      "recipe": "numenology:iron_lining",
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}

@@ -36,6 +36,9 @@
   "gui.numenology.smeltery.line1": "Numen",
   "gui.numenology.smeltery.line2": "Smeltery",
   "gui.numenology.research_table.button.research": "Research",
+  "container.numenology.research_table": "Research Table",
+  "message.numenology.research.tools_empty": "The scribing tools are out of ink.",
+  "message.numenology.research.debug_header": "=== Research (debug) ===",
   "container.inventory": "Inventory",
 
   // KEYBINDS

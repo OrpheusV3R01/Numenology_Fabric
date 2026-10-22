@@ -7,7 +7,8 @@
       "icon_item": "numenology:scriber_tools",
       "research_ids": [
         "numenology:natural_science",
-        "numenology:mechanical_pressing"]
+        "numenology:mechanical_pressing",
+        "numenology:defensive_equipment"]
     },
     {
       "id": "circle_1",

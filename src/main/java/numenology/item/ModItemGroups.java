@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
 import numenology.Numenology;
 import numenology.block.ModBlocks;
 
-public class ModItemGroups {
+public class  ModItemGroups {
 
     public static final ItemGroup NUMENOLOGY_GROUP = Registry.register(
             Registries.ITEM_GROUP,
@@ -37,6 +37,7 @@ public class ModItemGroups {
                         entries.add(ModItems.IRON_PLATE);
                         entries.add(ModItems.COPPER_PLATE);
                         entries.add(ModItems.COPPER_TUBE);
+                        entries.add(ModItems.COPPER_TANK);
                         entries.add(ModItems.MAGNETITE_CHUNK);
                         entries.add(ModItems.MAGNETITE_PLATE);
                         entries.add(ModItems.MAGNETITE_SPHERE);
@@ -145,6 +146,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.NUMEN_FENCE);
                         entries.add(ModBlocks.NUMEN_FENCE_GATE);
                         entries.add(ModBlocks.NUMEN_DOOR);
+                        entries.add(ModItems.NUMEN_BOAT);
 
                         entries.add(ModBlocks.UMBRA_PLANKS);
                         entries.add(ModBlocks.UMBRA_SLAB);
@@ -152,6 +154,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.UMBRA_FENCE);
                         entries.add(ModBlocks.UMBRA_FENCE_GATE);
                         entries.add(ModBlocks.UMBRA_DOOR);
+                        entries.add(ModItems.UMBRA_BOAT);
 
                         entries.add(ModBlocks.LUMEN_PLANKS);
                         entries.add(ModBlocks.LUMEN_SLAB);
@@ -159,6 +162,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.LUMEN_FENCE);
                         entries.add(ModBlocks.LUMEN_FENCE_GATE);
                         entries.add(ModBlocks.LUMEN_DOOR);
+                        entries.add(ModItems.LUMEN_BOAT);
 
 
                         //Hematite

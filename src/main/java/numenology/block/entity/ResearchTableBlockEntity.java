@@ -31,7 +31,7 @@ public class ResearchTableBlockEntity extends BlockEntity implements Inventory, 
 
     @Override
     public Text getDisplayName() {
-        return Text.literal("Research Table");
+        return Text.translatable("container.numenology.research_table");
     }
 
     @Override

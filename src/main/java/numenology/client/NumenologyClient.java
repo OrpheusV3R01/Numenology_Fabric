@@ -1,5 +1,6 @@
 package numenology.client;
 
+import com.terraformersmc.terraform.boat.api.client.TerraformBoatClientHelper;
 import dev.emi.trinkets.api.client.TrinketRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -34,8 +35,9 @@ import numenology.client.model.FocusingGauntletModel;
 import numenology.client.render.MagneticMixerRenderer;
 import numenology.client.screen.DryingTableScreen;
 import numenology.client.screen.NumenSmelteryScreen;
+import numenology.item.client.PoisonTooltipHandler;
 import numenology.item.custom.NumenSteelChestplateItem;
-import numenology.research.ResearchDebugCommand;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import numenology.screen.ModScreenHandlers;
 
 import numenology.screen.ModScreenHandlers;
@@ -50,6 +52,7 @@ import numenology.item.ModItems;
 
 import numenology.block.ModBlocks;
 import numenology.block.ModBlockEntities;
+import numenology.boat.ModBoats;
 import numenology.network.ModPackets;
 
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
@@ -70,6 +73,11 @@ public class NumenologyClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         System.out.println("CLIENT INIT");
+
+        // Слои моделей лодок Terraform Boat API
+        TerraformBoatClientHelper.registerModelLayers(ModBoats.NUMEN_BOAT_ID, false);
+        TerraformBoatClientHelper.registerModelLayers(ModBoats.UMBRA_BOAT_ID, false);
+        TerraformBoatClientHelper.registerModelLayers(ModBoats.LUMEN_BOAT_ID, false);
 
 
 
@@ -237,6 +245,7 @@ public class NumenologyClient implements ClientModInitializer {
             }
         });
 
+
         TrinketRendererRegistry.registerRenderer(ModItems.FOCUSING_GAUNTLET, new FocusingGauntletRenderer());
 
         BlockEntityRendererFactories.register(ModBlockEntities.PRESS_DRIVE_BE, PressDriveRenderer::new);
@@ -275,7 +284,8 @@ public class NumenologyClient implements ClientModInitializer {
         TrinketRendererRegistry.registerRenderer(ModItems.FOCUSING_GAUNTLET, new FocusingGauntletRenderer());
 
         MonocularTrinketRenderer.register();
-
+        RadiatorBackpackTrinketRenderer.register();
+        PoisonTooltipHandler.register();
         numenology.client.render.DuffelBagRenderer.register();
 
         ModelLoadingRegistry.INSTANCE.registerModelProvider((manager, out) -> {
@@ -331,6 +341,10 @@ public class NumenologyClient implements ClientModInitializer {
 
         ModPackets.registerS2C();
 
+        // Сбрасываем клиентский кэш знаний при отключении от сервера
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
+                numenology.research.KnowledgeManager.clearClientCache());
+
         // =========================
         // 🌑 UMBRA TREE
         // =========================
@@ -384,8 +398,6 @@ public class NumenologyClient implements ClientModInitializer {
 
         // Регистрация горячих клавиш мода
         numenology.client.ModKeyBindings.register();
-
-        ResearchDebugCommand.register();
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DRYING_TABLE,
                 RenderLayer.getCutout());

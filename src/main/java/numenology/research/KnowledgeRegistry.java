@@ -106,6 +106,12 @@ public class KnowledgeRegistry {
                 List.of("numenology:natural_science")
         ));
 
+        // 🔹 ЗАЩИТНАЯ ЭКИПИРОВКА (Круг 0, ответвление от прессовки)
+        register(new KnowledgeEntry(
+                "numenology:defensive_equipment",
+                List.of("numenology:mechanical_pressing")
+        ));
+
         // =========================
         // 🧪 КРУГ II: АЛХИМИЯ
         // =========================
@@ -161,6 +167,7 @@ public class KnowledgeRegistry {
             case "numenology:crucible_basics" -> new ItemStack(ModBlocks.NUMEN_CRUCIBLE);
             case "numenology:numen_transmutation_tier1" -> new ItemStack(ModItems.SLAG);
             case "numenology:mechanical_pressing" -> new ItemStack(ModBlocks.PRESS_PLATFORM);
+            case "numenology:defensive_equipment" -> new ItemStack(ModItems.LAMELLAR_CHESTPLATE);
             case "numenology:intoxicating_aroma" -> new ItemStack(ModBlocks.FERMENTATION_BARREL);
             case "numenology:miraculous_cooking" -> new ItemStack(ModItems.TURQUOISE_JAM_SANDWICH);
             case "numenology:fractional_distillation" -> new ItemStack(ModBlocks.DISTILLATION_STILL);

@@ -20,10 +20,14 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.research.missing_reqs", "Хмм... Чего-то не хватает для понимания");
         builder.add("message.numenology.research.completed", "Знание закреплено.");
         builder.add("message.numenology.research.forgotten", "Кажется, я забыл что-то важное...");
+        builder.add("message.numenology.research.tools_empty", "Чернила в инструментах писаря закончились.");
+        builder.add("message.numenology.research.debug_header", "=== Исследования (отладка) ===");
+        builder.add("container.numenology.research_table", "Стол исследований");
 
         builder.add("message.numenology.reward.hematite_processing", "Теперь я понимаю, как работать с гематитом...");
         builder.add("message.numenology.reward.crucible_basics", "Теперь я могу создать тигель...");
         builder.add("message.numenology.reward.numen_transmutation_tier1", "Я начинаю понимать трансмутацию...");
+        builder.add("message.numenology.reward.defensive_equipment", "Теперь я знаю, как собрать защитную экипировку...");
 
         builder.add("command.numenology.research.completed", "Выполненные исследования: ");
         builder.add("command.numenology.research.suspected", "Подозрительные исследования: ");
@@ -49,7 +53,9 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.distillation_still.empty", "§6[Куб] §cВнутри: Пусто");
         builder.add("message.numenology.distillation_still.info", "§6[Куб] §7Содержимое: §a%s §8[ %s %s %s §8]");
 
-        builder.add("message.numenology.drain_tap.empty_still", "§6[Tap] §7Главная камера пуста. В кубе нет сырья для дистилляции.");
+        builder.add("message.numenology.drain_tap.disconnected", "§c[Краник] §7Краник не подключён к алхимической системе.");
+        builder.add("message.numenology.drain_tap.cold_still", "§b[Краник] §7Система подключена, но перегонный куб остыл.");
+        builder.add("message.numenology.drain_tap.empty_still", "§6[Краник] §7Главная камера пуста. В кубе нет сырья для дистилляции.");
         builder.add("message.numenology.drain_tap.need_flask", "§6[Краник] §7Для сбора фракции нужна Стеклянная колба.");
         builder.add("message.numenology.drain_tap.already_drained", "§6[Краник] §cЭта фракция (%s) уже была полностью слита!");
         builder.add("message.numenology.drain_tap.flowing", "%s стекает в колбу...");
@@ -173,6 +179,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.NUMEN_FENCE, "Нуменовый забор");
         builder.add(ModBlocks.NUMEN_FENCE_GATE, "Нуменовые ворота");
         builder.add("block.numenology.numen_door", "Нуменовая дверь");
+        builder.add("item.numenology.numen_boat", "Нуменовая лодка");
 
         builder.add(ModBlocks.UMBRA_LOG, "Бревно Умбра");
         builder.add(ModBlocks.UMBRA_RESIN_LOG, "Смоляное бревно Умбра");
@@ -185,6 +192,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.UMBRA_FENCE, "Забор Умбра");
         builder.add(ModBlocks.UMBRA_FENCE_GATE, "Ворота Умбра");
         builder.add("block.numenology.umbra_door", "Умбра дверь");
+        builder.add("item.numenology.umbra_boat", "Лодка Умбра");
 
         builder.add(ModBlocks.LUMEN_LOG, "Бревно Люмен");
         builder.add(ModBlocks.LUMEN_RESIN_LOG, "Смоляное бревно Люмен");
@@ -197,6 +205,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.LUMEN_FENCE, "Забор Люмен");
         builder.add(ModBlocks.LUMEN_FENCE_GATE, "Ворота Люмен");
         builder.add("block.numenology.lumen_door", "Люмен дверь");
+        builder.add("item.numenology.lumen_boat", "Лодка Люмен");
 
         // ==========================================
         // БЛОКИ: ГЕМАТИТ, НУМЕН-КАМЕНЬ И КИРПИЧИ
@@ -235,6 +244,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SUPERCONDUCTOR, "Сверхпроводник");
         builder.add(ModItems.COPPER_PLATE, "Медная пластина");
         builder.add(ModItems.COPPER_TUBE, "Медная трубка");
+        builder.add(ModItems.COPPER_TANK, "Медный резервуар");
         builder.add(ModItems.SUPERCONDUCTOR_PLATE, "Сверхпроводящая пластина");
         builder.add(ModItems.SUPERCONDUCTOR_TUBE, "Сверхпроводящая трубка");
         builder.add(ModItems.LAMELLAR_PLATE, "Ламеллярная пластина");
@@ -497,19 +507,54 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.mechanical_pressing.title", "Механическая прессовка");
         builder.add("research.numenology.mechanical_pressing.desc", "Первичная обработка сырья силой давления.");
 
+        builder.add("research.numenology.defensive_equipment.title", "Защитная экипировка");
+        builder.add("research.numenology.defensive_equipment.desc", "Создание защитного снаряжения из обработанного металла.");
+        builder.add("research.numenology.defensive_equipment.page1", "В моих исследованиях и приключениях мне необходима надёжная и разная экипировка, в этом разделе я собрал начальную экипировку исследователя.");
+        builder.add("research.numenology.defensive_equipment.page2", "Для исследований жарких мест, мне пригодился бы теплораспределитель, для этого я придумал \"Радиаторный ранец\",");
+        builder.add("research.numenology.defensive_equipment.page3", "который будет гонять воду по своей системе для отвода тепла от меня, но его всё равно придётся заправлять водой.");
+        builder.add("research.numenology.defensive_equipment.page4", "Для создания распределяющего тепло ранца мне понадобится резервуар, для этого подойдёт бочка обитая медью");
+        builder.add("research.numenology.defensive_equipment.page5", "Медная пластина");
+        builder.add("research.numenology.defensive_equipment.page6", "Медная трубка");
+        builder.add("research.numenology.defensive_equipment.page7", "Я заметил, что мне бывает не хватает защиты и я решил сделать защитную подкладку, которую я могу установить под основную броню.");
+
         builder.add("research.numenology.miraculous_cooking.title", "Чудотворная кулинария");
         builder.add("research.numenology.miraculous_cooking.desc", "Создание насыщенных энергией блюд и варева.");
+        builder.add("research.numenology.miraculous_cooking.page1", "Не всякая еда лишь утоляет голод. Блюда, насыщенные силой Нумена, отдают эту силу телу: возвращают сытость, обостряют взор, затягивают раны. Готовить их можно из разных плодов, и каждое блюдо усилит путника по-своему.");
+        builder.add("research.numenology.miraculous_cooking.page2", "Бирюзовое варенье — густая сладость из бирюзовых ягод. Свет ягод держится в крови: обостряет взор в темноте и затягивает раны.");
+        builder.add("research.numenology.miraculous_cooking.page3", "Бутерброд с бирюзовым вареньем — четыре ломтя из одной банки. Свет ягод держится недолго, зато это сытный перекус в пути.");
 
         builder.add("research.numenology.intoxicating_aroma.title", "Опьяняющий аромат");
         builder.add("research.numenology.intoxicating_aroma.desc", "Естественное брожение в бочке.");
+        builder.add("research.numenology.intoxicating_aroma.page1", "Соки из-под пресса в глиняной таре мутнеют и начинают резко пахнуть. Это не порча — брожение: дрожжи на стенках глины поедают сахар. Чтобы управлять процессом, я собрал бродильную бочку.");
+        builder.add("research.numenology.intoxicating_aroma.page2", "Три сока — три браги. Катализаторы ускоряют брожение или меняют свойства; сахар и смола — лишь первые.");
 
         builder.add("research.numenology.fractional_distillation.title", "Фракционная перегонка");
         builder.add("research.numenology.fractional_distillation.desc", "Разделение сусла на эфиры, спирты и масла.");
+        builder.add("research.numenology.fractional_distillation.page1", "Брага из бочки — только начало. При нагреве она распадается на три фракции: первыми уходят лёгкие эфиры, за ними спирт, а в котле остаются тяжёлые сивушные масла. Разделив их, я получу чистые вещества для дальнейшей работы.");
+        builder.add("research.numenology.fractional_distillation.page2", "Станция растёт снизу вверх: нагреватель, куб с брагой, труба к змеевику и сливной краник.");
+        builder.add("research.numenology.fractional_distillation.page3", "Сердце станции — её жар: слабое пламя уносит эфиры, умеренное — спирт, сильное — сивушные масла. Жар решает, что отделится следующим.");
+        builder.add("research.numenology.fractional_distillation.page4", "В куб заливается брага: плодовая, полевая или бирюзовая. В одной порции скрыты все три фракции. Заглянув внутрь, я вижу, что ещё осталось.");
+        builder.add("research.numenology.fractional_distillation.page5", "Охлаждает пары, поднимающиеся из куба, и снова превращает их в жидкость. Без змеевика горячий пар просто уйдёт в воздух.");
+        builder.add("research.numenology.fractional_distillation.page6", "Последнее звено цепи. С колбой краник отдаёт фракцию. Он ищет куб по трубам позади себя — цепь должна быть непрерывной.");
+        builder.add("research.numenology.fractional_distillation.page7", "Соединяет куб, змеевик и краник, автоматически подстраиваясь под соседние детали. Разрыв цепи остановит перегонку.");
+        builder.add("research.numenology.fractional_distillation.page8", "Температура делит брагу на три фракции: эфиры, спирт и сивушные масла. Меняя нагрев, я выбираю, какую слить следующей.");
+        builder.add("research.numenology.fractional_distillation.page9", "Тара для готовых фракций. Без стеклянной колбы краник не прольёт ни капли. Делается из нуменового стекла.");
 
         builder.add("research.numenology.magnetic_synthesis.title", "Магнитный синтез");
         builder.add("research.numenology.magnetic_synthesis.desc", "Бесконтактное смешивание дистиллятов.");
+        builder.add("research.numenology.magnetic_synthesis.page1", "Перегонка дала мне чистые эфиры, спирты и масла, но врозь они лишь заготовки. Магнитный синтез сводит их с реагентами: поле держит жидкости на весу, и они реагируют без огня и сосуда. Так рождаются ароматы и яды.");
+        builder.add("research.numenology.magnetic_synthesis.page2", "Смеситель удерживает жидкости в невидимом поле, сливая их. Ему нужны энергия Нумена из чанка и фокусировочная перчатка.");
+        builder.add("research.numenology.magnetic_synthesis.page3", "В колбу смесителя заливается основа — эфир, спирт или масло, — а рядом кладётся реагент. В перчатке я запускаю поле: жидкости начинают вращаться и через несколько мгновений сливаются в готовое варево. Забрать его можно колбой или флаконом — смотря что получилось.");
+        builder.add("research.numenology.magnetic_synthesis.page4", "«Бич членистоногих» — резкий аромат: пауки бегут прочь. Капля на землю очистит округу на пару минут.");
+        builder.add("research.numenology.magnetic_synthesis.page5", "«Лучистые луга» — тёплый запах цветущего луга. Скот и пчёлы слетаются к нему со всей округи.");
+        builder.add("research.numenology.magnetic_synthesis.page6", "«Оцепенение» — тяжёлый яд: мышцы каменеют, шаг замедляется, удар слабеет. Капля на клинок заставит врага застыть.");
+        builder.add("research.numenology.magnetic_synthesis.page7", "«Туманный взор» — яд, застилающий взгляд пеленой: жертва слепнет, теряет цель и медленно тает от порчи.");
 
         builder.add("research.numenology.lethal_drinks.title", "Убойные напитки");
         builder.add("research.numenology.lethal_drinks.desc", "Концентрированные боевые экстракты.");
+        builder.add("research.numenology.lethal_drinks.page1", "Спиртовая фракция — основа для напитков, что вытягивают силу из реагентов. Глоток настойки или варева на время усиливает тело: ускоряет шаг, обостряет взор, затягивает раны. Их пьют перед боем и дальним походом. Пустой флакон остаётся в руке.");
+        builder.add("research.numenology.lethal_drinks.page2", "«Бирюзовое варево» — густой напиток из бирюзового сока. Смола Нумена ускоряет шаг, удар и затягивает раны.");
+        builder.add("research.numenology.lethal_drinks.page3", "«Живая искра» — настой на плодовом спирте с редстоуном. Кровь бежит быстрее, шаг становится лёгким.");
+        builder.add("research.numenology.lethal_drinks.page4", "«Совиный взор» — настой со светопылью. Зрачки расширяются, и тьма отступает: я вижу ночью, как сова.");
     }
 }

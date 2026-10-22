@@ -2,12 +2,16 @@ package numenology.network.packet;
 
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.inventory.Inventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
 
+import numenology.item.custom.ScriberToolsItem;
 import numenology.network.ModPackets;
-import numenology.network.packet.S2CKnowledgeSyncPacket;
 import numenology.research.KnowledgeManager;
+import numenology.screen.ResearchTableScreenHandler;
 
 public class C2SCompleteResearchPacket {
 
@@ -33,17 +37,21 @@ public class C2SCompleteResearchPacket {
         server.execute(() -> {
 
             // =========================
-            // 🔍 1. Проверка: открыт ли стол
+            // 🔍 1. Проверка: открыт ли стол и игрок рядом с ним
             // =========================
-            if (!(player.currentScreenHandler instanceof numenology.screen.ResearchTableScreenHandler screenHandler)) {
+            if (!(player.currentScreenHandler instanceof ResearchTableScreenHandler screenHandler)) {
                 return;
             }
 
-            var inventory = screenHandler.getSlot(0).inventory;
+            if (!screenHandler.canUse(player)) {
+                return;
+            }
 
-            var codex = inventory.getStack(0);
-            var paper = inventory.getStack(1);
-            var tools = inventory.getStack(2);
+            Inventory inventory = screenHandler.getInventory();
+
+            ItemStack codex = inventory.getStack(0);
+            ItemStack paper = inventory.getStack(1);
+            ItemStack tools = inventory.getStack(2);
 
             // =========================
             // 🔍 2. Проверка ресурсов
@@ -52,16 +60,29 @@ public class C2SCompleteResearchPacket {
                 return;
             }
 
+            if (!ScriberToolsItem.canUse(tools)) {
+                player.sendMessage(
+                        Text.translatable("message.numenology.research.tools_empty"),
+                        true
+                );
+                return;
+            }
+
             // =========================
             // 🔍 3. Завершение исследования
             // =========================
-            KnowledgeManager.complete(player, id);
-            paper.decrement(1);
+            if (!KnowledgeManager.complete(player, id)) {
+                return;
+            }
 
             // =========================
-            // 🔄 4. Синхронизация
+            // 🔄 4. Списание ресурсов (синхронизация клиенту уже ушла из complete)
             // =========================
-            S2CKnowledgeSyncPacket.send(player);
+            paper.decrement(1);
+            inventory.setStack(1, paper.isEmpty() ? ItemStack.EMPTY : paper);
+
+            ScriberToolsItem.use(tools);
+            inventory.setStack(2, tools);
         });
     }
 }

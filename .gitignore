@@ -23,3 +23,8 @@ gradle-app.setting
 # Minecraft run directory & archives
 /run/
 *.rar
+
+# Krita / editor backups
+*~
+*.kra
+*.kra-autosave.kra

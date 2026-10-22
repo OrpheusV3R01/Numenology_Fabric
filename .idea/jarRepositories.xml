@@ -101,5 +101,20 @@
       <option name="name" value="TerraformersMC" />
       <option name="url" value="https://maven.terraformersmc.com/" />
     </remote-repository>
+    <remote-repository>
+      <option name="id" value="LoomLocalRemappedMods" />
+      <option name="name" value="LoomLocalRemappedMods" />
+      <option name="url" value="file:/$PROJECT_DIR$/../../BACKUP%2010.2026/Numenology%20MOD/.gradle/loom-cache/remapped_mods/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="LoomLocalMinecraft" />
+      <option name="name" value="LoomLocalMinecraft" />
+      <option name="url" value="file:/$PROJECT_DIR$/../../BACKUP%2010.2026/Numenology%20MOD/.gradle/loom-cache/minecraftMaven/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="maven" />
+      <option name="name" value="maven" />
+      <option name="url" value="file:/$PROJECT_DIR$/../../BACKUP%2010.2026/Numenology%20MOD/libs/maven/" />
+    </remote-repository>
   </component>
 </project>

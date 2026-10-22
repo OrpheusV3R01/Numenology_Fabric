@@ -7,19 +7,32 @@ import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
+
+import numenology.block.entity.ResearchTableBlockEntity;
 
 public class ResearchTableScreenHandler extends ScreenHandler {
 
     private final Inventory inventory;
+    private final BlockPos blockPos;
 
     public ResearchTableScreenHandler(int syncId, PlayerInventory playerInventory) {
-        this(syncId, playerInventory, new SimpleInventory(3));
+        this(syncId, playerInventory, new SimpleInventory(3), null);
     }
 
     public ResearchTableScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory) {
+        this(syncId, playerInventory, inventory, null);
+    }
+
+    public ResearchTableScreenHandler(int syncId, PlayerInventory playerInventory, ResearchTableBlockEntity table) {
+        this(syncId, playerInventory, table, table.getPos());
+    }
+
+    public ResearchTableScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory, BlockPos blockPos) {
         super(ModScreenHandlers.RESEARCH_TABLE, syncId);
 
         this.inventory = inventory;
+        this.blockPos = blockPos;
 
         int tableX = 20;
         int tableY = 15;
@@ -78,13 +91,61 @@ public class ResearchTableScreenHandler extends ScreenHandler {
         }
     }
 
-    @Override
-    public boolean canUse(PlayerEntity player) {
-        return true;
+    public Inventory getInventory() {
+        return inventory;
     }
 
     @Override
-    public ItemStack quickMove(PlayerEntity player, int slot) {
-        return ItemStack.EMPTY;
+    public boolean canUse(PlayerEntity player) {
+        // Клиентский конструктор не знает позицию блока — проверка только на сервере
+        if (blockPos == null) return true;
+
+        if (!(player.getWorld().getBlockEntity(blockPos) instanceof ResearchTableBlockEntity)) {
+            return false;
+        }
+
+        return player.squaredDistanceTo(
+                blockPos.getX() + 0.5,
+                blockPos.getY() + 0.5,
+                blockPos.getZ() + 0.5
+        ) <= 64.0; // 8 блоков
+    }
+
+    @Override
+    public ItemStack quickMove(PlayerEntity player, int index) {
+        ItemStack result = ItemStack.EMPTY;
+        Slot slot = this.slots.get(index);
+
+        if (slot == null || !slot.hasStack()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack stack = slot.getStack();
+        result = stack.copy();
+
+        if (index < 3) {
+            // Из стола в инвентарь игрока
+            if (!this.insertItem(stack, 3, this.slots.size(), true)) {
+                return ItemStack.EMPTY;
+            }
+        } else {
+            // Из инвентаря игрока в слоты стола (canInsert отфильтрует предметы)
+            if (!this.insertItem(stack, 0, 3, false)) {
+                return ItemStack.EMPTY;
+            }
+        }
+
+        if (stack.isEmpty()) {
+            slot.setStack(ItemStack.EMPTY);
+        } else {
+            slot.markDirty();
+        }
+
+        if (stack.getCount() == result.getCount()) {
+            return ItemStack.EMPTY;
+        }
+
+        slot.onTakeItem(player, stack);
+        return result;
     }
 }

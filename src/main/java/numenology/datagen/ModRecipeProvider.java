@@ -164,6 +164,40 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.NUMEN_STEEL_INGOT), conditionsFromItem(ModItems.NUMEN_STEEL_INGOT))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numen_steel_leggings"));
 
+        // Медный резервуар: медные пластины вокруг ванильной бочки
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.COPPER_TANK, 1)
+                .pattern(" C ")
+                .pattern("CBC")
+                .pattern(" C ")
+                .input('C', ModItems.COPPER_PLATE)
+                .input('B', Items.BARREL)
+                .criterion(hasItem(ModItems.COPPER_PLATE), conditionsFromItem(ModItems.COPPER_PLATE))
+                .criterion(hasItem(Items.BARREL), conditionsFromItem(Items.BARREL))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "copper_tank"));
+
+        // Радиаторный ранец: трубки внизу, пластины по бокам, резервуар в центре
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.RADIATOR_BACKPACK, 1)
+                .pattern("   ")
+                .pattern("PBP")
+                .pattern("TTT")
+                .input('P', ModItems.COPPER_PLATE)
+                .input('B', ModItems.COPPER_TANK)
+                .input('T', ModItems.COPPER_TUBE)
+                .criterion(hasItem(ModItems.COPPER_TANK), conditionsFromItem(ModItems.COPPER_TANK))
+                .criterion(hasItem(ModItems.COPPER_TUBE), conditionsFromItem(ModItems.COPPER_TUBE))
+                .criterion(hasItem(ModItems.COPPER_PLATE), conditionsFromItem(ModItems.COPPER_PLATE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "radiator_backpack"));
+
+        // Железный поддоспешник: железные пластины поверх шерстяной подкладки
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.IRON_LINING, 1)
+                .pattern("PPP")
+                .pattern("WWW")
+                .input('P', ModItems.IRON_PLATE)
+                .input('W', ItemTags.WOOL)
+                .criterion(hasItem(ModItems.IRON_PLATE), conditionsFromItem(ModItems.IRON_PLATE))
+                .criterion("has_wool", conditionsFromTag(ItemTags.WOOL))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "iron_lining"));
+
         //Lamellar
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.LAMELLAR_PLATE, 3)
                 .pattern("ILI")
@@ -349,9 +383,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.SUPERCONDUCTOR), conditionsFromItem(ModItems.SUPERCONDUCTOR))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "ore_resonator"));
 
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.ALCHEMICAL_PIPE, 1)
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.ALCHEMICAL_PIPE, 3)
                 .pattern("III")
-                .pattern("ISI")
+                .pattern("SSS")
                 .pattern("III")
                 .input('I', ModItems.IMBUED_LEATHER)
                 .input('S', ModItems.SUPERCONDUCTOR_TUBE)
@@ -599,6 +633,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.PAPER), conditionsFromItem(Items.PAPER))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "scriber_tools"));
 
+        // Перезарядка инструментов писаря: использованные инструменты + чернильный мешок
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.SCRIBER_TOOLS, 1)
+                .input(ModItems.SCRIBER_TOOLS)
+                .input(Items.INK_SAC)
+                .criterion(hasItem(ModItems.SCRIBER_TOOLS), conditionsFromItem(ModItems.SCRIBER_TOOLS))
+                .criterion(hasItem(Items.INK_SAC), conditionsFromItem(Items.INK_SAC))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "scriber_tools_recharge"));
+
         // Рецепт для Hematite Wall
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HEMATITE_WALL, 6)
                 .pattern("###")
@@ -671,6 +713,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         createSticks(exporter, ModBlocks.LUMEN_PLANKS, "lumen_sticks");
         createSticks(exporter, ModBlocks.NUMEN_PLANKS, "numen_sticks");
         createSticks(exporter, ModBlocks.UMBRA_PLANKS, "umbra_sticks");
+
+        // Лодки из соответствующих досок
+        offerBoatRecipe(exporter, ModItems.NUMEN_BOAT, ModBlocks.NUMEN_PLANKS);
+        offerBoatRecipe(exporter, ModItems.UMBRA_BOAT, ModBlocks.UMBRA_PLANKS);
+        offerBoatRecipe(exporter, ModItems.LUMEN_BOAT, ModBlocks.LUMEN_PLANKS);
 
 
         createWoodSet(exporter,

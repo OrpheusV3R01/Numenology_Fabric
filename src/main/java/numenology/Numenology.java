@@ -24,6 +24,7 @@ import numenology.effect.ModEffects;
 import numenology.event.WeaponPoisonHandler;
 import numenology.item.client.PoisonTooltipHandler;
 import numenology.recipe.*;
+import numenology.research.ResearchDebugCommand;
 import numenology.research.ResearchEvents;
 import numenology.research.ResearchUseHandler;
 import numenology.screen.ModScreenHandlers;
@@ -39,6 +40,7 @@ import org.slf4j.LoggerFactory;
 
 import numenology.block.ModBlockEntities;
 import numenology.block.ModBlocks;
+import numenology.boat.ModBoats;
 import numenology.command.NumenCommand;
 import numenology.item.ModItems;
 import numenology.item.ModItemGroups;
@@ -49,11 +51,7 @@ import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.resource.ResourceType;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.server.network.ServerPlayerEntity;
-import numenology.research.KnowledgeManager;
 import numenology.network.ModPackets;
-
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
 
 // 🔹 Integration
@@ -89,6 +87,7 @@ public class Numenology implements ModInitializer {
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
 		ModBlockEntities.registerBlockEntities();
+		ModBoats.register();
 
 
 		// ==============================
@@ -134,7 +133,7 @@ public class Numenology implements ModInitializer {
 
 		ModPackets.registerC2S();
 		ModScreenHandlers.register();
-		RadiatorBackpackTrinketRenderer.register();
+
 		// ==============================
 		// 🔥 ОБТЁСЫВАНИЕ
 		// ==============================
@@ -245,7 +244,6 @@ public class Numenology implements ModInitializer {
 		ModBiomeModifications.register();
 		ModStateProviders.register();
 		NumenTreeManager.register();
-		PoisonTooltipHandler.register();
 		WeaponPoisonHandler.register();
 
 		// ==============================
@@ -269,6 +267,7 @@ public class Numenology implements ModInitializer {
 		LumenEnergySystem.register();
 		ResearchEvents.register();
 		ResearchUseHandler.register();
+		ResearchDebugCommand.register();
 
 		// ==============================
 		// 📦 ГРУППЫ
@@ -350,26 +349,6 @@ public class Numenology implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			NumenCommand.register(dispatcher);
-		});
-
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-				KnowledgeManager.tick(player, player.getWorld().getTime());
-			}
-		});
-
-		// ==============================
-// 💾 NBT SAVE / LOAD
-// ==============================
-
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-			ServerPlayerEntity player = handler.player;
-			KnowledgeManager.load(player);
-		});
-
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-			ServerPlayerEntity player = handler.player;
-			KnowledgeManager.save(player);
 		});
 
 	}

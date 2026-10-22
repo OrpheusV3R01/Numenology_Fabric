@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.miraculous_cooking.page1"
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.miraculous_cooking.page2",
+      "recipe": "numenology:turquoise_jam",
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.miraculous_cooking.page3",
+      "recipe": "numenology:turquoise_jam_sandwich",
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}

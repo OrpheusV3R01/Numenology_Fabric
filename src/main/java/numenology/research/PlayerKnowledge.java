@@ -40,15 +40,6 @@ public class PlayerKnowledge {
         return suspected;
     }
 
-    // 🔥 ВАЖНО (для sync)
-    public void copyFrom(PlayerKnowledge other) {
-        this.completed.clear();
-        this.completed.addAll(other.completed);
-
-        this.suspected.clear();
-        this.suspected.putAll(other.suspected);
-    }
-
     // =========================
     // COMPLETED
     // =========================
@@ -146,67 +137,4 @@ public class PlayerKnowledge {
 
         return data;
     }
-
-    // =========================
-    // SAVE / LOAD
-    // =========================
-
-    public void writeNbt(NbtCompound nbt) {
-
-        // completed
-        var completedList = new net.minecraft.nbt.NbtList();
-        for (String id : completed) {
-            completedList.add(net.minecraft.nbt.NbtString.of(id));
-        }
-        nbt.put("Completed", completedList);
-
-        // suspected
-        var suspectedTag = new net.minecraft.nbt.NbtCompound();
-        for (var entry : suspected.entrySet()) {
-            suspectedTag.putLong(entry.getKey(), entry.getValue());
-        }
-        nbt.put("Suspected", suspectedTag);
-
-        // cooldowns
-        var cooldownTag = new net.minecraft.nbt.NbtCompound();
-        for (var entry : cooldowns.entrySet()) {
-            cooldownTag.putLong(entry.getKey(), entry.getValue());
-        }
-        nbt.put("Cooldowns", cooldownTag);
-    }
-
-    public void readNbt(NbtCompound nbt) {
-
-        completed.clear();
-        suspected.clear();
-        cooldowns.clear();
-
-        // ✅ ПРОВЕРКА НАЛИЧИЯ
-
-        if (nbt.contains("Completed")) {
-            var list = nbt.getList("Completed", net.minecraft.nbt.NbtElement.STRING_TYPE);
-            for (int i = 0; i < list.size(); i++) {
-                completed.add(list.getString(i));
-            }
-        }
-
-        // 2. 🔥 НАДЁЖНЫЙ ФИКС: Если у игрока в completed нет Естествознания — добавляем его принудительно прямо в стейт
-        if (!completed.contains("numenology:natural_science")) {
-            completed.add("numenology:natural_science");
-        }
-
-        if (nbt.contains("Suspected")) {
-            var tag = nbt.getCompound("Suspected");
-            for (String key : tag.getKeys()) {
-                suspected.put(key, tag.getLong(key));
-            }
-        }
-
-        if (nbt.contains("Cooldowns")) {
-            var tag = nbt.getCompound("Cooldowns");
-            for (String key : tag.getKeys()) {
-                cooldowns.put(key, tag.getLong(key));
-            }
-        }
-    }
-    }
+}

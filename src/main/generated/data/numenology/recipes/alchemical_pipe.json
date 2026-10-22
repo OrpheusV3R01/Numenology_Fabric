@@ -11,10 +11,11 @@
   },
   "pattern": [
     "III",
-    "ISI",
+    "SSS",
     "III"
   ],
   "result": {
+    "count": 3,
     "item": "numenology:alchemical_pipe"
   },
   "show_notification": true

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "numenology:copper_tank"
+    },
+    "P": {
+      "item": "numenology:copper_plate"
+    },
+    "T": {
+      "item": "numenology:copper_tube"
+    }
+  },
+  "pattern": [
+    "   ",
+    "PBP",
+    "TTT"
+  ],
+  "result": {
+    "item": "numenology:radiator_backpack"
+  },
+  "show_notification": true
+}

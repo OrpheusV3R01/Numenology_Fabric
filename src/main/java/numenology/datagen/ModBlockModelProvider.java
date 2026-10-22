@@ -203,6 +203,7 @@ public class ModBlockModelProvider extends FabricModelProvider {
 
         generator.register(ModItems.RADIATOR_BACKPACK, Models.GENERATED);
         generator.register(ModItems.IRON_LINING, Models.GENERATED);
+        generator.register(ModItems.COPPER_TANK, Models.GENERATED);
         generator.register(ModItems.IRON_PLATE, Models.GENERATED);
         generator.register(ModItems.COPPER_PLATE, Models.GENERATED);
         generator.register(ModItems.COPPER_TUBE, Models.GENERATED);

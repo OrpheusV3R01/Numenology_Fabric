@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.lethal_drinks.page1"
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.lethal_drinks.page2",
+      "image": "textures/gui/turquoise_brew_fermentation.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.lethal_drinks.page3",
+      "image": "textures/gui/living_spark_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    },
+    {
+      "type": "image",
+      "text": "research.numenology.lethal_drinks.page4",
+      "image": "textures/gui/owls_gaze_mixing.png",
+      "width": 128,
+      "height": 128,
+      "scale": 0.72,
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}
