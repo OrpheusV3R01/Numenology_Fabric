@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench"
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "numen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_numen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "numen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_numen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "numen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_numen"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "numen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_numen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lumen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_lumen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lumen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_lumen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lumen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_lumen"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lumen": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_lumen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "umbra": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_umbra",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "umbra": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_umbra",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "umbra": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_umbra"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "umbra": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_umbra",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "accumulator": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_accumulator",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "accumulator": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_accumulator",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "accumulator": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_accumulator"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "accumulator": "true"
+      },
+      "apply": {
+        "model": "numenology:block/numenologists_workbench_accumulator",
+        "y": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pages": [
+    {
+      "type": "text",
+      "text": "research.numenology.miraculous_cooking.berries_jam.page1"
+    },
+    {
+      "type": "crafting",
+      "text": "research.numenology.miraculous_cooking.berries_jam.page2",
+      "recipe": "numenology:berries_jam",
+      "x_offset": 0,
+      "y_offset": -10
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots",
+    "minecraft:chainmail_helmet",
+    "minecraft:chainmail_chestplate",
+    "minecraft:chainmail_leggings",
+    "minecraft:chainmail_boots",
+    "minecraft:netherite_helmet",
+    "minecraft:netherite_chestplate",
+    "minecraft:netherite_leggings",
+    "minecraft:netherite_boots",
+    "numenology:numen_steel_helmet",
+    "numenology:numen_steel_chestplate",
+    "numenology:numen_steel_leggings",
+    "numenology:numen_steel_boots",
+    "numenology:lamellar_helmet",
+    "numenology:lamellar_chestplate",
+    "numenology:lamellar_leggings",
+    "numenology:lamellar_boots"
+  ]
+}

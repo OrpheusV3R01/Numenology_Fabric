@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "numenology:auramoresin"
+    },
+    "G": {
+      "item": "numenology:gravitin_particle"
+    },
+    "U": {
+      "item": "numenology:umbra_resin"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GAU",
+    "UUU"
+  ],
+  "result": {
+    "count": 3,
+    "item": "numenology:gravitin_composite"
+  },
+  "show_notification": true
+}

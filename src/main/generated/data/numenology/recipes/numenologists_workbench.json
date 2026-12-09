@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "numenology:numen_crucible"
+    },
+    "P": {
+      "item": "numenology:numen_planks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "item": "numenology:numenologists_workbench"
+  },
+  "show_notification": true
+}

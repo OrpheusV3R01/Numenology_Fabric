@@ -28,3 +28,6 @@ gradle-app.setting
 *~
 *.kra
 *.kra-autosave.kra
+
+# Локальные отладочные скриншоты
+anomaly-debug*.png
