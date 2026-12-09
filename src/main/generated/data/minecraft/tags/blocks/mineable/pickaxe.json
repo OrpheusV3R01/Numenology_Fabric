@@ -33,6 +33,9 @@
     "numenology:alchemical_pipe",
     "numenology:drain_tap",
     "numenology:press_platform",
-    "numenology:press_drive"
+    "numenology:press_drive",
+    "numenology:magnetite_rock",
+    "numenology:gravitin",
+    "numenology:compressed_rock"
   ]
 }

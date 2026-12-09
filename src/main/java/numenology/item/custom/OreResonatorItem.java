@@ -93,8 +93,10 @@ public class OreResonatorItem extends Item {
         world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.PLAYERS, 1.0F, 0.6F);
         world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_GLASS_BREAK, SoundCategory.PLAYERS, 1.2F, 0.5F);
 
-        // Накладываем ТОЛЬКО Контузию на 8 секунд (160 тиков)
-        player.addStatusEffect(new StatusEffectInstance(ModEffects.CONCUSSION, 160, 0, false, true, true));
+        // Накладываем ТОЛЬКО Контузию на 8 секунд (160 тиков).
+        // showParticles = false: визуал контузии дают собственные эффекты камеры,
+        // ванильное облачко зелья только мешает.
+        player.addStatusEffect(new StatusEffectInstance(ModEffects.CONCUSSION, 160, 0, false, false, true));
 
         player.sendMessage(Text.translatable("message.numenology.resonator.overload").formatted(Formatting.DARK_RED, Formatting.BOLD), true);
     }

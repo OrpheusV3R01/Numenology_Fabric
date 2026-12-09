@@ -21,16 +21,46 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.research.completed", "Knowledge consolidated.");
         builder.add("message.numenology.research.forgotten", "I think I forgot something important...");
         builder.add("message.numenology.research.tools_empty", "The scribing tools are out of ink.");
+        builder.add("message.numenology.research.note_created", "The note is written.");
+        builder.add("message.numenology.research.note_copied", "A copy of the research is ready.");
+        builder.add("message.numenology.research.note_no_paper", "You need paper to write it down.");
+        builder.add("message.numenology.research.note_need_codex", "Without the Numen Codex there is nowhere to put the note.");
+        builder.add("message.numenology.research.note_invalid", "The note is damaged — nothing can be made out.");
+        builder.add("message.numenology.research.note_missing_base", "Something seems to be missing...");
+        builder.add("message.numenology.research.note_already_known", "That knowledge is already in the Codex.");
+        builder.add("message.numenology.research.note_learned", "The knowledge from the note is now in the Codex.");
+        builder.add("message.numenology.research.note_page_learned", "A new page has appeared in the Codex.");
+        builder.add("message.numenology.research.page_suspected", "Something new flickers in your notes...");
         builder.add("message.numenology.research.debug_header", "=== Research (debug) ===");
         builder.add("container.numenology.research_table", "Research Table");
+        builder.add("container.numenology.numenologists_workbench", "Artifactory");
 
         builder.add("message.numenology.reward.hematite_processing", "I now understand how to work with hematite...");
         builder.add("message.numenology.reward.crucible_basics", "I can now create a crucible...");
         builder.add("message.numenology.reward.numen_transmutation_tier1", "I'm beginning to understand transmutation...");
         builder.add("message.numenology.reward.defensive_equipment", "I now know how to craft protective equipment...");
+        builder.add("message.numenology.reward.natural_science", "I should start writing down what I observe...");
+        builder.add("message.numenology.reward.mechanical_pressing", "I can now assemble a mechanical press...");
+        builder.add("message.numenology.reward.first_contact_numen", "The Numen exists — and it answers...");
+        builder.add("message.numenology.reward.magic_flora", "The trees of this land are steeped in Numen...");
+        builder.add("message.numenology.reward.heated_forge", "I now know how to assemble a smeltery...");
+        builder.add("message.numenology.reward.molten_steel", "Molten metal obeys the Numen...");
+        builder.add("message.numenology.reward.research_tools", "I can now craft the researcher's tools...");
+        builder.add("message.numenology.reward.miraculous_cooking", "Cooking is alchemy too...");
+        builder.add("message.numenology.reward.intoxicating_aroma", "Fermentation reveals new depths...");
+        builder.add("message.numenology.reward.fractional_distillation", "I can now split mixtures into fractions...");
+        builder.add("message.numenology.reward.magnetic_synthesis", "A magnetic field brings reagents together...");
+        builder.add("message.numenology.reward.lethal_drinks", "I can now brew more than medicine...");
 
         builder.add("command.numenology.research.completed", "Completed research: ");
         builder.add("command.numenology.research.suspected", "Suspicious research: ");
+        builder.add("command.numenology.research.pages_completed", "Completed pages: ");
+        builder.add("command.numenology.research.pages_suspected", "Suspected pages: ");
+        builder.add("command.numenology.research.granted", "Granted: %s");
+        builder.add("command.numenology.research.granted_page", "Granted page: %s");
+        builder.add("command.numenology.research.granted_all", "Researches granted: %s");
+        builder.add("command.numenology.research.unknown", "Unknown id: %s");
+        builder.add("command.numenology.research.reset", "Research progress reset.");
 
         // ==========================================
         // CREATIVE TABS
@@ -59,6 +89,9 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.drain_tap.need_flask", "§6[Tap] §7A Glass Flask is required to collect this fraction.");
         builder.add("message.numenology.drain_tap.already_drained", "§6[Tap] §cThis fraction (%s) has already been fully drained!");
         builder.add("message.numenology.drain_tap.flowing", "%s drains into the flask...");
+
+        builder.add("message.numenology.crucible.mixed_resin", "§6[Crucible] §cThe crucible already holds a different resin — solutions cannot be mixed.");
+        builder.add("message.numenology.crucible.busy", "§6[Crucible] §cThe crucible is not empty — empty it first.");
 
         builder.add("message.numenology.barrel_accelerated", "§aFermentation process accelerated with sugar!");
         builder.add("message.numenology.barrel_already_boosted", "§cThe fermentation has already been boosted or modified!");
@@ -117,6 +150,23 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("gui.numenology.smeltery.line1", "Numen");
         builder.add("gui.numenology.smeltery.line2", "Smeltery");
         builder.add("gui.numenology.research_table.button.research", "Research");
+        builder.add("gui.numenology.research_table.button.note", "Note");
+        builder.add("gui.numenology.research_table.button.copy", "Copy");
+
+        builder.add("gui.numenology.numenologists_workbench.energy", "Chunk energy");
+        builder.add("gui.numenology.numenologists_workbench.energy.value", "%s / %s");
+        builder.add("gui.numenology.numenologists_workbench.accumulator", "Accumulator: %s / %s");
+        builder.add("gui.numenology.numenologists_workbench.mode.chunk", "From chunk");
+        builder.add("gui.numenology.numenologists_workbench.mode.autonomous", "Autonomous");
+        builder.add("gui.numenology.numenologists_workbench.mode.tooltip",
+                "Switches the Artifactory power mode: from chunk / autonomous");
+        builder.add("tooltip.numenology.numen_accumulator.stored", "Charge: %s / %s Plero");
+        builder.add("gui.numenology.note_screen.title", "Researcher's Notes");
+        builder.add("gui.numenology.note_screen.copy_title", "Copying Research");
+        builder.add("gui.numenology.note_screen.empty", "Nothing to write down");
+        builder.add("gui.numenology.note_screen.need_paper", "Paper required");
+        builder.add("gui.numenology.note_screen.no_ink", "Out of ink");
+        builder.add("gui.numenology.note_screen.close", "Close");
         builder.add("container.inventory", "Inventory");
 
         builder.add("key.numenology.open_duffel_bag", "Open Duffel Bag");
@@ -150,6 +200,11 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.NUMEN_CRUCIBLE, "Alchemical Crucible");
         builder.add(ModBlocks.DRYING_TABLE, "Drying Table");
         builder.add(ModBlocks.RESEARCH_TABLE, "Research Table");
+        builder.add(ModBlocks.NUMENOLOGISTS_WORKBENCH, "Artifactory");
+        builder.add(ModBlocks.MAGNETITE_SOIL, "Magnetite Soil");
+        builder.add(ModBlocks.MAGNETITE_ROCK, "Magnetite Rock");
+        builder.add(ModBlocks.GRAVITIN, "Gravitin");
+        builder.add(ModBlocks.COMPRESSED_ROCK, "Compressed Rock");
         builder.add(ModBlocks.NUMEN_SMELTERY, "Numen Smeltery");
         builder.add(ModBlocks.NUMEN_STEEL_BLOCK, "Numen Steel Block");
         builder.add(ModBlocks.NUMEN_GLASS, "Numen Glass");
@@ -234,7 +289,15 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         // ==========================================
         // ITEMS: MATERIALS, STEEL & METALLURGY
         // ==========================================
+        builder.add(ModItems.NUMEN_ACCUMULATOR, "Numen Accumulator");
         builder.add(ModItems.NUMEN_RESIN, "Numen Resin");
+        builder.add(ModItems.UMBRA_RESIN, "Umbra Resin");
+        builder.add(ModItems.LUMEN_RESIN, "Lumen Resin");
+        builder.add(ModItems.NUMEN_RESIN_SOLUTION, "Numen Resin Solution");
+        builder.add(ModItems.UMBRA_RESIN_SOLUTION, "Umbra Resin Solution");
+        builder.add(ModItems.LUMEN_RESIN_SOLUTION, "Lumen Resin Solution");
+        builder.add(ModItems.AURAMORESIN, "Auramoresin");
+        builder.add(ModItems.GRAVITIN_COMPOSITE, "Gravitin Composite");
         builder.add(ModItems.SLAG, "Slag");
         builder.add(ModItems.IMBUED_LEATHER, "Imbued Leather");
         builder.add(ModItems.NUMEN_FABRIC, "Numen Fabric");
@@ -248,6 +311,7 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MAGNETITE_CHUNK, "Magnetite Chunk");
         builder.add(ModItems.MAGNETITE_PLATE, "Magnetite Plate");
         builder.add(ModItems.MAGNETITE_SPHERE, "Magnetite Sphere");
+        builder.add(ModItems.GRAVITIN_PARTICLE, "Gravitin Particle");
         builder.add(ModItems.COPPER_PLATE, "Copper Plate");
         builder.add(ModItems.COPPER_TUBE, "Copper Tube");
         builder.add(ModItems.IRON_PLATE, "Iron Plate");
@@ -272,6 +336,7 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CLAY_JUG, "Clay Jug");
         builder.add(ModItems.GLASS_FLASK, "Glass Flask");
         builder.add(ModItems.GLASS_VIAL, "Glass Vial");
+        builder.add(ModItems.GLASS_BUEX, "Glass Buex");
 
         builder.add("item.numenology.apple_juice_jug", "Apple Juice Jug");
         builder.add("item.numenology.apple_mash_jug", "Apple Mash Jug");
@@ -316,6 +381,14 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         // ORE RESONATOR & EFFECTS
         // ==========================================
         builder.add("effect.numenology.concussion", "Concussion");
+        builder.add("effect.numenology.numbness", "Numbness");
+        // Short names: full "Magnetic Anomaly" does not fit the status effect tooltip.
+        builder.add("effect.numenology.magnetic_anomaly_i", "Magnetism I");
+        builder.add("effect.numenology.magnetic_anomaly_ii", "Magnetism II");
+        builder.add("effect.numenology.magnetic_anomaly_iii", "Magnetism III");
+        builder.add("effect.numenology.graviton_i", "Graviton I");
+        builder.add("effect.numenology.graviton_ii", "Graviton II");
+        builder.add("effect.numenology.graviton_iii", "Graviton III");
         builder.add("message.numenology.resonator.uncalibrated", "The resonator is not calibrated to an ore frequency!");
         builder.add("message.numenology.resonator.overload", "Acoustic overload! The reflected wave struck you!");
         builder.add("message.numenology.resonator.calibrated", "Frequency tuned to: %s");
@@ -335,6 +408,13 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.FOCUSING_GAUNTLET, "Focusing Gauntlet");
         builder.add("item.numenology.scriber_tools", "Scriber's Tools");
         builder.add("item.numenology.numen_codex", "Numen Codex");
+        builder.add("item.numenology.research_note", "Researcher's Note");
+        builder.add("item.numenology.research_note.named", "Note: %s");
+        builder.add("item.numenology.research_note.named_page", "Note: %s — %s");
+        builder.add("tooltip.numenology.research_note.draft", "Rough field entry");
+        builder.add("tooltip.numenology.research_note.copy", "Copy of a research");
+        builder.add("tooltip.numenology.research_note.page", "An addition to a research");
+        builder.add("tooltip.numenology.research_note.loot", "Found in ancient ruins");
         builder.add(ModItems.NUMEN_PICKAXE, "Numen Steel Pickaxe");
         builder.add(ModItems.NUMEN_SHOVEL, "Numen Steel Shovel");
         builder.add(ModItems.NUMEN_AXE, "Numen Steel Axe");
@@ -378,6 +458,19 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("item.numenology.garden_bag.full", "Contains: Turquoise Bush");
         builder.add("item.numenology.garden_bag.empty", "Empty");
         builder.add("item.numenology.duffel_bag", "Duffel Bag");
+
+        // ==========================================
+        // ASPECTS
+        // ==========================================
+        // Единица наполненности — плеро (Pl).
+        builder.add("aspect.numenology.numen", "Numen");
+        builder.add("aspect.numenology.umbra", "Umbra");
+        builder.add("aspect.numenology.lumen", "Lumen");
+        builder.add("aspect.numenology.potentia", "Kinesis");
+        builder.add("aspect.numenology.mecha", "Mecha");
+        builder.add("aspect.numenology.antiquus", "Relic");
+        builder.add("aspect.numenology.vita", "Vita");
+        builder.add("aspect.numenology.infungum", "Infungum");
 
         // ==========================================
         // CODEX: RESEARCH CIRCLES
@@ -496,6 +589,9 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.miraculous_cooking.page1", "Not all food merely fills the belly. Dishes imbued with Numen's power give that power to the body: they restore satiety, sharpen the eye, and close wounds. They can be made from various fruits, and each dish strengthens a traveller in its own way.");
         builder.add("research.numenology.miraculous_cooking.page2", "\"Turquoise Jam\" — a thick sweetness of turquoise berries. The light of the berries lingers in the blood: it sharpens sight in the dark and closes wounds.");
         builder.add("research.numenology.miraculous_cooking.page3", "\"Turquoise Jam Sandwich\" — four slices from one jar. The berries' light fades sooner, but it is a hearty meal on the road.");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.title", "Berry Jam");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.page1", "Sweet berries by the roadside stirred a forgotten memory: jam is not made from turquoise alone. Common berries, sugar and a jar yield a thick sweetness that keeps well on the road.");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.page2", "\"Berry Jam\" — a simple provision for a long journey. Sugar keeps the berries from spoiling, and the jar holds them until the right hour.");
 
         builder.add("research.numenology.intoxicating_aroma.title", "Intoxicating Aroma");
         builder.add("research.numenology.intoxicating_aroma.desc", "Natural barrel fermentation process.");

@@ -12,10 +12,27 @@ import net.minecraft.world.World;
 import numenology.entity.PoisonBottleEntity;
 import numenology.item.ModItems;
 
+import java.util.Locale;
+
 public class PoisonVialItem extends Item {
     public enum PoisonType {
-        NUMBNESS,       // Оцепенение: Slowness + Weakness
-        CLOUDED_GAZE    // Туманный взор: Blindness + Wither
+        NUMBNESS,       // Оцепенение: Numbness + Weakness
+        CLOUDED_GAZE;   // Туманный взор: Blindness + Wither
+
+        /** Стабильный строковый id — совпадает с ключами `poison.numenology.*`. */
+        public String getId() {
+            return this.name().toLowerCase(Locale.ROOT);
+        }
+    }
+
+    /** Обратное преобразование строкового id; при неизвестном значении — NUMBNESS. */
+    public static PoisonType byId(String id) {
+        for (PoisonType type : PoisonType.values()) {
+            if (type.getId().equals(id)) {
+                return type;
+            }
+        }
+        return PoisonType.NUMBNESS;
     }
 
     private final PoisonType type;

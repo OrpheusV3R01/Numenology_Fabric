@@ -37,6 +37,21 @@ public class S2CKnowledgeSyncPacket {
             buf.writeLong(entry.getValue());
         }
 
+        // COMPLETED PAGES
+        Set<String> completedPages = data.getCompletedPages();
+        buf.writeInt(completedPages.size());
+        for (String id : completedPages) {
+            buf.writeString(id);
+        }
+
+        // SUSPECTED PAGES
+        Map<String, Long> suspectedPages = data.getAllSuspectedPages();
+        buf.writeInt(suspectedPages.size());
+        for (var entry : suspectedPages.entrySet()) {
+            buf.writeString(entry.getKey());
+            buf.writeLong(entry.getValue());
+        }
+
         ServerPlayNetworking.send(player, ModPackets.SYNC_KNOWLEDGE, buf);
     }
 
@@ -63,6 +78,22 @@ public class S2CKnowledgeSyncPacket {
             suspected.put(id, time);
         }
 
+        int completedPagesSize = buf.readInt();
+        Set<String> completedPages = new java.util.HashSet<>();
+
+        for (int i = 0; i < completedPagesSize; i++) {
+            completedPages.add(buf.readString());
+        }
+
+        int suspectedPagesSize = buf.readInt();
+        Map<String, Long> suspectedPages = new java.util.HashMap<>();
+
+        for (int i = 0; i < suspectedPagesSize; i++) {
+            String id = buf.readString();
+            long time = buf.readLong();
+            suspectedPages.put(id, time);
+        }
+
         client.execute(() -> {
             if (client.player == null) return;
 
@@ -74,6 +105,15 @@ public class S2CKnowledgeSyncPacket {
 
             data.getAllSuspected().clear();
             data.getAllSuspected().putAll(suspected);
+
+            data.getCompletedPages().clear();
+            data.getCompletedPages().addAll(completedPages);
+
+            data.getAllSuspectedPages().clear();
+            data.getAllSuspectedPages().putAll(suspectedPages);
+
+            // Сигнал Кодексу: набор знаний изменился, страницы надо перечитать
+            KnowledgeManager.markClientSynced();
         });
     }
 }

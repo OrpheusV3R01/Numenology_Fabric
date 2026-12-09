@@ -15,6 +15,10 @@ public class PlayerKnowledge {
     private final Set<String> completed = new HashSet<>();
     private final Map<String, Long> cooldowns = new HashMap<>();
 
+    // Дополнительные страницы исследований: подозрение и изученность
+    private final Map<String, Long> suspectedPages = new HashMap<>();
+    private final Set<String> completedPages = new HashSet<>();
+
     // =========================
     // SUSPECTED
     // =========================
@@ -57,6 +61,38 @@ public class PlayerKnowledge {
     }
 
     // =========================
+    // RESEARCH PAGES
+    // =========================
+
+    public void addSuspectedPage(String id, long expireTime) {
+        suspectedPages.put(id, expireTime);
+    }
+
+    public boolean hasSuspectedPage(String id) {
+        return suspectedPages.containsKey(id);
+    }
+
+    public void removeSuspectedPage(String id) {
+        suspectedPages.remove(id);
+    }
+
+    public Map<String, Long> getAllSuspectedPages() {
+        return suspectedPages;
+    }
+
+    public void addCompletedPage(String id) {
+        completedPages.add(id);
+    }
+
+    public boolean hasCompletedPage(String id) {
+        return completedPages.contains(id);
+    }
+
+    public Set<String> getCompletedPages() {
+        return completedPages;
+    }
+
+    // =========================
     // REQUIREMENTS
     // =========================
 
@@ -86,6 +122,10 @@ public class PlayerKnowledge {
         return cooldowns.containsKey(id) && cooldowns.get(id) > currentTime;
     }
 
+    public void clearCooldowns() {
+        cooldowns.clear();
+    }
+
     public NbtCompound toNbt() {
         NbtCompound nbt = new NbtCompound();
 
@@ -104,9 +144,21 @@ public class PlayerKnowledge {
             completedList.add(NbtString.of(id));
         }
 
+        NbtCompound suspectedPagesTag = new NbtCompound();
+        for (var entry : suspectedPages.entrySet()) {
+            suspectedPagesTag.putLong(entry.getKey(), entry.getValue());
+        }
+
+        NbtList completedPagesList = new NbtList();
+        for (String id : completedPages) {
+            completedPagesList.add(NbtString.of(id));
+        }
+
         nbt.put("Suspected", suspectedTag);
         nbt.put("Cooldowns", cooldownTag);
         nbt.put("Completed", completedList);
+        nbt.put("SuspectedPages", suspectedPagesTag);
+        nbt.put("CompletedPages", completedPagesList);
 
         return nbt;
     }
@@ -132,6 +184,20 @@ public class PlayerKnowledge {
             NbtList list = nbt.getList("Completed", 8); // 8 = string
             for (int i = 0; i < list.size(); i++) {
                 data.completed.add(list.getString(i));
+            }
+        }
+
+        if (nbt.contains("SuspectedPages")) {
+            NbtCompound suspectedPagesTag = nbt.getCompound("SuspectedPages");
+            for (String key : suspectedPagesTag.getKeys()) {
+                data.suspectedPages.put(key, suspectedPagesTag.getLong(key));
+            }
+        }
+
+        if (nbt.contains("CompletedPages")) {
+            NbtList list = nbt.getList("CompletedPages", 8); // 8 = string
+            for (int i = 0; i < list.size(); i++) {
+                data.completedPages.add(list.getString(i));
             }
         }
 

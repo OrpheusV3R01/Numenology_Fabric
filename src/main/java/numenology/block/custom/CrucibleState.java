@@ -6,7 +6,9 @@ public enum CrucibleState implements StringIdentifiable {
 
     EMPTY("empty"),
     WATER("water"),
-    NUMEN("numen");
+    NUMEN("numen"),
+    UMBRA("umbra"),
+    LUMEN("lumen");
 
     private final String name;
 

@@ -144,6 +144,7 @@ public class MagneticMixerBlockEntity extends BlockEntity implements GeoBlockEnt
         Inventories.writeNbt(nbt, this.inventory);
         nbt.putBoolean("IsActive", this.isActive);
         nbt.putInt("Progress", this.progress);
+        nbt.putInt("MaxProgress", this.maxProgress);
     }
 
 
@@ -154,6 +155,9 @@ public class MagneticMixerBlockEntity extends BlockEntity implements GeoBlockEnt
         Inventories.readNbt(nbt, this.inventory);
         this.isActive = nbt.getBoolean("IsActive");
         this.progress = nbt.getInt("Progress");
+        // Без этого незавершённый крафт после перезагрузки чанка
+        // досчитывался за дефолтные 100 тиков вместо recipe.time.
+        this.maxProgress = nbt.contains("MaxProgress") ? Math.max(1, nbt.getInt("MaxProgress")) : 100;
     }
 
     // --- ИНВЕНТАРЬ ---

@@ -1,13 +1,16 @@
-// 1.20.1	2026-10-22T07:17:16.7375077	Numenology/Tags for minecraft:block
-560989aec7c77b31fa0c0ad10fa0fcddc1a58f78 data\minecraft\tags\blocks\mineable\pickaxe.json
+// 1.20.1	2026-12-02T05:35:12.2425505	Numenology/Tags for minecraft:block
+ad3da4d7f558b70e659f4d8bd06b0946b92af56e data\minecraft\tags\blocks\mineable\pickaxe.json
 d230be7b4ece33c863577ebe2a458e4f2a6fc0ae data\c\tags\blocks\ores.json
+f70f161925014646e5aefd2d6c28adf161ede395 data\minecraft\tags\blocks\mineable\shovel.json
 b0500b94903e6d9fb2fa657bebf415c5e65a5de7 data\minecraft\tags\blocks\walls.json
 47795f9bcc757979e8f01f26b9557b2143c05b75 data\minecraft\tags\blocks\needs_iron_tool.json
+ed7427e06d794eb1e9afb8010d346f47a6b296aa data\minecraft\tags\blocks\needs_stone_tool.json
 7263e501604fc56f6f1eb3d21f52a0a7d83fb857 data\minecraft\tags\blocks\planks.json
-c302b0a2b1e54eb04216bc5f98c76cd973d83480 data\minecraft\tags\blocks\mineable\axe.json
+ff683b15c43ecaea475c165c8a2805185609b47c data\minecraft\tags\blocks\mineable\axe.json
 1a9eb1eba24d5c62acaff97d8a6e8bed08b38741 data\minecraft\tags\blocks\mineable\hoe.json
 c0987ead9d76bbe42aac055ba6334f04dd5d5858 data\minecraft\tags\blocks\beds.json
 87cda4442cebd4b355260ef9662fb41f011b8a88 data\minecraft\tags\blocks\logs_that_burn.json
 1a9eb1eba24d5c62acaff97d8a6e8bed08b38741 data\minecraft\tags\blocks\leaves.json
+9c9fcb9f98db071bc5555a3633d2772cbe6f3391 data\numenology\tags\blocks\magnetic_blocks.json
 a9ff092e15cb62b7f27216c07c2f32aab83a943b data\minecraft\tags\blocks\fence_gates.json
 17a4b79840f2d3fa0a9ed973d80c6edec15b0b81 data\minecraft\tags\blocks\fences.json

@@ -11,6 +11,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import numenology.block.ModBlockEntities;
+import numenology.block.custom.CrucibleResin;
 import numenology.block.custom.NumenCrucibleBlock;
 import numenology.block.custom.CrucibleState;
 import numenology.energy.NumenChunkData;
@@ -22,6 +23,9 @@ import numenology.item.ModItems;
 public class NumenCrucibleBlockEntity extends BlockEntity {
 
     private int resinCount = 0;
+
+    // Тип смолы, загруженной в текущую партию. Смешивать нельзя.
+    private CrucibleResin resinKind = null;
 
     private int boilingTime = 0;
     private boolean isBoiling = false;
@@ -43,8 +47,28 @@ public class NumenCrucibleBlockEntity extends BlockEntity {
         super(ModBlockEntities.NUMEN_CRUCIBLE, pos, state);
     }
 
-    public void addResin() {
+    /**
+     * Добавляет одну твёрдую смолу в воду.
+     *
+     * @return false, если в партии уже смола другого типа — смешивать запрещено.
+     */
+    public boolean addResin(CrucibleResin kind) {
+        if (kind == null) return false;
+        if (resinCount > 0 && resinKind != kind) return false;
+
+        resinKind = kind;
         resinCount++;
+        markDirty();
+        return true;
+    }
+
+    public CrucibleResin getResinKind() {
+        return resinKind;
+    }
+
+    // Раствор, слитый обратно из бюкса, уже готов — счётчик смолы не трогаем.
+    public void setResinKind(CrucibleResin kind) {
+        this.resinKind = kind;
         markDirty();
     }
 
@@ -54,6 +78,7 @@ public class NumenCrucibleBlockEntity extends BlockEntity {
 
     public void reset() {
         resinCount = 0;
+        resinKind = null;
         boilingTime = 0;
         isBoiling = false;
         progress = 0;
@@ -100,8 +125,14 @@ public class NumenCrucibleBlockEntity extends BlockEntity {
             be.boilingTime++;
 
             if (be.boilingTime >= MAX_BOILING_TIME) {
+                // Тип раствора определяется смолой, которая была загружена.
+                // Старые сохранения без типа продолжают варить нуменовый раствор.
+                CrucibleState resultState = be.resinKind != null
+                        ? be.resinKind.getState()
+                        : CrucibleState.NUMEN;
+
                 world.setBlockState(pos,
-                        state.with(NumenCrucibleBlock.STATE, CrucibleState.NUMEN));
+                        state.with(NumenCrucibleBlock.STATE, resultState));
 
                 // 🔊 ЗВУК ПЕРЕХОДА В NUMEN
                 world.playSound(null, pos,
@@ -235,6 +266,9 @@ public class NumenCrucibleBlockEntity extends BlockEntity {
         super.writeNbt(nbt);
 
         nbt.putInt("ResinCount", resinCount);
+        if (resinKind != null) {
+            nbt.putString("ResinKind", resinKind.getName());
+        }
         nbt.putInt("BoilingTime", boilingTime);
         nbt.putBoolean("IsBoiling", isBoiling);
         nbt.putInt("Progress", progress);
@@ -250,6 +284,9 @@ public class NumenCrucibleBlockEntity extends BlockEntity {
         super.readNbt(nbt);
 
         resinCount = nbt.getInt("ResinCount");
+        resinKind = nbt.contains("ResinKind")
+                ? CrucibleResin.byName(nbt.getString("ResinKind"))
+                : null;
         boilingTime = nbt.getInt("BoilingTime");
         isBoiling = nbt.getBoolean("IsBoiling");
         progress = nbt.getInt("Progress");

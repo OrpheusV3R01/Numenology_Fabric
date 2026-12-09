@@ -16,6 +16,9 @@ import java.util.Set;
 
 import numenology.research.KnowledgeManager;
 import numenology.research.KnowledgeRegistry;
+import numenology.research.PlayerKnowledge;
+import numenology.research.ResearchPageEntry;
+import numenology.research.ResearchPageRegistry;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -36,6 +39,7 @@ public class CodexPanel {
 
     private List<BookPage> cachedPages = new ArrayList<>();
     private String cachedResearch = null;
+    private long cachedRevision = -1;
 
     private static final Identifier PAGE_BUTTONS =
             new Identifier("numenology", "textures/gui/page_buttons.png");
@@ -81,6 +85,7 @@ public class CodexPanel {
 
     private final List<String> suspectedList = new ArrayList<>();
     private final List<String> completedList = new ArrayList<>();
+    private final Set<String> suspectedPageResearch = new HashSet<>();
 
     private final List<Node> nodeLayout = List.of(
             // ==========================================
@@ -256,6 +261,7 @@ public class CodexPanel {
     public void update() {
         suspectedList.clear();
         completedList.clear();
+        suspectedPageResearch.clear();
 
         var client = MinecraftClient.getInstance();
         if (client.player == null) return;
@@ -264,6 +270,14 @@ public class CodexPanel {
 
         suspectedList.addAll(data.getAllSuspected().keySet());
         completedList.addAll(data.getCompleted());
+
+        // Отмечаем исследования, у которых есть подозреваемая доп. страница
+        for (String pageId : data.getAllSuspectedPages().keySet()) {
+            ResearchPageEntry entry = ResearchPageRegistry.get(pageId);
+            if (entry != null) {
+                suspectedPageResearch.add(entry.researchId);
+            }
+        }
     }
 
     public void render(DrawContext ctx, int mouseX, int mouseY) {
@@ -393,10 +407,24 @@ public class CodexPanel {
         if (selectedResearch == null) return;
         TextRenderer tr = MinecraftClient.getInstance().textRenderer;
 
-        if (!selectedResearch.equals(cachedResearch)) {
+        boolean researchChanged = !selectedResearch.equals(cachedResearch);
+        long revision = KnowledgeManager.getClientRevision();
+
+        // Перечитываем страницы не только при смене исследования,
+        // но и когда набор знаний изменился (вставили записку-страницу).
+        if (researchChanged || revision != cachedRevision) {
+            if (researchChanged) {
+                pageIndex = 0;
+            }
+
             cachedResearch = selectedResearch;
+            cachedRevision = revision;
             cachedPages = loadResearchPages(selectedResearch);
-            pageIndex = 0;
+
+            // Страниц могло стать меньше — не оставляем пустой разворот
+            int maxStart = Math.max(0, cachedPages.size() - 1);
+            if (pageIndex > maxStart) pageIndex = maxStart;
+            if (pageIndex % 2 != 0) pageIndex--;
         }
 
         int leftX = drawX + 40;
@@ -468,6 +496,12 @@ public class CodexPanel {
             }
 
             case LOCKED -> {}
+        }
+
+        // 3. Золотая отметка: у исследования есть подозреваемая доп. страница
+        if (suspectedPageResearch.contains(id)) {
+            ctx.fill(nodeX + 13, nodeY - 4, nodeX + 19, nodeY + 2, 0xFF3A2A00);
+            ctx.fill(nodeX + 14, nodeY - 3, nodeX + 18, nodeY + 1, 0xFFFFC640);
         }
     }
 
@@ -591,60 +625,75 @@ public class CodexPanel {
         List<BookPage> pages = new ArrayList<>();
         if (researchId == null) return pages;
 
+        // Базовые страницы исследования
         String pathId = researchId.contains(":") ? researchId.split(":")[1] : researchId;
-        Identifier jsonPath = new Identifier("numenology", "research/" + pathId + ".json");
+        pages.addAll(loadPageResource(new Identifier("numenology", "research/" + pathId + ".json")));
+
+        // Изученные дополнительные страницы — в порядке регистрации
         MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player != null) {
+            PlayerKnowledge data = KnowledgeManager.getUnsafeClient(client.player.getUuid());
 
-        try {
-            Optional<Resource> resourceOpt = client.getResourceManager().getResource(jsonPath);
-            if (resourceOpt.isPresent()) {
-                try (InputStreamReader reader = new InputStreamReader(resourceOpt.get().getInputStream(), StandardCharsets.UTF_8)) {
-                    JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
-                    if (jsonObject.has("pages")) {
-                        JsonArray pagesArray = jsonObject.getAsJsonArray("pages");
-                        for (JsonElement element : pagesArray) {
-                            JsonObject pageObj = element.getAsJsonObject();
-                            String type = pageObj.get("type").getAsString();
-                            if ("text".equals(type)) {
-                                String textKey = pageObj.get("text").getAsString();
-                                pages.add(new TextPage(textKey));
-                            }
-                            else if ("crafting".equals(type)) {
-                                String recipeId = pageObj.get("recipe").getAsString();
-                                String textKey = pageObj.has("text") ? pageObj.get("text").getAsString() : "";
-
-                                int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
-                                int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
-
-                                pages.add(new CraftingPage(recipeId, xOffset, yOffset, textKey));
-                            }
-                            else if ("image".equals(type)) {
-                                String textKey = pageObj.has("text") ? pageObj.get("text").getAsString() : "";
-                                String imagePath = pageObj.get("image").getAsString();
-
-                                int imgWidth = pageObj.has("width") ? pageObj.get("width").getAsInt() : 128;
-                                int imgHeight = pageObj.has("height") ? pageObj.get("height").getAsInt() : 128;
-
-                                int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
-                                int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
-
-                                float scale = pageObj.has("scale") ? pageObj.get("scale").getAsFloat() : 1.0f;
-
-                                pages.add(new ImagePage(textKey, imagePath, imgWidth, imgHeight, xOffset, yOffset, scale));
-                            }
-                        }
-                    }
+            for (ResearchPageEntry page : ResearchPageRegistry.getForResearch(researchId)) {
+                if (data.hasCompletedPage(page.id)) {
+                    pages.addAll(loadPageResource(page.content));
                 }
-            } else {
-                pages.add(new TextPage(KnowledgeRegistry.getDescKey(researchId)));
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-            pages.add(new TextPage("Ошибка чтения JSON: " + researchId));
         }
 
         if (pages.isEmpty()) {
             pages.add(new TextPage(KnowledgeRegistry.getDescKey(researchId)));
+        }
+
+        return pages;
+    }
+
+    private List<BookPage> loadPageResource(Identifier jsonPath) {
+        List<BookPage> pages = new ArrayList<>();
+        MinecraftClient client = MinecraftClient.getInstance();
+
+        try {
+            Optional<Resource> resourceOpt = client.getResourceManager().getResource(jsonPath);
+            if (resourceOpt.isEmpty()) return pages;
+
+            try (InputStreamReader reader = new InputStreamReader(resourceOpt.get().getInputStream(), StandardCharsets.UTF_8)) {
+                JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
+                if (!jsonObject.has("pages")) return pages;
+
+                JsonArray pagesArray = jsonObject.getAsJsonArray("pages");
+                for (JsonElement element : pagesArray) {
+                    JsonObject pageObj = element.getAsJsonObject();
+                    String type = pageObj.get("type").getAsString();
+
+                    if ("text".equals(type)) {
+                        String textKey = pageObj.get("text").getAsString();
+                        pages.add(new TextPage(textKey));
+                    } else if ("crafting".equals(type)) {
+                        String recipeId = pageObj.get("recipe").getAsString();
+                        String textKey = pageObj.has("text") ? pageObj.get("text").getAsString() : "";
+
+                        int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
+                        int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
+
+                        pages.add(new CraftingPage(recipeId, xOffset, yOffset, textKey));
+                    } else if ("image".equals(type)) {
+                        String textKey = pageObj.has("text") ? pageObj.get("text").getAsString() : "";
+                        String imagePath = pageObj.get("image").getAsString();
+
+                        int imgWidth = pageObj.has("width") ? pageObj.get("width").getAsInt() : 128;
+                        int imgHeight = pageObj.has("height") ? pageObj.get("height").getAsInt() : 128;
+
+                        int xOffset = pageObj.has("x_offset") ? pageObj.get("x_offset").getAsInt() : 0;
+                        int yOffset = pageObj.has("y_offset") ? pageObj.get("y_offset").getAsInt() : 0;
+
+                        float scale = pageObj.has("scale") ? pageObj.get("scale").getAsFloat() : 1.0f;
+
+                        pages.add(new ImagePage(textKey, imagePath, imgWidth, imgHeight, xOffset, yOffset, scale));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
         return pages;

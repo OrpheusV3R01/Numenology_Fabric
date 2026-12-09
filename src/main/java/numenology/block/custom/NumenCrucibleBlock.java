@@ -78,6 +78,30 @@ public class NumenCrucibleBlock extends BlockWithEntity {
                         0, 0.02, 0);
             }
         }
+
+        // Тёмный раствор умбры тянет вниз — редкие искры пламени душ.
+        if (state.get(STATE) == CrucibleState.UMBRA) {
+
+            if (random.nextFloat() < 0.3f) {
+                world.addParticle(ParticleTypes.SOUL_FIRE_FLAME,
+                        x + (random.nextDouble() - 0.5) * 0.3,
+                        y,
+                        z + (random.nextDouble() - 0.5) * 0.3,
+                        0, 0.01, 0);
+            }
+        }
+
+        // Раствор люмена отдаёт свет — тёплые искры.
+        if (state.get(STATE) == CrucibleState.LUMEN) {
+
+            if (random.nextFloat() < 0.4f) {
+                world.addParticle(ParticleTypes.END_ROD,
+                        x + (random.nextDouble() - 0.5) * 0.3,
+                        y,
+                        z + (random.nextDouble() - 0.5) * 0.3,
+                        0, 0.03, 0);
+            }
+        }
     }
 
     @Override
@@ -139,8 +163,64 @@ public class NumenCrucibleBlock extends BlockWithEntity {
             return ActionResult.SUCCESS;
         }
 
-        // WATER → смола
-        if (current == CrucibleState.WATER && stack.isOf(ModItems.NUMEN_RESIN)) {
+        // БЮКС С РАСТВОРОМ → обратно в пустой тигель
+        // Держим эту ветку выше трансмутации: иначе раствор без рецепта
+        // превратился бы в шлак и пропал.
+        CrucibleResin pouringKind = CrucibleResin.fromSolutionItem(stack);
+
+        if (pouringKind != null) {
+
+            if (!world.isClient) {
+
+                BlockEntity be = world.getBlockEntity(pos);
+
+                if (current != CrucibleState.EMPTY
+                        || (be instanceof NumenCrucibleBlockEntity crucible && crucible.hasInput())) {
+
+                    if (player instanceof net.minecraft.server.network.ServerPlayerEntity serverPlayer) {
+                        serverPlayer.sendMessage(
+                                net.minecraft.text.Text.translatable(
+                                        "message.numenology.crucible.busy"),
+                                true);
+                    }
+
+                    return ActionResult.SUCCESS;
+                }
+
+                if (be instanceof NumenCrucibleBlockEntity crucible) {
+
+                    if (!player.getAbilities().creativeMode) {
+
+                        ItemStack emptyBuex = new ItemStack(ModItems.GLASS_BUEX);
+
+                        if (stack.getCount() == 1) {
+                            player.setStackInHand(hand, emptyBuex);
+                        } else {
+                            stack.decrement(1);
+                            if (!player.getInventory().insertStack(emptyBuex)) {
+                                player.dropItem(emptyBuex, false);
+                            }
+                        }
+                    }
+
+                    crucible.reset();
+                    crucible.setResinKind(pouringKind);
+                    world.setBlockState(pos, state.with(STATE, pouringKind.getState()));
+
+                    world.playSound(null, pos, SoundEvents.ITEM_BUCKET_EMPTY,
+                            SoundCategory.BLOCKS, 1.0f, 1.0f);
+                }
+            }
+
+            return ActionResult.SUCCESS;
+        }
+
+        // WATER → смола (нумен, умбра или люмен)
+        CrucibleResin resinKind = current == CrucibleState.WATER
+                ? CrucibleResin.fromItem(stack)
+                : null;
+
+        if (resinKind != null) {
 
             if (!world.isClient) {
 
@@ -150,7 +230,21 @@ public class NumenCrucibleBlock extends BlockWithEntity {
 
                 if (be instanceof NumenCrucibleBlockEntity crucible) {
 
-                    crucible.addResin();
+                    // Пока идёт кипение, тигель уже полон: лишнюю смолу не списываем.
+                    if (crucible.isBoiling() || crucible.isFull()) {
+                        return ActionResult.SUCCESS;
+                    }
+
+                    // В одной партии не должно быть смеси разных смол.
+                    if (!crucible.addResin(resinKind)) {
+                        if (player instanceof net.minecraft.server.network.ServerPlayerEntity serverPlayer) {
+                            serverPlayer.sendMessage(
+                                    net.minecraft.text.Text.translatable(
+                                            "message.numenology.crucible.mixed_resin"),
+                                    true);
+                        }
+                        return ActionResult.SUCCESS;
+                    }
 
                     if (!player.getAbilities().creativeMode) {
                         stack.decrement(1);
@@ -159,6 +253,43 @@ public class NumenCrucibleBlock extends BlockWithEntity {
                     if (crucible.isFull() && !crucible.isBoiling()) {
                         crucible.startBoiling();
                     }
+                }
+            }
+
+            return ActionResult.SUCCESS;
+        }
+
+        // РАСТВОР → стеклянный бюкс
+        CrucibleResin bottlingKind = CrucibleResin.fromState(current);
+
+        if (bottlingKind != null && stack.isOf(ModItems.GLASS_BUEX)) {
+
+            if (!world.isClient) {
+
+                BlockEntity be = world.getBlockEntity(pos);
+
+                // Пока в тигле лежит предмет для трансмутации, раствор не отливаем:
+                // иначе предмет пропал бы вместе с жидкостью.
+                if (be instanceof NumenCrucibleBlockEntity crucible && !crucible.hasInput()) {
+
+                    ItemStack solution = new ItemStack(bottlingKind.getSolutionItem());
+
+                    if (!player.getAbilities().creativeMode) {
+                        stack.decrement(1);
+                    }
+
+                    if (stack.isEmpty()) {
+                        player.setStackInHand(hand, solution);
+                    } else if (!player.getInventory().insertStack(solution)) {
+                        player.dropItem(solution, false);
+                    }
+
+                    world.setBlockState(pos,
+                            state.with(STATE, CrucibleState.EMPTY));
+                    crucible.reset();
+
+                    world.playSound(null, pos, SoundEvents.ITEM_BOTTLE_FILL,
+                            SoundCategory.BLOCKS, 1.0f, 1.0f);
                 }
             }
 

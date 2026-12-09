@@ -13,6 +13,29 @@ public class KnowledgeManager {
     private static final Map<UUID, PlayerKnowledge> CLIENT_CACHE = new HashMap<>();
     private static final Map<UUID, PlayerKnowledge> SERVER_CACHE = new HashMap<>();
 
+    // Отдельный лимит для подозрений доп. страниц: иначе три старых
+    // подозрения исследований навсегда блокируют появление новых страниц.
+    public static final int MAX_PAGE_SUSPICIONS = 3;
+
+    // Растёт при каждой синхронизации знаний с клиентом.
+    // Клиентский Кодекс сравнивает ревизию, чтобы перечитать страницы исследования.
+    private static long clientRevision = 0;
+
+    public static long getClientRevision() {
+        return clientRevision;
+    }
+
+    public static void markClientSynced() {
+        clientRevision++;
+    }
+
+    public enum NoteInsertResult {
+        INSERTED,
+        ALREADY_KNOWN,
+        MISSING_PARENT,
+        INVALID
+    }
+
     public static PlayerKnowledge get(ServerPlayerEntity player) {
         return SERVER_CACHE.computeIfAbsent(
                 player.getUuid(),
@@ -40,6 +63,91 @@ public class KnowledgeManager {
 
         // Заменили хардкод на ключ
         player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.suspected"), true);
+    }
+
+    /**
+     * Помечает дополнительную страницу исследования подозреваемой.
+     * Вызывается из {@link ResearchPageRegistry#evaluateTriggers}.
+     */
+    public static void triggerPage(ServerPlayerEntity player, String pageId, long currentTime, long duration) {
+        ResearchPageEntry entry = ResearchPageRegistry.get(pageId);
+        if (entry == null) return;
+
+        PlayerKnowledge data = get(player);
+
+        if (data.hasCompletedPage(pageId)) return;
+        if (data.hasSuspectedPage(pageId)) return;
+        if (data.isOnCooldown(pageId, currentTime)) return;
+        if (!data.hasCompleted(entry.researchId)) return;
+        if (data.getAllSuspectedPages().size() >= MAX_PAGE_SUSPICIONS) return;
+
+        data.addSuspectedPage(pageId, currentTime + duration);
+
+        if (player.networkHandler != null) {
+            syncToClient(player);
+        }
+
+        player.sendMessage(
+                net.minecraft.text.Text.translatable("message.numenology.research.page_suspected"),
+                true
+        );
+    }
+
+    /**
+     * Вставляет знание из записки в Кодекс.
+     *
+     * <p>Базовая записка добавляет исследование в обход требований.
+     * Записка-страница требует, чтобы родительское исследование уже было изучено.</p>
+     */
+    public static NoteInsertResult insertFromNote(ServerPlayerEntity player, String researchId, String pageId) {
+        PlayerKnowledge data = get(player);
+
+        // Базовая записка
+        if (pageId == null || pageId.isEmpty()) {
+            if (KnowledgeRegistry.get(researchId) == null) {
+                return NoteInsertResult.INVALID;
+            }
+
+            if (data.hasCompleted(researchId)) {
+                return NoteInsertResult.ALREADY_KNOWN;
+            }
+
+            data.removeSuspected(researchId);
+            data.addCompleted(researchId);
+            syncToClient(player);
+
+            player.sendMessage(
+                    net.minecraft.text.Text.translatable("message.numenology.research.note_learned"),
+                    true
+            );
+            handleReward(player, researchId);
+            return NoteInsertResult.INSERTED;
+        }
+
+        // Записка-страница
+        ResearchPageEntry entry = ResearchPageRegistry.get(pageId);
+
+        if (entry == null || !entry.researchId.equals(researchId)) {
+            return NoteInsertResult.INVALID;
+        }
+
+        if (!data.hasCompleted(entry.researchId)) {
+            return NoteInsertResult.MISSING_PARENT;
+        }
+
+        if (data.hasCompletedPage(pageId)) {
+            return NoteInsertResult.ALREADY_KNOWN;
+        }
+
+        data.removeSuspectedPage(pageId);
+        data.addCompletedPage(pageId);
+        syncToClient(player);
+
+        player.sendMessage(
+                net.minecraft.text.Text.translatable("message.numenology.research.note_page_learned"),
+                true
+        );
+        return NoteInsertResult.INSERTED;
     }
 
     public static boolean complete(ServerPlayerEntity player, String id) {
@@ -106,6 +214,8 @@ public class KnowledgeManager {
 
     public static void tick(ServerPlayerEntity player, long currentTime) {
         PlayerKnowledge data = get(player);
+        boolean changed = false;
+
         for (var entry : data.getAllSuspected().entrySet().toArray(new Map.Entry[0])) {
             String id = (String) entry.getKey();
             long expireTime = (long) entry.getValue();
@@ -116,8 +226,27 @@ public class KnowledgeManager {
 
                 // Заменили хардкод на ключ
                 player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.forgotten"), true);
-                syncToClient(player);
+                changed = true;
             }
+        }
+
+        // Просроченные подозрения доп. страниц
+        for (var entry : data.getAllSuspectedPages().entrySet().toArray(new Map.Entry[0])) {
+            String id = (String) entry.getKey();
+            long expireTime = (long) entry.getValue();
+
+            if (currentTime >= expireTime) {
+                data.removeSuspectedPage(id);
+                data.setCooldown(id, currentTime + 24000);
+
+                player.sendMessage(net.minecraft.text.Text.translatable("message.numenology.research.forgotten"), true);
+                changed = true;
+            }
+        }
+
+        // Одна синхронизация на тик вместо синхронизации на каждое снятие
+        if (changed) {
+            syncToClient(player);
         }
     }
 }

@@ -11,6 +11,7 @@ import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.function.SetCountLootFunction;
 import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
 import net.minecraft.loot.provider.number.UniformLootNumberProvider;
+import net.minecraft.item.Items;
 import net.minecraft.predicate.StatePredicate;
 import numenology.block.ModBlocks;
 import numenology.block.custom.NumenResinLogBlock;
@@ -96,5 +97,38 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.UMBRA_DOOR, doorDrops(ModBlocks.UMBRA_DOOR));
 
         addDrop(ModBlocks.RESEARCH_TABLE);
+        addDrop(ModBlocks.NUMENOLOGISTS_WORKBENCH);
+
+        // =========================
+        // МАГНИТНАЯ АНОМАЛИЯ
+        // =========================
+        addDrop(ModBlocks.MAGNETITE_SOIL);
+        addDrop(ModBlocks.MAGNETITE_ROCK);
+
+        // =========================
+        // ГРАВИТОННАЯ АНОМАЛИЯ
+        // =========================
+        // 🌀 Гравитин сам не выпадает: с шансом 35% сыплется 1–3 частицы.
+        // Это единственный источник материала, поэтому чанк стоит истощать.
+        addDrop(ModBlocks.GRAVITIN, block -> LootTable.builder()
+                .pool(this.addSurvivesExplosionCondition(block, LootPool.builder()
+                        .rolls(ConstantLootNumberProvider.create(1.0F))
+                        .with(ItemEntry.builder(ModItems.GRAVITIN_PARTICLE))
+                        .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 3.0F)))
+                        .conditionally(RandomChanceLootCondition.builder(0.35F)))));
+
+        // 🌀 Спрессованная порода: 75% камня, 25% руды.
+        // Веса: камень 300 + руды 100 = 400.
+        addDrop(ModBlocks.COMPRESSED_ROCK, block -> LootTable.builder()
+                .pool(this.addSurvivesExplosionCondition(block, LootPool.builder()
+                        .rolls(ConstantLootNumberProvider.create(1.0F))
+                        .with(ItemEntry.builder(Items.STONE).weight(300))
+                        .with(ItemEntry.builder(Items.COAL).weight(20))
+                        .with(ItemEntry.builder(Items.RAW_COPPER).weight(25))
+                        .with(ItemEntry.builder(Items.RAW_IRON).weight(30))
+                        .with(ItemEntry.builder(Items.RAW_GOLD).weight(15))
+                        .with(ItemEntry.builder(Items.REDSTONE).weight(7))
+                        .with(ItemEntry.builder(Items.LAPIS_LAZULI).weight(3))
+                        .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 4.0F))))));
     }
 }

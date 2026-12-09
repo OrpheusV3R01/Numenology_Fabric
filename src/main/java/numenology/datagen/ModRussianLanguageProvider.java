@@ -21,16 +21,46 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.research.completed", "Знание закреплено.");
         builder.add("message.numenology.research.forgotten", "Кажется, я забыл что-то важное...");
         builder.add("message.numenology.research.tools_empty", "Чернила в инструментах писаря закончились.");
+        builder.add("message.numenology.research.note_created", "Записка готова.");
+        builder.add("message.numenology.research.note_copied", "Копия исследования готова.");
+        builder.add("message.numenology.research.note_no_paper", "Для записи нужна бумага.");
+        builder.add("message.numenology.research.note_need_codex", "Без Нумен Кодекса записку некуда вписать.");
+        builder.add("message.numenology.research.note_invalid", "Записка повреждена — ничего не разобрать.");
+        builder.add("message.numenology.research.note_missing_base", "Кажется, чего-то не хватает...");
+        builder.add("message.numenology.research.note_already_known", "Это знание уже вписано в Кодекс.");
+        builder.add("message.numenology.research.note_learned", "Знание из записки вписано в Кодекс.");
+        builder.add("message.numenology.research.note_page_learned", "В Кодексе появилась новая страница.");
+        builder.add("message.numenology.research.page_suspected", "В записях мелькнуло что-то новое...");
         builder.add("message.numenology.research.debug_header", "=== Исследования (отладка) ===");
         builder.add("container.numenology.research_table", "Стол исследований");
+        builder.add("container.numenology.numenologists_workbench", "Артефакторий");
 
         builder.add("message.numenology.reward.hematite_processing", "Теперь я понимаю, как работать с гематитом...");
         builder.add("message.numenology.reward.crucible_basics", "Теперь я могу создать тигель...");
         builder.add("message.numenology.reward.numen_transmutation_tier1", "Я начинаю понимать трансмутацию...");
         builder.add("message.numenology.reward.defensive_equipment", "Теперь я знаю, как собрать защитную экипировку...");
+        builder.add("message.numenology.reward.natural_science", "Пора записывать наблюдения...");
+        builder.add("message.numenology.reward.mechanical_pressing", "Теперь я могу собрать механический пресс...");
+        builder.add("message.numenology.reward.first_contact_numen", "Нумен существует — и он отзывается...");
+        builder.add("message.numenology.reward.magic_flora", "Деревья этого края пропитаны Нуменом...");
+        builder.add("message.numenology.reward.heated_forge", "Теперь я знаю, как сложить плавильню...");
+        builder.add("message.numenology.reward.molten_steel", "Жидкий металл слушается Нумена...");
+        builder.add("message.numenology.reward.research_tools", "Теперь я могу собрать инструменты исследователя...");
+        builder.add("message.numenology.reward.miraculous_cooking", "Кулинария — тоже алхимия...");
+        builder.add("message.numenology.reward.intoxicating_aroma", "Брожение открывает новые грани...");
+        builder.add("message.numenology.reward.fractional_distillation", "Теперь я умею разделять смеси на фракции...");
+        builder.add("message.numenology.reward.magnetic_synthesis", "Магнитное поле сводит реагенты вместе...");
+        builder.add("message.numenology.reward.lethal_drinks", "Теперь я умею готовить не только лекарства...");
 
         builder.add("command.numenology.research.completed", "Выполненные исследования: ");
         builder.add("command.numenology.research.suspected", "Подозрительные исследования: ");
+        builder.add("command.numenology.research.pages_completed", "Изученные страницы: ");
+        builder.add("command.numenology.research.pages_suspected", "Подозреваемые страницы: ");
+        builder.add("command.numenology.research.granted", "Выдано: %s");
+        builder.add("command.numenology.research.granted_page", "Выдана страница: %s");
+        builder.add("command.numenology.research.granted_all", "Выдано исследований: %s");
+        builder.add("command.numenology.research.unknown", "Неизвестный id: %s");
+        builder.add("command.numenology.research.reset", "Прогресс исследований сброшен.");
 
         // ==========================================
         // ВКЛАДКИ ТВОРЧЕСКОГО РЕЖИМА
@@ -59,6 +89,9 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("message.numenology.drain_tap.need_flask", "§6[Краник] §7Для сбора фракции нужна Стеклянная колба.");
         builder.add("message.numenology.drain_tap.already_drained", "§6[Краник] §cЭта фракция (%s) уже была полностью слита!");
         builder.add("message.numenology.drain_tap.flowing", "%s стекает в колбу...");
+
+        builder.add("message.numenology.crucible.mixed_resin", "§6[Тигель] §cВ тигле уже другая смола — смешивать растворы нельзя.");
+        builder.add("message.numenology.crucible.busy", "§6[Тигель] §cТигель не пуст — сначала освободите его.");
 
         builder.add("message.numenology.barrel_accelerated", "§aПроцесс брожения ускорен сахаром!");
         builder.add("message.numenology.barrel_already_boosted", "§cБрожение уже было ускорено или модифицировано!");
@@ -117,6 +150,23 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("gui.numenology.smeltery.line1", "Нуменовая");
         builder.add("gui.numenology.smeltery.line2", "плавильня");
         builder.add("gui.numenology.research_table.button.research", "Изучить");
+        builder.add("gui.numenology.research_table.button.note", "Записка");
+        builder.add("gui.numenology.research_table.button.copy", "Копия");
+
+        builder.add("gui.numenology.numenologists_workbench.energy", "Энергия чанка");
+        builder.add("gui.numenology.numenologists_workbench.energy.value", "%s / %s");
+        builder.add("gui.numenology.numenologists_workbench.accumulator", "Накопитель: %s / %s");
+        builder.add("gui.numenology.numenologists_workbench.mode.chunk", "От чанка");
+        builder.add("gui.numenology.numenologists_workbench.mode.autonomous", "Автономно");
+        builder.add("gui.numenology.numenologists_workbench.mode.tooltip",
+                "Переключает режим питания Артефактория: от чанка / автономно");
+        builder.add("tooltip.numenology.numen_accumulator.stored", "Заряд: %s / %s Плеро");
+        builder.add("gui.numenology.note_screen.title", "Записки исследователя");
+        builder.add("gui.numenology.note_screen.copy_title", "Копирование исследований");
+        builder.add("gui.numenology.note_screen.empty", "Нечего записывать");
+        builder.add("gui.numenology.note_screen.need_paper", "Нужна бумага");
+        builder.add("gui.numenology.note_screen.no_ink", "Чернила закончились");
+        builder.add("gui.numenology.note_screen.close", "Закрыть");
         builder.add("container.inventory", "Инвентарь");
 
         builder.add("key.numenology.open_duffel_bag", "Открыть вещмешок");
@@ -150,6 +200,11 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.NUMEN_CRUCIBLE, "Алхимический тигель");
         builder.add(ModBlocks.DRYING_TABLE, "Сушильный стол");
         builder.add(ModBlocks.RESEARCH_TABLE, "Стол исследований");
+        builder.add(ModBlocks.NUMENOLOGISTS_WORKBENCH, "Артефакторий");
+        builder.add(ModBlocks.MAGNETITE_SOIL, "Магнетитовая почва");
+        builder.add(ModBlocks.MAGNETITE_ROCK, "Магнетитовая порода");
+        builder.add(ModBlocks.GRAVITIN, "Гравитин");
+        builder.add(ModBlocks.COMPRESSED_ROCK, "Спрессованная порода");
         builder.add(ModBlocks.NUMEN_SMELTERY, "Нуменовая плавильня");
         builder.add(ModBlocks.NUMEN_STEEL_BLOCK, "Блок нуменовой стали");
         builder.add(ModBlocks.NUMEN_GLASS, "Нуменовое стекло");
@@ -234,7 +289,15 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         // ==========================================
         // ПРЕДМЕТЫ: МАТЕРИАЛЫ, СТАЛЬ И МЕТАЛЛУРГИЯ
         // ==========================================
+        builder.add(ModItems.NUMEN_ACCUMULATOR, "Накопитель Нумена");
         builder.add(ModItems.NUMEN_RESIN, "Нуменовая смола");
+        builder.add(ModItems.UMBRA_RESIN, "Смола Умбра");
+        builder.add(ModItems.LUMEN_RESIN, "Смола Люмен");
+        builder.add(ModItems.NUMEN_RESIN_SOLUTION, "Раствор нуменовой смолы");
+        builder.add(ModItems.UMBRA_RESIN_SOLUTION, "Раствор смолы Умбра");
+        builder.add(ModItems.LUMEN_RESIN_SOLUTION, "Раствор смолы Люмен");
+        builder.add(ModItems.AURAMORESIN, "Аураморезин");
+        builder.add(ModItems.GRAVITIN_COMPOSITE, "Гравитиновый композит");
         builder.add(ModItems.SLAG, "Шлак");
         builder.add(ModItems.IMBUED_LEATHER, "Пропитанная кожа");
         builder.add(ModItems.NUMEN_FABRIC, "Нуменовая ткань");
@@ -251,6 +314,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MAGNETITE_CHUNK, "Магнетитовый кусочек");
         builder.add(ModItems.MAGNETITE_PLATE, "Магнетитовая пластина");
         builder.add(ModItems.MAGNETITE_SPHERE, "Магнетитовая сфера");
+        builder.add(ModItems.GRAVITIN_PARTICLE, "Гравитиновая частица");
         builder.add(ModItems.NUMEN_NODE_CORE, "Ядро Нумен-узла");
         builder.add("item.numenology.numen_item_group", "Иконка Нуменологии");
 
@@ -266,6 +330,7 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CLAY_JUG, "Глиняный кувшин");
         builder.add(ModItems.GLASS_FLASK, "Стеклянная колба");
         builder.add(ModItems.GLASS_VIAL, "Стеклянный флакон");
+        builder.add(ModItems.GLASS_BUEX, "Стеклянный бюкс");
 
         builder.add("item.numenology.apple_juice_jug", "Кувшин яблочного сока");
         builder.add("item.numenology.apple_mash_jug", "Яблочная брага");
@@ -301,6 +366,13 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.FOCUSING_GAUNTLET, "Фокусировочная перчатка");
         builder.add("item.numenology.scriber_tools", "Инструменты писаря");
         builder.add("item.numenology.numen_codex", "Нумен Кодекс");
+        builder.add("item.numenology.research_note", "Записка исследователя");
+        builder.add("item.numenology.research_note.named", "Записка: %s");
+        builder.add("item.numenology.research_note.named_page", "Записка: %s — %s");
+        builder.add("tooltip.numenology.research_note.draft", "Черновая полевая запись");
+        builder.add("tooltip.numenology.research_note.copy", "Копия исследования");
+        builder.add("tooltip.numenology.research_note.page", "Дополнение к исследованию");
+        builder.add("tooltip.numenology.research_note.loot", "Найдена в древних руинах");
         builder.add(ModItems.NUMEN_PICKAXE, "Нуменово-стальная кирка");
         builder.add(ModItems.NUMEN_SHOVEL, "Нуменово-стальная лопата");
         builder.add(ModItems.NUMEN_AXE, "Нуменово-стальной топор");
@@ -370,6 +442,15 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         // РУДНЫЙ РЕЗОНАТОР И ЭФФЕКТЫ
         // ==========================================
         builder.add("effect.numenology.concussion", "Контузия");
+        builder.add("effect.numenology.numbness", "Оцепенение");
+        // Короткие названия: полное «Магнитная аномалия» не помещается
+        // в плашку статус-эффекта. Развёрнутое имя живёт в тексте исследования.
+        builder.add("effect.numenology.magnetic_anomaly_i", "Магнетизм I");
+        builder.add("effect.numenology.magnetic_anomaly_ii", "Магнетизм II");
+        builder.add("effect.numenology.magnetic_anomaly_iii", "Магнетизм III");
+        builder.add("effect.numenology.graviton_i", "Гравитон I");
+        builder.add("effect.numenology.graviton_ii", "Гравитон II");
+        builder.add("effect.numenology.graviton_iii", "Гравитон III");
         builder.add("message.numenology.resonator.uncalibrated", "Резонатор не откалиброван под частоту руды!");
         builder.add("message.numenology.resonator.overload", "Акустический перегруз! Отражённая волна ударила по вам!");
 
@@ -399,6 +480,19 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         // ==========================================
         builder.add("trinkets.slot.chest.lining", "Поддоспешник");
         builder.add("trinkets.tooltip.slots.chest.lining", "Слот внутреннего слоя брони");
+
+        // ==========================================
+        // АСПЕКТЫ
+        // ==========================================
+        // Единица наполненности — плеро (Pl).
+        builder.add("aspect.numenology.numen", "Нумен");
+        builder.add("aspect.numenology.umbra", "Умбра");
+        builder.add("aspect.numenology.lumen", "Люмен");
+        builder.add("aspect.numenology.potentia", "Кинезис");
+        builder.add("aspect.numenology.mecha", "Меха");
+        builder.add("aspect.numenology.antiquus", "Реликт");
+        builder.add("aspect.numenology.vita", "Вита");
+        builder.add("aspect.numenology.infungum", "Инфунгум");
 
         // ==========================================
         // КОДЕКС: КАТЕГОРИИ КРУГОВ
@@ -522,6 +616,9 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.miraculous_cooking.page1", "Не всякая еда лишь утоляет голод. Блюда, насыщенные силой Нумена, отдают эту силу телу: возвращают сытость, обостряют взор, затягивают раны. Готовить их можно из разных плодов, и каждое блюдо усилит путника по-своему.");
         builder.add("research.numenology.miraculous_cooking.page2", "Бирюзовое варенье — густая сладость из бирюзовых ягод. Свет ягод держится в крови: обостряет взор в темноте и затягивает раны.");
         builder.add("research.numenology.miraculous_cooking.page3", "Бутерброд с бирюзовым вареньем — четыре ломтя из одной банки. Свет ягод держится недолго, зато это сытный перекус в пути.");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.title", "Ягодное варенье");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.page1", "У дороги попались сладкие ягоды — и в памяти всплыло забытое: варенье варят не только из бирюзы. Обычные ягоды, сахар и банка дают густую сладость, что долго не портится в пути.");
+        builder.add("research.numenology.miraculous_cooking.berries_jam.page2", "Ягодное варенье — простая заготовка на дальнюю дорогу. Сахар удерживает ягоды от порчи, а банка хранит их до нужного часа.");
 
         builder.add("research.numenology.intoxicating_aroma.title", "Опьяняющий аромат");
         builder.add("research.numenology.intoxicating_aroma.desc", "Естественное брожение в бочке.");

@@ -18,6 +18,7 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import numenology.client.render.*;
+import numenology.entity.ModEntities;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
@@ -26,6 +27,7 @@ import numenology.client.render.PressDriveRenderer;
 
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
+import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.minecraft.client.render.item.ItemRenderer;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.BakedModelManager;
@@ -34,6 +36,7 @@ import numenology.client.hud.NumenHudRenderer;
 import numenology.client.model.FocusingGauntletModel;
 import numenology.client.render.MagneticMixerRenderer;
 import numenology.client.screen.DryingTableScreen;
+import numenology.client.screen.NumenologistsWorkbenchScreen;
 import numenology.client.screen.NumenSmelteryScreen;
 import numenology.item.client.PoisonTooltipHandler;
 import numenology.item.custom.NumenSteelChestplateItem;
@@ -254,7 +257,13 @@ public class NumenologyClient implements ClientModInitializer {
 
         BlockEntityRendererFactories.register(ModBlockEntities.MAGNETIC_MIXER_BE, MagneticMixerRenderer::new);
 
+        // ☠️ Летящая склянка с ядом — рисуем как предмет, а не как снежок.
+        EntityRendererRegistry.register(ModEntities.POISON_BOTTLE, FlyingItemEntityRenderer::new);
+
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TURQUOISE_BUSH, RenderLayer.getCutout());
+
+        // 🧪 Артефакторий: стекло колб и накопитель имеют полупрозрачные пиксели.
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.NUMENOLOGISTS_WORKBENCH, RenderLayer.getTranslucent());
 
         ModelPredicateProviderRegistry.register(ModItems.GARDEN_BAG, new Identifier("filled"),
                 (stack, world, entity, seed) -> {
@@ -399,10 +408,18 @@ public class NumenologyClient implements ClientModInitializer {
         // Регистрация горячих клавиш мода
         numenology.client.ModKeyBindings.register();
 
+        // 🧲 Кэш зоны магнитной аномалии: нужен компасу, чтобы крутиться как в Незере
+        ClientTickEvents.END_CLIENT_TICK.register(ClientAnomalyZone::tick);
+
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.DRYING_TABLE,
                 RenderLayer.getCutout());
 
         HandledScreens.register(ModScreenHandlers.DRYING_TABLE, DryingTableScreen::new);
+
+        HandledScreens.register(
+                ModScreenHandlers.NUMENOLOGISTS_WORKBENCH,
+                NumenologistsWorkbenchScreen::new
+        );
 
         // =========================
         // 🧪 ТИГЕЛЬ РЕНДЕР (ФИКС)

@@ -55,6 +55,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModBlocks.NUMEN_BRICKS), conditionsFromItem(ModBlocks.NUMEN_BRICKS))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numen_smeltery"));
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.NUMENOLOGISTS_WORKBENCH, 1)
+                .pattern("PPP")
+                .pattern("PCP")
+                .pattern("PPP")
+                .input('P', ModBlocks.NUMEN_PLANKS)
+                .input('C', ModBlocks.NUMEN_CRUCIBLE)
+                .criterion(hasItem(ModBlocks.NUMEN_CRUCIBLE), conditionsFromItem(ModBlocks.NUMEN_CRUCIBLE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "numenologists_workbench"));
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.NUMEN_STEEL_BLOCK, 1)
                 .pattern("III")
                 .pattern("III")
@@ -412,6 +421,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.SUPERCONDUCTOR_PLATE), conditionsFromItem(ModItems.SUPERCONDUCTOR_PLATE))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "distillation_still"));
 
+        // 🌀 Гравитиновый композит: частицы Гравитона + смола Умбра,
+        // а Аураморезин связывает две нестабильные среды в единый материал.
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.GRAVITIN_COMPOSITE, 3)
+                .pattern("GGG")
+                .pattern("GAU")
+                .pattern("UUU")
+                .input('G', ModItems.GRAVITIN_PARTICLE)
+                .input('A', ModItems.AURAMORESIN)
+                .input('U', ModItems.UMBRA_RESIN)
+                .criterion(hasItem(ModItems.AURAMORESIN), conditionsFromItem(ModItems.AURAMORESIN))
+                .criterion(hasItem(ModItems.GRAVITIN_PARTICLE), conditionsFromItem(ModItems.GRAVITIN_PARTICLE))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "gravitin_composite"));
+
         ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.HEATING_STATION, 1)
                 .pattern("III")
                 .pattern("IMI")
@@ -550,6 +572,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .input('G', Blocks.GLASS)
                 .criterion(hasItem(Blocks.GLASS), conditionsFromItem(Blocks.GLASS))
                 .offerTo(exporter, new Identifier(Numenology.MOD_ID, "glass_vial"));
+
+        // Бюкс — приземистая широкая банка с притёртой пробкой, без деревянной пробки.
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.GLASS_BUEX, 2)
+                .pattern("GGG")
+                .pattern("G G")
+                .input('G', ModBlocks.NUMEN_GLASS)
+                .criterion(hasItem(ModBlocks.NUMEN_GLASS), conditionsFromItem(ModBlocks.NUMEN_GLASS))
+                .offerTo(exporter, new Identifier(Numenology.MOD_ID, "glass_buex"));
 
         // =========================
         // ПРЕСС-ФОРМЫ И МАТЕРИАЛЫ
@@ -700,6 +730,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 ModBlocks.NUMEN_RESIN_LOG,
                 ModItems.NUMEN_RESIN,
                 "numen_resin_from_resin_log");
+
+        offerSmelting(exporter,
+                ModBlocks.UMBRA_LOG,
+                ModItems.UMBRA_RESIN,
+                "umbra_resin_from_log");
+
+        offerSmelting(exporter,
+                ModBlocks.UMBRA_RESIN_LOG,
+                ModItems.UMBRA_RESIN,
+                "umbra_resin_from_resin_log");
+
+        offerSmelting(exporter,
+                ModBlocks.LUMEN_LOG,
+                ModItems.LUMEN_RESIN,
+                "lumen_resin_from_log");
+
+        offerSmelting(exporter,
+                ModBlocks.LUMEN_RESIN_LOG,
+                ModItems.LUMEN_RESIN,
+                "lumen_resin_from_resin_log");
 
         createPlanks(exporter, ModBlocks.LUMEN_PLANKS, ModBlocks.LUMEN_LOG, "lumen_planks_from_log");
         createPlanks(exporter, ModBlocks.LUMEN_PLANKS, ModBlocks.LUMEN_RESIN_LOG, "lumen_planks_from_resin");

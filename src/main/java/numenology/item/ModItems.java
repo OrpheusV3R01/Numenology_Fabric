@@ -55,8 +55,67 @@ public class ModItems {
     public static final Item SUPERCONDUCTOR = registerItem("superconductor",
             new Item(new Item.Settings()));
 
+    // ☀ Аураморезин — сплав золота и смолы Люмен. В отличие от нуменовых сплавов
+    // имеет активное положительное поле: не усиливает свойства, а модифицирует их.
+    public static final Item AURAMORESIN = registerItem(
+            "auramoresin",
+            new Item(new FabricItemSettings())
+    );
+
+    // 🌀 Гравитиновый композит — частицы Гравитона, связанные смолой Умбра.
+    // Аураморезин выступает центральным связующим звеном между двумя нестабильными средами.
+    public static final Item GRAVITIN_COMPOSITE = registerItem(
+            "gravitin_composite",
+            new Item(new FabricItemSettings())
+    );
+
+    // 🔋 Накопитель Нумена — заряд в NBT, расходуется станциями при нехватке энергии чанка.
+    public static final Item NUMEN_ACCUMULATOR = registerItem(
+            "numen_accumulator",
+            new NumenAccumulatorItem(new FabricItemSettings().maxCount(1))
+    );
+
     public static final Item NUMEN_RESIN = registerItem(
             "numen_resin",
+            new Item(new FabricItemSettings())
+    );
+
+    // 🌑 Смола умбра-древа. Добывается обтёсыванием, переплавкой и из живых деревьев.
+    public static final Item UMBRA_RESIN = registerItem(
+            "umbra_resin",
+            new Item(new FabricItemSettings())
+    );
+
+    // ☀ Смола люмен-древа. Добывается обтёсыванием, переплавкой и из живых деревьев.
+    public static final Item LUMEN_RESIN = registerItem(
+            "lumen_resin",
+            new Item(new FabricItemSettings())
+    );
+
+    // ==========================================
+    // 🧪 РАСТВОРЫ СМОЛ
+    // ==========================================
+    // Смола, растворённая в воде на алхимическом тигле и разлитая в стеклянную колбу.
+    // Именно растворы, а не твёрдые смолы, принимает Артефакторий.
+    public static final Item NUMEN_RESIN_SOLUTION = registerItem(
+            "numen_resin_solution",
+            new Item(new FabricItemSettings().maxCount(16))
+    );
+
+    public static final Item UMBRA_RESIN_SOLUTION = registerItem(
+            "umbra_resin_solution",
+            new Item(new FabricItemSettings().maxCount(16))
+    );
+
+    public static final Item LUMEN_RESIN_SOLUTION = registerItem(
+            "lumen_resin_solution",
+            new Item(new FabricItemSettings().maxCount(16))
+    );
+
+    // 🌀 Гравитиновая частица — добывается только из гравитина в зоне аномалии «Гравитон».
+    // Сам гравитин не выпадает, поэтому это единственный источник материала.
+    public static final Item GRAVITIN_PARTICLE = registerItem(
+            "gravitin_particle",
             new Item(new FabricItemSettings())
     );
 
@@ -138,6 +197,11 @@ public class ModItems {
     public static final Item SCRIBER_TOOLS = registerItem(
             "scriber_tools",
             new ScriberToolsItem(new Item.Settings().maxCount(1))
+    );
+
+    public static final Item RESEARCH_NOTE = registerItem(
+            "research_note",
+            new ResearchNoteItem(new Item.Settings().maxCount(1))
     );
 
     // Убедись, что импортировал dev.emi.trinkets.api.TrinketItem
@@ -389,7 +453,6 @@ public class ModItems {
 
     public static final Item ORE_RESONATOR = registerItem("ore_resonator",
             new OreResonatorItem(new FabricItemSettings().maxCount(1)));
-
     // ==========================================
     // 🏺 ТАРА
     // ==========================================
@@ -398,6 +461,10 @@ public class ModItems {
     public static final Item GLASS_FLASK = registerItem("glass_flask",
             new Item(new FabricItemSettings().maxCount(16)));
     public static final Item GLASS_VIAL = registerItem("glass_vial",
+            new Item(new FabricItemSettings().maxCount(16)));
+    // Бюкс — лабораторная посуда под растворы смол. В отличие от колбы,
+    // именно им забирают готовый раствор из алхимического тигля.
+    public static final Item GLASS_BUEX = registerItem("glass_buex",
             new Item(new FabricItemSettings().maxCount(16)));
 
     // ==========================================

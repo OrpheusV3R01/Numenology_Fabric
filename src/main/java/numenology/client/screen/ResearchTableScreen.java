@@ -1,14 +1,20 @@
 package numenology.client.screen;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import numenology.Numenology;
+import numenology.client.NoteScreenOpener;
+import numenology.item.custom.ScriberToolsItem;
 import numenology.network.packet.C2SCompleteResearchPacket;
+import numenology.research.KnowledgeManager;
+import numenology.research.PlayerKnowledge;
 import numenology.screen.ResearchTableScreenHandler;
 
 public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandler> {
@@ -19,6 +25,8 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
             new Identifier(Numenology.MOD_ID, "textures/gui/research_table.png");
 
     private ButtonWidget researchButton;
+    private ButtonWidget noteButton;
+    private ButtonWidget copyButton;
     private numenology.client.codex.CodexPanel codexPanel;
 
     // 🔥 единые параметры (чтобы больше не ломалось)
@@ -61,12 +69,39 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
 
         addDrawableChild(researchButton);
 
-        codexPanel = new numenology.client.codex.CodexPanel(
-                120,
-                10,
-                170,
-                120
-        );
+        noteButton = ButtonWidget.builder(
+                Text.translatable("gui.numenology.research_table.button.note"),
+                button -> onNotePressed()
+        ).dimensions(
+                this.x + slotsCenterX - buttonWidth / 2,
+                this.y + tableY + 44,
+                buttonWidth,
+                18
+        ).build();
+
+        copyButton = ButtonWidget.builder(
+                Text.translatable("gui.numenology.research_table.button.copy"),
+                button -> onCopyPressed()
+        ).dimensions(
+                this.x + slotsCenterX - buttonWidth / 2,
+                this.y + tableY + 66,
+                buttonWidth,
+                18
+        ).build();
+
+        addDrawableChild(noteButton);
+        addDrawableChild(copyButton);
+
+        // Панель переиспользуется, чтобы возврат из экрана записок
+        // не сбрасывал выбранное исследование.
+        if (codexPanel == null) {
+            codexPanel = new numenology.client.codex.CodexPanel(
+                    120,
+                    10,
+                    170,
+                    120
+            );
+        }
     }
 
     private void onResearchPressed() {
@@ -76,6 +111,52 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
                 C2SCompleteResearchPacket.send(selected);
             }
         }
+    }
+
+    private void onNotePressed() {
+        NoteScreenOpener.open(NoteWritingScreen.Mode.SUSPECTED, this);
+    }
+
+    private void onCopyPressed() {
+        NoteScreenOpener.open(NoteWritingScreen.Mode.COPY, this);
+    }
+
+    private boolean hasPaper() {
+        return !handler.getSlot(1).getStack().isEmpty();
+    }
+
+    private boolean hasTools() {
+        return !handler.getSlot(2).getStack().isEmpty();
+    }
+
+    private boolean toolsHaveInk() {
+        ItemStack tools = handler.getSlot(2).getStack();
+        return !tools.isEmpty() && ScriberToolsItem.canUse(tools);
+    }
+
+    private PlayerKnowledge clientKnowledge() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null) return null;
+
+        return KnowledgeManager.getUnsafeClient(client.player.getUuid());
+    }
+
+    private boolean hasSuspicions() {
+        PlayerKnowledge data = clientKnowledge();
+        if (data == null) return false;
+
+        return !data.getAllSuspected().isEmpty() || !data.getAllSuspectedPages().isEmpty();
+    }
+
+    private boolean hasKnown() {
+        PlayerKnowledge data = clientKnowledge();
+        if (data == null) return false;
+
+        return !data.getCompleted().isEmpty() || !data.getCompletedPages().isEmpty();
+    }
+
+    private boolean canUseTableResources() {
+        return hasCodex() && hasPaper() && hasTools() && toolsHaveInk();
     }
 
     // 🔥 ПРОВЕРКА НАЛИЧИЯ CODEX
@@ -103,6 +184,14 @@ public class ResearchTableScreen extends HandledScreen<ResearchTableScreenHandle
 
         if (researchButton != null) {
             researchButton.active = canResearch();
+        }
+
+        if (noteButton != null) {
+            noteButton.active = canUseTableResources() && hasSuspicions();
+        }
+
+        if (copyButton != null) {
+            copyButton.active = canUseTableResources() && hasKnown();
         }
 
         if (codexPanel != null) {

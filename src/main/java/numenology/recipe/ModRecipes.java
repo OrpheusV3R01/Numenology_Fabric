@@ -44,6 +44,25 @@ public class ModRecipes {
                     new DryingTableRecipeSerializer()
             );
 
+    // ===== NUMENOLOGIST'S WORKBENCH =====
+    public static final RecipeType<NumenologistsWorkbenchRecipe> NUMENOLOGISTS_WORKBENCH_TYPE =
+            Registry.register(
+                    Registries.RECIPE_TYPE,
+                    new Identifier("numenology", "numenologists_workbench"),
+                    new RecipeType<>() {
+                        public String toString() {
+                            return "numenologists_workbench";
+                        }
+                    }
+            );
+
+    public static final RecipeSerializer<NumenologistsWorkbenchRecipe> NUMENOLOGISTS_WORKBENCH_SERIALIZER =
+            Registry.register(
+                    Registries.RECIPE_SERIALIZER,
+                    new Identifier("numenology", "numenologists_workbench"),
+                    new NumenologistsWorkbenchRecipeSerializer()
+            );
+
     public static final RecipeSerializer<WeaponPoisoningRecipe> WEAPON_POISONING_SERIALIZER =
             Registry.register(
                     Registries.RECIPE_SERIALIZER,

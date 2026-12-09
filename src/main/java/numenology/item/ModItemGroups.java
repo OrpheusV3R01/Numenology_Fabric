@@ -24,6 +24,7 @@ public class  ModItemGroups {
                         //Base
                         entries.add(ModItems.NUMEN_CODEX);
                         entries.add(ModItems.SCRIBER_TOOLS);
+                        entries.add(ModItems.RESEARCH_NOTE);
 
                         //Ore
                         entries.add(ModBlocks.NUMEN_ORE);
@@ -33,6 +34,11 @@ public class  ModItemGroups {
 
                         //Materials
                         entries.add(ModItems.NUMEN_RESIN);
+                        entries.add(ModItems.UMBRA_RESIN);
+                        entries.add(ModItems.LUMEN_RESIN);
+                        entries.add(ModItems.NUMEN_RESIN_SOLUTION);
+                        entries.add(ModItems.UMBRA_RESIN_SOLUTION);
+                        entries.add(ModItems.LUMEN_RESIN_SOLUTION);
                         entries.add(ModItems.HARDENED_IRON_INGOT);
                         entries.add(ModItems.IRON_PLATE);
                         entries.add(ModItems.COPPER_PLATE);
@@ -49,6 +55,8 @@ public class  ModItemGroups {
                         entries.add(ModItems.SUPERCONDUCTOR);
                         entries.add(ModItems.SUPERCONDUCTOR_PLATE);
                         entries.add(ModItems.SUPERCONDUCTOR_TUBE);
+                        entries.add(ModItems.AURAMORESIN);
+                        entries.add(ModItems.GRAVITIN_COMPOSITE);
                         entries.add(ModBlocks.NUMEN_STEEL_BLOCK);
                         entries.add(ModBlocks.NUMEN_GLASS);
                         entries.add(ModItems.FOCUSING_LENS);
@@ -70,6 +78,7 @@ public class  ModItemGroups {
                         entries.add(ModBlocks.DRAIN_TAP);
                         entries.add(ModBlocks.MAGNETIC_MIXER);
                         entries.add(ModBlocks.RUNIC_TABLE);
+                        entries.add(ModBlocks.NUMENOLOGISTS_WORKBENCH);
 
 
                         //PressBlock
@@ -79,6 +88,7 @@ public class  ModItemGroups {
                         entries.add(ModItems.PLATE_MOLD);
 
                         //Accessories and Tools
+                        entries.add(ModItems.NUMEN_ACCUMULATOR);
                         entries.add(ModItems.DUFFEL_BAG);
                         entries.add(ModItems.GARDEN_BAG);
                         entries.add(ModItems.NUMENOMETER);
@@ -175,6 +185,15 @@ public class  ModItemGroups {
                         entries.add(ModBlocks.HEMATITE_BRICK_STAIRS);
                         entries.add(ModBlocks.HEMATITE_BRICK_WALL);
 
+                        //Magnetite Anomaly
+                        entries.add(ModBlocks.MAGNETITE_SOIL);
+                        entries.add(ModBlocks.MAGNETITE_ROCK);
+
+                        //Graviton Anomaly
+                        entries.add(ModBlocks.GRAVITIN);
+                        entries.add(ModBlocks.COMPRESSED_ROCK);
+                        entries.add(ModItems.GRAVITIN_PARTICLE);
+
 
                         // NUMEN STONE
                         entries.add(ModBlocks.NUMEN_STONE);
@@ -208,6 +227,7 @@ public class  ModItemGroups {
                         entries.add(ModItems.CLAY_JUG);
                         entries.add(ModItems.GLASS_FLASK);
                         entries.add(ModItems.GLASS_VIAL);
+                        entries.add(ModItems.GLASS_BUEX);
                         entries.add(ModItems.FRUIT_JUICE_JUG);
                         entries.add(ModItems.FIELD_NECTAR_JUG);
                         entries.add(ModItems.TURQUOISE_JUICE_JUG);

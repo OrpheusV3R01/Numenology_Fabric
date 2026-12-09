@@ -9,8 +9,12 @@
 		"ServerPlayerEntityMixin",
 		"MobEntityBlindnessMixin",
 		"LivingEntityHeatDamageMixin",
+		"LivingEntityJumpLockMixin",
+		"MagneticAnomalyMiningMixin",
 		"client.BackgroundRendererMixin",
-		"client.GameRendererMixin"
+		"client.GameRendererMixin",
+		"client.CompassAnomalyMixin",
+		"client.CompassAnglePredicateProviderAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

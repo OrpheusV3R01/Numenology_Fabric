@@ -7,9 +7,11 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.AxeItem;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
@@ -21,6 +23,10 @@ import net.minecraft.util.Identifier;
 import numenology.client.render.RadiatorBackpackTrinketRenderer;
 import numenology.codex.CodexManager;
 import numenology.effect.ModEffects;
+import numenology.energy.AspectBindings;
+import numenology.event.GravitonAnomalyHandler;
+import numenology.event.MagneticAnomalyHandler;
+import numenology.event.MiasmaSporeHandler;
 import numenology.event.WeaponPoisonHandler;
 import numenology.item.client.PoisonTooltipHandler;
 import numenology.recipe.*;
@@ -30,7 +36,9 @@ import numenology.research.ResearchUseHandler;
 import numenology.screen.ModScreenHandlers;
 import numenology.util.ModLootTableModifiers;
 import numenology.util.ResonatorHelper;
+import numenology.world.GravitonAnomalySystem;
 import numenology.world.LumenEnergySystem;
+import numenology.world.MagneticAnomalySystem;
 import numenology.world.gen.ModBiomeModifications;
 import numenology.world.gen.ModStateProviders;
 import org.slf4j.Logger;
@@ -42,6 +50,7 @@ import numenology.block.ModBlockEntities;
 import numenology.block.ModBlocks;
 import numenology.boat.ModBoats;
 import numenology.command.NumenCommand;
+import numenology.entity.ModEntities;
 import numenology.item.ModItems;
 import numenology.item.ModItemGroups;
 import numenology.world.gen.ModOreGeneration;
@@ -88,6 +97,7 @@ public class Numenology implements ModInitializer {
 		ModBlocks.registerModBlocks();
 		ModBlockEntities.registerBlockEntities();
 		ModBoats.register();
+		ModEntities.registerEntities();
 
 
 		// ==============================
@@ -146,14 +156,15 @@ public class Numenology implements ModInitializer {
 			if (!world.isClient() && hand == Hand.MAIN_HAND && player.getStackInHand(hand).getItem() instanceof AxeItem) {
 				BlockState state = world.getBlockState(hitResult.getBlockPos());
 
-				// Если кликнули топором по смолянистому бревну
-				if (state.isOf(ModBlocks.NUMEN_RESIN_LOG)) {
+				// Если кликнули топором по смолянистому бревну — выпадает смола этого древа
+				Item resin = resinFor(state);
+				if (resin != null) {
 					// Создаем сущность предмета смолы на месте блока
 					ItemEntity resinEntity = new ItemEntity(world,
 							hitResult.getBlockPos().getX() + 0.5,
 							hitResult.getBlockPos().getY() + 0.5,
 							hitResult.getBlockPos().getZ() + 0.5,
-							new ItemStack(ModItems.NUMEN_RESIN, 1)
+							new ItemStack(resin, 1)
 					);
 					world.spawnEntity(resinEntity);
 
@@ -246,6 +257,9 @@ public class Numenology implements ModInitializer {
 		NumenTreeManager.register();
 		WeaponPoisonHandler.register();
 
+		// 🜂 Связка предметов с аспектами (наполненность в плеро)
+		AspectBindings.registerDefaults();
+
 		// ==============================
 		// 🔥 ТОПЛИВО
 		// ==============================
@@ -265,6 +279,11 @@ public class Numenology implements ModInitializer {
 		FuelRegistry.INSTANCE.add(ModBlocks.LUMEN_PLANKS, 300);
 
 		LumenEnergySystem.register();
+		MagneticAnomalySystem.register();
+		MagneticAnomalyHandler.register();
+		GravitonAnomalySystem.register();
+		GravitonAnomalyHandler.register();
+		MiasmaSporeHandler.register();
 		ResearchEvents.register();
 		ResearchUseHandler.register();
 		ResearchDebugCommand.register();
@@ -310,13 +329,16 @@ public class Numenology implements ModInitializer {
 		// ==========================================
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
 			// Проверяем только на сервере, только для смолянистого бревна и только если игрок не в креативе
-			if (!world.isClient() && state.isOf(ModBlocks.NUMEN_RESIN_LOG) && !player.isCreative()) {
+			Item resin = resinFor(state);
+			Block leaves = leavesFor(state);
+
+			if (!world.isClient() && resin != null && leaves != null && !player.isCreative()) {
 
 				// Проверяем наличие листвы над бревном (сканируем до 5 блоков вверх)
 				boolean isWildTree = false;
 				for (int i = 1; i <= 5; i++) {
 					BlockState upperState = world.getBlockState(pos.up(i));
-					if (upperState.isOf(ModBlocks.NUMEN_LEAVES)) {
+					if (upperState.isOf(leaves)) {
 						isWildTree = true;
 						break;
 					}
@@ -334,7 +356,7 @@ public class Numenology implements ModInitializer {
 								pos.getX() + 0.5,
 								pos.getY() + 0.5,
 								pos.getZ() + 0.5,
-								new ItemStack(ModItems.NUMEN_RESIN, count)
+								new ItemStack(resin, count)
 						);
 						world.spawnEntity(resinEntity);
 					}
@@ -351,5 +373,21 @@ public class Numenology implements ModInitializer {
 			NumenCommand.register(dispatcher);
 		});
 
+	}
+
+	// 💧 Смола, которая выпадает из смолянистого бревна конкретного древа.
+	private static Item resinFor(BlockState state) {
+		if (state.isOf(ModBlocks.NUMEN_RESIN_LOG)) return ModItems.NUMEN_RESIN;
+		if (state.isOf(ModBlocks.UMBRA_RESIN_LOG)) return ModItems.UMBRA_RESIN;
+		if (state.isOf(ModBlocks.LUMEN_RESIN_LOG)) return ModItems.LUMEN_RESIN;
+		return null;
+	}
+
+	// 🍃 Родная листва, по которой определяется «живое дерево».
+	private static Block leavesFor(BlockState state) {
+		if (state.isOf(ModBlocks.NUMEN_RESIN_LOG)) return ModBlocks.NUMEN_LEAVES;
+		if (state.isOf(ModBlocks.UMBRA_RESIN_LOG)) return ModBlocks.UMBRA_LEAVES;
+		if (state.isOf(ModBlocks.LUMEN_RESIN_LOG)) return ModBlocks.LUMEN_LEAVES;
+		return null;
 	}
 }

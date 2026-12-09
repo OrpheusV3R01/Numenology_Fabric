@@ -51,6 +51,31 @@ public class ModBlocks {
             new NumenCrucibleBlock(FabricBlockSettings.copyOf(Blocks.CAULDRON).strength(2.5f).nonOpaque()));
 
     // ======================
+    // MAGNETITE ANOMALY
+    // ======================
+
+    // Почва появляется на месте травы/земли при магнитной аномалии
+    public static final Block MAGNETITE_SOIL = registerBlock("magnetite_soil",
+            new Block(FabricBlockSettings.copyOf(Blocks.DIRT).strength(0.7f)));
+
+    // Порода появляется на месте камня/булыжника
+    public static final Block MAGNETITE_ROCK = registerBlock("magnetite_rock",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE).strength(3.0f, 3.0f).requiresTool()));
+
+    // ======================
+    // GRAVITON ANOMALY
+    // ======================
+
+    // 🌀 Гравитин: спрессованное вещество с коллапсом полей Нумена.
+    // Сам по себе не выпадает — только «Гравитиновая частица».
+    public static final Block GRAVITIN = registerBlock("gravitin",
+            new Block(FabricBlockSettings.copyOf(Blocks.DEEPSLATE).strength(4.0f, 6.0f).requiresTool()));
+
+    // 🌀 Спрессованная порода: остаётся на месте гравитина после отступления аномалии
+    public static final Block COMPRESSED_ROCK = registerBlock("compressed_rock",
+            new Block(FabricBlockSettings.copyOf(Blocks.STONE).strength(3.0f, 3.0f).requiresTool()));
+
+    // ======================
     // HEMATITE
     // ======================
 
@@ -160,6 +185,13 @@ public class ModBlocks {
 
     public static final Block RESEARCH_TABLE = registerBlock("research_table",
             new ResearchTableBlock(FabricBlockSettings.copyOf(Blocks.CAULDRON).strength(2.5f).sounds(BlockSoundGroup.WOOD)));
+
+    // Артефакторий: сетка 3×3, смолы и заряд Нумена.
+    public static final Block NUMENOLOGISTS_WORKBENCH = registerBlock("numenologists_workbench",
+            new NumenologistsWorkbenchBlock(AbstractBlock.Settings.create()
+                    .strength(2.5f)
+                    .sounds(BlockSoundGroup.WOOD)
+                    .nonOpaque()));
 
     // ======================
     // NUMEN WOOD

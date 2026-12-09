@@ -1,10 +1,10 @@
 package numenology.item.custom;
 
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.ActionResult;
@@ -27,6 +27,10 @@ public class AromaOilItem extends Item {
         this.type = type;
     }
 
+    public AromaType getAromaType() {
+        return this.type;
+    }
+
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
         World world = context.getWorld();
@@ -34,23 +38,37 @@ public class AromaOilItem extends Item {
         PlayerEntity player = context.getPlayer();
         ItemStack stack = context.getStack();
 
-        // Проверяем, что точка свободна (воздух или замещаемый блок)
-        if (world.getBlockState(targetPos).isAir() || world.getBlockState(targetPos).isReplaceable()) {
-            if (!world.isClient) {
-                // Ставим невидимый блок масла
-                world.setBlockState(targetPos, ModBlocks.AROMA_OIL_BLOCK.getDefaultState());
+        // Только в воздух: не в воду, траву и прочие replaceable-блоки.
+        BlockState targetState = world.getBlockState(targetPos);
+        if (!targetState.isAir()) {
+            return ActionResult.PASS;
+        }
 
-                // Передаем тип масла в блок-сущность
-                if (world.getBlockEntity(targetPos) instanceof AromaOilBlockEntity be) {
-                    be.setAromaType(this.type);
-                }
+        // Нужна твёрдая опора — снизу или со стороны клика, чтобы масло
+        // не висело в воде и не парило в воздухе.
+        BlockPos supportPos = targetPos.offset(context.getSide().getOpposite());
+        if (!world.getBlockState(supportPos).isSideSolidFullSquare(world, supportPos, context.getSide())) {
+            return ActionResult.PASS;
+        }
 
-                world.playSound(null, targetPos, SoundEvents.BLOCK_HONEY_BLOCK_PLACE, SoundCategory.BLOCKS, 1.0F, 0.8F);
+        if (!world.isClient) {
+            // Ставим невидимый блок масла
+            world.setBlockState(targetPos, ModBlocks.AROMA_OIL_BLOCK.getDefaultState());
+
+            // Передаем тип масла в блок-сущность
+            if (world.getBlockEntity(targetPos) instanceof AromaOilBlockEntity be) {
+                be.setAromaType(this.type);
             }
 
-            // Расход предмета и возврат пустой колбы
-            if (player == null || !player.getAbilities().creativeMode) {
-                stack.decrement(1);
+            world.playSound(null, targetPos, SoundEvents.BLOCK_HONEY_BLOCK_PLACE, SoundCategory.BLOCKS, 1.0F, 0.8F);
+        }
+
+        // Расход предмета и возврат пустой колбы
+        if (player == null || !player.getAbilities().creativeMode) {
+            stack.decrement(1);
+
+            // У диспенсера/фейк-плеера нет инвентаря — просто расходуем масло.
+            if (player != null) {
                 ItemStack emptyFlask = new ItemStack(ModItems.GLASS_FLASK);
                 if (stack.isEmpty()) {
                     player.setStackInHand(context.getHand(), emptyFlask);
@@ -58,26 +76,8 @@ public class AromaOilItem extends Item {
                     player.dropItem(emptyFlask, false);
                 }
             }
-
-            return ActionResult.success(world.isClient());
         }
 
-        return ActionResult.PASS;
-    }
-
-    private void spawnOilParticles(World world, BlockPos pos, AromaType aromaType) {
-        double x = pos.getX() + 0.5;
-        double y = pos.getY() + 0.2;
-        double z = pos.getZ() + 0.5;
-
-        for (int i = 0; i < 5; i++) {
-            if (aromaType == AromaType.RADIANT_MEADOWS) {
-                // Золотистые искры и частицы счастья для лугов
-                world.addParticle(ParticleTypes.HAPPY_VILLAGER, x + (world.random.nextDouble() - 0.5) * 0.6, y, z + (world.random.nextDouble() - 0.5) * 0.6, 0.0, 0.05, 0.0);
-            } else if (aromaType == AromaType.BANE_OF_ARTHROPODS) {
-                // Едкий дымок/споры для отгона пауков
-                world.addParticle(ParticleTypes.ENTITY_EFFECT, x + (world.random.nextDouble() - 0.5) * 0.6, y, z + (world.random.nextDouble() - 0.5) * 0.6, 0.1, 0.02, 0.1);
-            }
-        }
+        return ActionResult.success(world.isClient());
     }
 }

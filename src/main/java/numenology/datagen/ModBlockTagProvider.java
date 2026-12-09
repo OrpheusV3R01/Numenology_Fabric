@@ -6,12 +6,14 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 import numenology.block.ModBlocks;
+import numenology.tag.ModTags;
 
 public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
@@ -56,6 +58,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.LUMEN_FENCE_GATE)
                 .add(ModBlocks.RUNIC_TABLE)
                 .add(ModBlocks.CANVAS_BED)
+                .add(ModBlocks.NUMENOLOGISTS_WORKBENCH)
                 .add(ModBlocks.FERMENTATION_BARREL);
 
         // Тег для оград (чтобы они соединялись)
@@ -138,6 +141,54 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.NUMEN_LEAVES)
                 .add(ModBlocks.UMBRA_LEAVES)
                 .add(ModBlocks.LUMEN_LEAVES);
+
+        // =========================
+        // МАГНИТНАЯ АНОМАЛИЯ
+        // =========================
+        getOrCreateTagBuilder(BlockTags.SHOVEL_MINEABLE)
+                .add(ModBlocks.MAGNETITE_SOIL);
+
+        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
+                .add(ModBlocks.MAGNETITE_ROCK);
+
+        getOrCreateTagBuilder(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.MAGNETITE_ROCK);
+
+        // =========================
+        // ГРАВИТОННАЯ АНОМАЛИЯ
+        // =========================
+        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
+                .add(ModBlocks.GRAVITIN)
+                .add(ModBlocks.COMPRESSED_ROCK);
+
+        getOrCreateTagBuilder(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.GRAVITIN)
+                .add(ModBlocks.COMPRESSED_ROCK);
+
+        // 🧲 Блоки, к которым тянет в магнитной аномалии.
+        // Медь и золото намеренно не включены — они не магнитятся.
+        getOrCreateTagBuilder(ModTags.Blocks.MAGNETIC_BLOCKS)
+                .add(Blocks.IRON_BLOCK)
+                .add(Blocks.IRON_BARS)
+                .add(Blocks.IRON_DOOR)
+                .add(Blocks.IRON_TRAPDOOR)
+                .add(Blocks.CHAIN)
+                .add(Blocks.ANVIL)
+                .add(Blocks.CHIPPED_ANVIL)
+                .add(Blocks.DAMAGED_ANVIL)
+                .add(Blocks.CAULDRON)
+                .add(Blocks.HOPPER)
+                .add(Blocks.RAIL)
+                .add(Blocks.POWERED_RAIL)
+                .add(Blocks.DETECTOR_RAIL)
+                .add(Blocks.ACTIVATOR_RAIL)
+                .add(Blocks.IRON_ORE)
+                .add(Blocks.DEEPSLATE_IRON_ORE)
+                .add(Blocks.RAW_IRON_BLOCK)
+                .add(Blocks.NETHERITE_BLOCK)
+                .add(Blocks.LODESTONE)
+                .add(ModBlocks.NUMEN_STEEL_BLOCK)
+                .add(ModBlocks.HEMATITE_BLOCK);
 
         getOrCreateTagBuilder(TagKey.of(RegistryKeys.BLOCK, new Identifier("c", "ores")))
                 .add(ModBlocks.NUMEN_ORE)

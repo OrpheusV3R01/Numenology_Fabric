@@ -2,12 +2,16 @@ package numenology.research;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.item.Items;
 
 import numenology.item.ModItems;
 import numenology.block.ModBlocks;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class ResearchEvents {
 
@@ -59,10 +63,15 @@ public class ResearchEvents {
                 boolean hasSuperconductorPlate = false;
                 boolean hasAnyFraction = false;
 
+                // Предметы в руках/инвентаре — для триггеров доп. страниц
+                Set<Item> carried = new HashSet<>();
+
                 // 🔍 проверка инвентаря
                 for (ItemStack stack : player.getInventory().main) {
 
                     if (stack.isEmpty()) continue;
+
+                    carried.add(stack.getItem());
 
                     // Нумен Кодекс
                     if (stack.isOf(ModItems.NUMEN_CODEX)) {
@@ -145,6 +154,12 @@ public class ResearchEvents {
                         hasAnyFraction = true;
                     }
 
+                }
+
+                // Вторая рука тоже считается: ягоды могут лежать в левой руке
+                ItemStack offHandStack = player.getOffHandStack();
+                if (!offHandStack.isEmpty()) {
+                    carried.add(offHandStack.getItem());
                 }
 
 
@@ -269,6 +284,12 @@ public class ResearchEvents {
                 if (hasTurquoiseJuice && KnowledgeManager.get(player).hasCompleted("numenology:fractional_distillation")) {
                     KnowledgeManager.trigger(player, "numenology:lethal_drinks", time, 72000);
                 }
+
+                // =========================
+                // 📄 ТРИГГЕРЫ ДОП. СТРАНИЦ КОДЕКСА
+                // Реестр сам проверяет, что базовое исследование изучено
+                // =========================
+                ResearchPageRegistry.evaluateTriggers(player, time, carried);
 
             }
         });

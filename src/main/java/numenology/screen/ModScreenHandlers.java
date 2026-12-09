@@ -12,6 +12,7 @@ public class ModScreenHandlers {
     public static ScreenHandlerType<NumenSmelteryScreenHandler> NUMEN_SMELTERY;
     public static ScreenHandlerType<DuffelBagScreenHandler> DUFFEL_BAG_SCREEN_HANDLER;
     public static ScreenHandlerType<DryingTableScreenHandler> DRYING_TABLE;
+    public static ScreenHandlerType<NumenologistsWorkbenchScreenHandler> NUMENOLOGISTS_WORKBENCH;
 
     public static void register() {
         RESEARCH_TABLE = ScreenHandlerRegistry.registerSimple(
@@ -32,6 +33,11 @@ public class ModScreenHandlers {
         DUFFEL_BAG_SCREEN_HANDLER = ScreenHandlerRegistry.registerSimple(
                 new Identifier(Numenology.MOD_ID, "duffel_bag"),
                 DuffelBagScreenHandler::new
+        );
+
+        NUMENOLOGISTS_WORKBENCH = ScreenHandlerRegistry.registerSimple(
+                new Identifier(Numenology.MOD_ID, "numenologists_workbench"),
+                NumenologistsWorkbenchScreenHandler::new
         );
     }
 }

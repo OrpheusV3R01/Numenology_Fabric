@@ -24,6 +24,7 @@ public class ModBlockEntities {
     public static BlockEntityType<FermentationBarrelBlockEntity> FERMENTATION_BARREL_BE;
     public static BlockEntityType<MagneticMixerBlockEntity> MAGNETIC_MIXER_BE;
     public static BlockEntityType<AromaOilBlockEntity> AROMA_OIL_BE;
+    public static BlockEntityType<NumenologistsWorkbenchBlockEntity> NUMENOLOGISTS_WORKBENCH_BE;
     public static void registerBlockEntities() {
 
         System.out.println("REGISTERING BLOCK ENTITIES");
@@ -131,6 +132,15 @@ public class ModBlockEntities {
                 FabricBlockEntityTypeBuilder.create(
                         DryingTableBlockEntity::new,
                         ModBlocks.DRYING_TABLE
+                ).build(null)
+        );
+
+        NUMENOLOGISTS_WORKBENCH_BE = Registry.register(
+                Registries.BLOCK_ENTITY_TYPE,
+                new Identifier(Numenology.MOD_ID, "numenologists_workbench"),
+                FabricBlockEntityTypeBuilder.create(
+                        NumenologistsWorkbenchBlockEntity::new,
+                        ModBlocks.NUMENOLOGISTS_WORKBENCH
                 ).build(null)
         );
 

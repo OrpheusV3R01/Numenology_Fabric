@@ -3,6 +3,9 @@ package numenology.block.entity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.mob.EndermiteEntity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.SilverfishEntity;
 import net.minecraft.entity.mob.SpiderEntity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.BeeEntity;
@@ -78,26 +81,64 @@ public class AromaOilBlockEntity extends BlockEntity {
 
         // Сканирование мобов раз в секунду (каждые 20 тиков)
         if (entity.lifetime % 20 == 0) {
-            Box box = new Box(pos).expand(16.0); // Радиус 16 блоков
+            Box box = new Box(pos).expand(16.0); // Широкий куб для поиска…
+            double centerX = pos.getX() + 0.5;
+            double centerY = pos.getY() + 0.5;
+            double centerZ = pos.getZ() + 0.5;
+            double radiusSq = 16.0 * 16.0;       // …и точная сфера радиусом 16
 
             if (entity.aromaType == AromaOilItem.AromaType.RADIANT_MEADOWS) {
-                // Приманивание скота и пчёл к точке нанесения
+                // Приманивание скота и пчёл к точке нанесения.
+                // BeeEntity наследует AnimalEntity, поэтому отдельный проход по пчёлам
+                // обрабатывал их дважды — убран.
                 for (AnimalEntity animal : world.getNonSpectatingEntities(AnimalEntity.class, box)) {
-                    animal.getNavigation().startMovingTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.25);
-                }
-                for (BeeEntity bee : world.getNonSpectatingEntities(BeeEntity.class, box)) {
-                    bee.getNavigation().startMovingTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.25);
+                    if (animal.squaredDistanceTo(centerX, centerY, centerZ) > radiusSq) {
+                        continue;
+                    }
+                    animal.getNavigation().startMovingTo(centerX, pos.getY(), centerZ, 1.25);
                 }
             } else if (entity.aromaType == AromaOilItem.AromaType.BANE_OF_ARTHROPODS) {
-                // Отпугивание пауков со сбросом боевого агро
-                for (SpiderEntity spider : world.getNonSpectatingEntities(SpiderEntity.class, box)) {
-                    spider.setTarget(null); // Прерываем преследование игрока
-                    double dx = spider.getX() - (pos.getX() + 0.5);
-                    double dz = spider.getZ() - (pos.getZ() + 0.5);
-                    spider.getNavigation().startMovingTo(spider.getX() + dx * 2.0, spider.getY(), spider.getZ() + dz * 2.0, 1.4);
+                // Отпугивание членистоногих со сбросом боевого агро.
+                for (MobEntity arthropod : world.getNonSpectatingEntities(MobEntity.class, box)) {
+                    if (!isArthropod(arthropod)) {
+                        continue;
+                    }
+                    if (arthropod.squaredDistanceTo(centerX, centerY, centerZ) > radiusSq) {
+                        continue;
+                    }
+
+                    arthropod.setTarget(null); // Прерываем преследование игрока
+
+                    double dx = arthropod.getX() - centerX;
+                    double dz = arthropod.getZ() - centerZ;
+                    // Стоящего ровно в центре уводим в случайную сторону,
+                    // иначе цель совпадёт с текущей позицией и моб замрёт.
+                    if (dx * dx + dz * dz < 0.01D) {
+                        dx = 1.0D;
+                        dz = 0.0D;
+                    }
+
+                    arthropod.getNavigation().startMovingTo(
+                            arthropod.getX() + dx * 2.0,
+                            arthropod.getY(),
+                            arthropod.getZ() + dz * 2.0,
+                            1.4
+                    );
                 }
             }
         }
+    }
+
+    /**
+     * Членистоногие, на которых действует «Бич членистоногих».
+     * В 1.20.1 нет тега EntityTypeTags.ARTHROPOD, поэтому перечисляем классы явно.
+     * CaveSpiderEntity покрывается через SpiderEntity.
+     */
+    private static boolean isArthropod(MobEntity mob) {
+        return mob instanceof SpiderEntity
+                || mob instanceof SilverfishEntity
+                || mob instanceof EndermiteEntity
+                || mob instanceof BeeEntity;
     }
 
     @Override

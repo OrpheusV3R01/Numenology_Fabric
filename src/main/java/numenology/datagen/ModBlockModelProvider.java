@@ -194,12 +194,34 @@ public class ModBlockModelProvider extends FabricModelProvider {
         generator.registerSimpleCubeAll(ModBlocks.NUMEN_STEEL_BLOCK);
 
         generator.registerSimpleCubeAll(ModBlocks.NUMEN_GLASS);
+
+        // ======================
+        // MAGNETITE ANOMALY
+        // ======================
+
+        generator.registerSimpleCubeAll(ModBlocks.MAGNETITE_SOIL);
+        generator.registerSimpleCubeAll(ModBlocks.MAGNETITE_ROCK);
+
+        // ======================
+        // GRAVITON ANOMALY
+        // ======================
+
+        generator.registerSimpleCubeAll(ModBlocks.GRAVITIN);
+        generator.registerSimpleCubeAll(ModBlocks.COMPRESSED_ROCK);
     }
 
 
     @Override
     public void generateItemModels(ItemModelGenerator generator) {
         generator.register(ModItems.NUMEN_RESIN, Models.GENERATED);
+        generator.register(ModItems.UMBRA_RESIN, Models.GENERATED);
+        generator.register(ModItems.LUMEN_RESIN, Models.GENERATED);
+        generator.register(ModItems.NUMEN_RESIN_SOLUTION, Models.GENERATED);
+        generator.register(ModItems.UMBRA_RESIN_SOLUTION, Models.GENERATED);
+        generator.register(ModItems.LUMEN_RESIN_SOLUTION, Models.GENERATED);
+        generator.register(ModItems.AURAMORESIN, Models.GENERATED);
+        generator.register(ModItems.GRAVITIN_COMPOSITE, Models.GENERATED);
+        generator.register(ModItems.GRAVITIN_PARTICLE, Models.GENERATED);
 
         generator.register(ModItems.RADIATOR_BACKPACK, Models.GENERATED);
         generator.register(ModItems.IRON_LINING, Models.GENERATED);
@@ -212,8 +234,10 @@ public class ModBlockModelProvider extends FabricModelProvider {
         generator.register(ModItems.NUMEN_FABRIC, Models.GENERATED);
         generator.register(ModBlocks.CANVAS_BED.asItem(), Models.GENERATED);
         generator.register(ModItems.GLASS_VIAL, Models.GENERATED);
+        generator.register(ModItems.GLASS_BUEX, Models.GENERATED);
         generator.register(ModItems.TURQUOISE_BREW, Models.GENERATED);
         generator.register(ModItems.NUMEN_ALCHEMY_GROUP, Models.GENERATED);
+        generator.register(ModItems.RESEARCH_NOTE, Models.GENERATED);
 
         // 1. Плодовая группа
         generator.register(ModItems.FRUIT_JUICE_JUG, Models.GENERATED);
