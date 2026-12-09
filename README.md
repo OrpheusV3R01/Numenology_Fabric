@@ -19,7 +19,7 @@ Every chunk is a vessel with three values: **energy**, **miasma**, and **stabili
 
 ### Numen Codex and research
 
-Progression runs through the **Numen Codex**, an in-game knowledge book split into research circles: **0 — Natural Science**, **I — Fundamentals**, **II — Alchemy**, and **III — Metallurgy** (declared, not yet populated).
+Progression runs through the **Numen Codex**, an in-game knowledge book split into research circles: **0 — Natural Science**, **I — Fundamentals**, **II — Alchemy**, and **III — Artifactoring** (declared, not yet populated).
 
 - Knowledge is discovered through play, not handed out at once: a trigger raises a *suspicion*, which is carried to the Research Table or written into a **research note**.
 - Notes can be traded between players, copied at the table, and found in fortress, ancient city, pyramid, and dungeon loot.
@@ -35,7 +35,7 @@ A complete production chain, from raw resin to finished elixirs:
 - **Magnetic Mixer** — contactless mixing of distillates with reagents.
 - **Numen Crucible** — resin solutions, water boiling, and item transmutation.
 - **Numen Smeltery** — alloys and materials that ordinary furnaces cannot produce.
-- **Artificer's Workbench** — instant 3×3 crafting that consumes resin solutions and Plero, drawing on a **Numen Accumulator** when chunk energy is low.
+- **Artifactory** — instant 3×3 crafting that consumes resin solutions and Plero, drawing on a **Numen Accumulator** when chunk energy is low.
 
 ### Anomalies
 

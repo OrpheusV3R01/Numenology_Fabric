@@ -62,7 +62,7 @@ public class CodexPanel {
         NATURAL_SCIENCE,
         BASICS,        // Основы
         ALCHEMY,       // Алхимия
-        METALLURGY     // Металлургия
+        ARTIFACTORING  // Артефакторика
     }
 
     private Category currentCategory = Category.BASICS;
@@ -179,7 +179,7 @@ public class CodexPanel {
             case NATURAL_SCIENCE -> "circle_0";
             case BASICS -> "circle_1";
             case ALCHEMY -> "circle_2";
-            case METALLURGY -> "circle_3";
+            case ARTIFACTORING -> "circle_3";
         };
     }
 
@@ -879,7 +879,7 @@ public class CodexPanel {
             case NATURAL_SCIENCE -> "О";
             case BASICS -> "О";
             case ALCHEMY -> "А";
-            case METALLURGY -> "М";
+            case ARTIFACTORING -> "А";
         };
     }
 

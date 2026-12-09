@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-02T05:35:12.2445856	Numenology/Recipes
+// 1.20.1	2026-12-09T20:54:13.9057014	Numenology/Recipes
 e7b6bcdae36d7d945ffc1aedd3763d7d4f03d63f data\numenology\advancements\recipes\decorations\drain_tap.json
 a7bd51be96bc7cdfabe7b9a0e006cea489e4f33d data\numenology\recipes\lumen_door.json
 3b294f56151ffaf208f945fddb9e581a61c52ec8 data\numenology\recipes\numenologists_workbench.json
@@ -125,9 +125,9 @@ a604c8b0cc80245746b354015c3526df27c8cf0f data\numenology\advancements\recipes\mi
 7fa2a7007319b3b9475ba6c2c065681ca64ba604 data\numenology\advancements\recipes\tools\jewelery_chisel.json
 8c3bc17dea36d5db9746fa97276154b25bcc08dd data\numenology\recipes\numen_fence.json
 b33a11be1f60403b6dd2b3efc42812bdc67c3ace data\numenology\advancements\recipes\building_blocks\numen_bricks.json
-2d7d5f7b464608eff628e569038e2cb2721313e7 data\numenology\recipes\numen_steel_block.json
-97c3cf65622e9b4dfca0dcc0867d664481bffa06 data\numenology\recipes\press_platform.json
 f0fb80b3b0228bb3e37fedf5144e06c55beabb33 data\numenology\recipes\cooling_coil.json
+97c3cf65622e9b4dfca0dcc0867d664481bffa06 data\numenology\recipes\press_platform.json
+2d7d5f7b464608eff628e569038e2cb2721313e7 data\numenology\recipes\numen_steel_block.json
 48a66413dfb2ce2b26583a808244cae092ad65f5 data\numenology\recipes\numen_resin_from_resin_log.json
 34b3d500b85d3444a3f3379004324f9adb1f4fc6 data\numenology\recipes\numen_planks_from_log.json
 e0546ae24417414acb6eca99647a8e309d95e3f5 data\numenology\recipes\iron_press_head.json

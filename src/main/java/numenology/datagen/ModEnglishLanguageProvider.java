@@ -484,8 +484,8 @@ public class ModEnglishLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.category.circle_2", "Research Circle II - Alchemy");
         builder.add("research.numenology.category.circle_2.home", "The second circle will unveil the secrets of deeper interaction. True alchemy and transmutation of a higher order begin here, requiring stable catalysts.");
 
-        builder.add("research.numenology.category.circle_3", "Research Circle III - Metallurgy");
-        builder.add("research.numenology.category.circle_3.home", "The third research circle — here I have written down how Numen energy interacts with and transforms materials under the influence of heat and catalysts. Two words: magical metallurgy.");
+        builder.add("research.numenology.category.circle_3", "Research Circle III - Artifactoring");
+        builder.add("research.numenology.category.circle_3.home", "The third research circle is Artifactoring. Metallurgy is its root: here I have written down how Numen energy interacts with and transforms materials under the influence of heat and catalysts. Two words: magical metallurgy.");
 
         // ==========================================
         // CODEX: CIRCLE 0 — NATURAL SCIENCE

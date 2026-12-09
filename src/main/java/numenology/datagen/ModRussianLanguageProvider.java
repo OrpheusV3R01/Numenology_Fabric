@@ -506,8 +506,8 @@ public class ModRussianLanguageProvider extends FabricLanguageProvider {
         builder.add("research.numenology.category.circle_2", "Круг исследований II - Алхимия");
         builder.add("research.numenology.category.circle_2.home", "Второй круг откроет тайны более глубокого взаимодействия. Здесь начнется истинная алхимия и трансмутация высшего порядка, требующая стабильных катализаторов.");
 
-        builder.add("research.numenology.category.circle_3", "Круг исследований III - Металлургия");
-        builder.add("research.numenology.category.circle_3.home", "Третий круг исследований — здесь я записал как энергия Нумена взаимодействует и изменяет материалы под воздействием жара и катализаторов, Два слова - магическая металлургия.");
+        builder.add("research.numenology.category.circle_3", "Круг исследований III - Артефакторика");
+        builder.add("research.numenology.category.circle_3.home", "Третий круг исследований — Артефакторика. Металлургия — его корень: здесь я записал, как энергия Нумена взаимодействует с материалами и изменяет их под воздействием жара и катализаторов. Два слова — магическая металлургия.");
 
         // ==========================================
         // КОДЕКС: КРУГ 0 — ЕСТЕСТВОЗНАНИЕ
